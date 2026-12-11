@@ -730,7 +730,7 @@
           <h2 class="section-title">🏆 ตารางอันดับคะแนน</h2>
           <div style="display:flex; align-items:center; gap:10px;">
             <span class="badge badge-navy" id="lbTotalCountBadge">ผู้เล่น: 0</span>
-            <button class="btn btn-sm btn-danger" onclick="Leaderboard.clearAll()">ล้างอันดับ</button>
+            
           </div>
         </div>
 
@@ -741,6 +741,8 @@
         </div>
 
         <div class="card" id="lbMyRankBanner" style="padding:14px 20px; margin-bottom:18px; display:none; border-color:var(--emerald-500);"></div>
+        <div class="card" id="lbTopics" style="padding:16px 20px; margin-bottom:18px;"></div>
+        <input type="search" id="lbSearch" placeholder="ค้นหาชื่อผู้เล่น" aria-label="ค้นหาชื่อผู้เล่น" oninput="Leaderboard.page=0; Leaderboard.render()" style="width:100%; min-height:44px; padding:10px 14px; margin-bottom:18px; border-radius:10px; border:1px solid currentColor; background:transparent; color:inherit; font:inherit;">
         <div class="podium" id="lbPodium"></div>
 
         <div class="card" style="overflow-x:auto;">
@@ -1426,6 +1428,25 @@
     // =========================================================================
     // LOCAL PLAYER STORE & SIMPLE SCORE RANKING
     // =========================================================================
+    function topicGroup(c = '') {
+      if (/ชื่อเรื่อง/.test(c)) return 'ภูมิหลังและที่มา';
+      if (/ตัวละคร/.test(c)) return 'ตัวละคร';
+      if (/วรรณศิลป์|ประพันธ์/.test(c)) return 'วรรณศิลป์';
+      if (/สังคม|ธรรม/.test(c)) return 'คุณค่าด้านสังคมและหลักธรรม';
+      if (/คำศัพท์/.test(c)) return 'คำศัพท์';
+      if (/เหตุการณ์|จุดแตกหัก/.test(c)) return 'เหตุการณ์';
+      if (/เรื่อง|กลวิธี|เหตุและผล|การตีความ|วิเคราะห์/.test(c)) return 'ความเข้าใจเนื้อเรื่อง';
+      return 'ภูมิหลังและที่มา';
+    }
+    function topicReportHtml(p) {
+      const rows = Object.entries(p.topics || {}).map(([name, [ok, n]]) => ({ name, ok, n, pct: Math.round(ok / n * 100) })).sort((a, b) => a.pct - b.pct);
+      const head = '<h3 class="text-gold" style="margin-bottom:10px;">ผลการเรียนรู้ของคุณ</h3>';
+      if (!rows.length) return head + '<p class="text-muted">เล่นอย่างน้อยหนึ่งข้อเพื่อดูผลแยกตามหมวด</p>';
+      const weak = rows.find(r => r.n >= 3 && r.pct < 70);
+      return head + rows.map(r => `<div style="margin-bottom:10px; text-align:left;"><div style="display:flex; justify-content:space-between; gap:8px;"><span>${r.name}</span><span>${r.pct}% (${r.ok}/${r.n})</span></div><progress max="100" value="${r.pct}" aria-label="${r.name}" style="width:100%; accent-color:#e5be67;"></progress></div>`).join('')
+        + (weak ? `<p>ควรทบทวนเรื่อง <strong>${weak.name}</strong> ในคลังความรู้</p>` : '');
+    }
+
     const PlayerStore = {
       players: [],
       currentId: null,
@@ -2297,6 +2318,12 @@
         if (earned > 0) VisualFX.floatScore(earned);
         document.getElementById('soloComboVal').textContent = `${s.combo}x`;
 
+        const learner = PlayerStore.getCurrent();
+        const group = topicGroup(s.questions[s.index].category);
+        const stat = (learner.topics ||= {})[group] ||= [0, 0];
+        if (isCorrect) stat[0] += 1;
+        stat[1] += 1;
+
         const newlyUnlocked = PlayerStore.recordProgress({
           pointsDelta: earned,
           correctDelta: isCorrect ? 1 : 0,
@@ -2314,6 +2341,7 @@
         App.handleUnlockedAchievements(newlyUnlocked);
 
         setTimeout(() => {
+          if (this.session !== s) return;
           if (isLast) {
             this.showSummary();
           } else {
@@ -2356,6 +2384,7 @@
               </div>
             </div>
 
+            <div class="card" style="padding:16px; margin-bottom:18px;">${topicReportHtml(PlayerStore.getCurrent())}</div>
             <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
               <button class="btn btn-primary" onclick="GameEngine.start('${s.mode}')">🔄 เล่นอีกครั้ง</button>
               <button class="btn btn-emerald" onclick="GameEngine.exitToHub(); App.navigate('leaderboard')">🏆 ดูอันดับคะแนน</button>
@@ -2443,6 +2472,9 @@
 
       render() {
         const all = this.getSortedRows(this.scope);
+        const query = (document.getElementById('lbSearch')?.value || '').trim().toLowerCase();
+        const found = query ? all.filter(r => r.display_name.toLowerCase().includes(query)) : all;
+        document.getElementById('lbTopics').innerHTML = topicReportHtml(PlayerStore.getCurrent());
         const cur = PlayerStore.getCurrent();
         const myRank = all.find(r => r.id === cur.id);
 
@@ -2467,9 +2499,9 @@
           myBanner.style.display = 'none';
         }
 
-        const slice = all.slice(this.page * this.pageSize, (this.page + 1) * this.pageSize);
+        const slice = found.slice(this.page * this.pageSize, (this.page + 1) * this.pageSize);
         const podiumEl = document.getElementById('lbPodium');
-        if (this.page === 0 && all.length > 0) {
+        if (!query && this.page === 0 && all.length > 0) {
           const [r1, r2, r3] = all;
           podiumEl.style.display = 'grid';
           podiumEl.innerHTML = `
@@ -2509,10 +2541,11 @@
           }).join('');
         }
 
-        const totalPages = Math.max(1, Math.ceil(all.length / this.pageSize));
+        const totalPages = Math.max(1, Math.ceil(found.length / this.pageSize));
         document.getElementById('lbPageInfo').textContent = `หน้า ${this.page + 1} / ${totalPages}`;
         document.getElementById('lbPrevBtn').disabled = this.page === 0;
         document.getElementById('lbNextBtn').disabled = (this.page + 1) >= totalPages;
+        if (query && !found.length) tbody.innerHTML = '<tr><td colspan="6" class="empty-state">ไม่พบชื่อนี้ ลองพิมพ์คำอื่น</td></tr>';
       },
 
       clearAll() {
