@@ -1,0 +1,2590 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAMAKKHI LINK : ศึกเชื่อมคำ สามัคคีเภท</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Kanit:wght@400;500;600;700;800&family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-950: #070b14;
+      --navy-900: #0b1120;
+      --navy-800: #111a2e;
+      --navy-700: #17223b;
+      --navy-600: #223154;
+      --emerald-900: #062f26;
+      --emerald-800: #0b4f3f;
+      --emerald-700: #10785e;
+      --emerald-500: #18a983;
+      --emerald-400: #34d399;
+      --gold-600: #b2872e;
+      --gold-500: #c89b3c;
+      --gold-400: #e5be67;
+      --gold-300: #f5dc9b;
+      --ivory: #faf6ee;
+      --beige-200: #e8dfca;
+      --beige-400: #c9bca3;
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.16);
+      --success-soft: rgba(16, 185, 129, 0.18);
+      --glass-bg: rgba(17, 26, 46, 0.8);
+      --glass-border: rgba(229, 190, 103, 0.24);
+      --shadow-gold: 0 0 28px rgba(200, 155, 60, 0.16);
+      --shadow-card: 0 16px 40px rgba(4, 8, 18, 0.55);
+      --radius-lg: 18px;
+      --font-display: 'Prompt', 'Kanit', sans-serif;
+      --font-body: 'IBM Plex Sans Thai', 'Kanit', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(16, 120, 94, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 88% 14%, rgba(200, 155, 60, 0.16) 0%, transparent 38%),
+        radial-gradient(circle at 50% 90%, rgba(11, 79, 63, 0.20) 0%, transparent 48%),
+        linear-gradient(160deg, var(--navy-950) 0%, var(--navy-900) 45%, #0c1724 100%);
+      color: var(--ivory);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23e5be67' stroke-width='1'%3E%3Cpath d='M40 4 L76 40 L40 76 L4 40 Z'/%3E%3Ccircle cx='40' cy='40' r='10'/%3E%3C/g%3E%3C/svg%3E");
+      z-index: 0;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    h1, h2, h3, h4, .font-display { font-family: var(--font-display); letter-spacing: -0.01em; }
+    .text-gold {
+      background: linear-gradient(135deg, var(--gold-300) 0%, var(--gold-400) 50%, var(--gold-500) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .text-muted { color: var(--beige-400); }
+    .text-ivory { color: var(--ivory); }
+    .text-emerald { color: var(--emerald-400); }
+    .text-danger { color: #fca5a5; }
+
+    .app-shell { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column; }
+    .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(7, 11, 20, 0.86);
+      border-bottom: 1px solid rgba(229, 190, 103, 0.2);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      height: 68px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; text-decoration: none; color: inherit; flex-shrink: 0; }
+    .brand-emblem {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, var(--emerald-800), var(--navy-800));
+      border: 1.5px solid var(--gold-400);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 18px rgba(200, 155, 60, 0.25);
+    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+    .brand-title { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; letter-spacing: 0.04em; color: var(--gold-300); }
+    .brand-sub { font-size: 0.72rem; color: var(--beige-400); }
+
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--beige-200);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 8px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .nav-btn:hover { background: rgba(229, 190, 103, 0.1); color: var(--gold-300); }
+    .nav-btn.active {
+      background: linear-gradient(135deg, rgba(16, 120, 94, 0.38), rgba(200, 155, 60, 0.18));
+      border-color: rgba(229, 190, 103, 0.4);
+      color: var(--gold-300);
+    }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--glass-border);
+      background: var(--navy-800);
+      color: var(--gold-300);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .icon-btn:hover { border-color: var(--gold-400); transform: translateY(-1px); background: var(--navy-700); }
+
+    .player-pill {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 5px 12px 5px 6px;
+      border-radius: 99px;
+      background: linear-gradient(135deg, rgba(23, 34, 59, 0.95), rgba(11, 79, 63, 0.55));
+      border: 1px solid rgba(229, 190, 103, 0.42);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: var(--ivory);
+    }
+    .player-pill:hover { border-color: var(--gold-300); box-shadow: 0 0 16px rgba(229, 190, 103, 0.2); }
+
+    .avatar-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--navy-900);
+      border: 1.5px solid var(--gold-400);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .avatar-circle.lg { width: 58px; height: 58px; border-width: 2px; }
+    .avatar-circle.md { width: 42px; height: 42px; }
+    .mobile-menu-btn { display: none; }
+
+    main { flex: 1; padding: 26px 0 60px; }
+    .page-view { display: none; animation: pageFadeIn 0.25s ease; }
+    .page-view.active { display: block; }
+    @keyframes pageFadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+    }
+    .card-gold { border-color: rgba(229, 190, 103, 0.45); box-shadow: var(--shadow-card), var(--shadow-gold); }
+
+    .thai-ornament-card::before, .thai-ornament-card::after {
+      content: "";
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      pointer-events: none;
+      opacity: 0.72;
+      background-repeat: no-repeat;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 2 L14 2 L14 4 L4 4 L4 14 L2 14 Z' fill='%23e5be67'/%3E%3Cpath d='M7 7 L12 7 L7 12 Z' fill='%23c89b3c'/%3E%3C/svg%3E");
+    }
+    .thai-ornament-card::before { top: 8px; left: 8px; }
+    .thai-ornament-card::after { bottom: 8px; right: 8px; transform: rotate(180deg); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.94rem;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; }
+    .btn-primary { background: linear-gradient(135deg, var(--gold-500) 0%, var(--gold-400) 50%, #d4a442 100%); color: var(--navy-950); box-shadow: 0 6px 20px rgba(200, 155, 60, 0.3); }
+    .btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(229, 190, 103, 0.42); }
+    .btn-emerald { background: linear-gradient(135deg, var(--emerald-700) 0%, var(--emerald-500) 100%); color: #fff; box-shadow: 0 6px 18px rgba(16, 120, 94, 0.34); }
+    .btn-emerald:hover:not(:disabled) { transform: translateY(-2px); }
+    .btn-outline { background: rgba(17, 26, 46, 0.72); border-color: rgba(229, 190, 103, 0.42); color: var(--gold-300); }
+    .btn-outline:hover:not(:disabled) { background: rgba(229, 190, 103, 0.14); border-color: var(--gold-300); }
+    .btn-ghost { background: transparent; color: var(--beige-200); border-color: rgba(255, 255, 255, 0.12); }
+    .btn-ghost:hover:not(:disabled) { background: rgba(255, 255, 255, 0.08); }
+    .btn-danger { background: rgba(220, 38, 38, 0.2); border-color: rgba(248, 113, 113, 0.45); color: #fecaca; }
+    .btn-sm { padding: 7px 13px; font-size: 0.84rem; border-radius: 9px; }
+    .btn-lg { padding: 13px 24px; font-size: 1.02rem; border-radius: 14px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .badge-gold { background: rgba(200, 155, 60, 0.18); border-color: rgba(229, 190, 103, 0.4); color: var(--gold-300); }
+    .badge-emerald { background: rgba(16, 185, 129, 0.16); border-color: rgba(52, 211, 153, 0.35); color: var(--emerald-400); }
+    .badge-navy { background: rgba(34, 49, 84, 0.65); border-color: rgba(148, 163, 184, 0.25); color: var(--beige-200); }
+
+    .input {
+      width: 100%;
+      background: rgba(7, 11, 20, 0.78);
+      border: 1px solid rgba(229, 190, 103, 0.28);
+      color: var(--ivory);
+      border-radius: 11px;
+      padding: 11px 14px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+    }
+    .input:focus { outline: none; border-color: var(--gold-400); box-shadow: 0 0 0 3px rgba(229, 190, 103, 0.16); }
+    .label { display: block; font-size: 0.85rem; color: var(--beige-200); margin-bottom: 6px; font-weight: 500; }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 26px;
+      align-items: center;
+      padding: 28px;
+      background:
+        radial-gradient(circle at 80% 30%, rgba(200, 155, 60, 0.14), transparent 55%),
+        linear-gradient(135deg, rgba(17, 26, 46, 0.92), rgba(6, 47, 38, 0.72));
+      border: 1px solid rgba(229, 190, 103, 0.36);
+      border-radius: 24px;
+      box-shadow: var(--shadow-card), var(--shadow-gold);
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 99px;
+      background: rgba(200, 155, 60, 0.16);
+      border: 1px solid rgba(229, 190, 103, 0.42);
+      color: var(--gold-300);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .hero h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.12; margin-bottom: 8px; }
+    .hero-thai-title { font-size: clamp(1.15rem, 2.2vw, 1.5rem); color: var(--beige-200); font-weight: 600; margin-bottom: 8px; }
+    .hero-tagline { font-size: 1.05rem; color: var(--emerald-400); font-weight: 600; margin-bottom: 20px; }
+    .hero-cta-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-art { display: flex; justify-content: center; align-items: center; }
+    .hero-art svg { width: 100%; max-width: 390px; height: auto; filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.45)); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+    .section-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; margin: 30px 0 16px; flex-wrap: wrap; }
+    .section-title { font-size: 1.4rem; font-weight: 700; color: var(--gold-300); display: flex; align-items: center; gap: 10px; }
+
+    .mode-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+    }
+    .mode-card:hover { transform: translateY(-4px); border-color: var(--gold-400); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 22px rgba(200, 155, 60, 0.22); }
+    .mode-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      background: linear-gradient(135deg, rgba(16, 120, 94, 0.42), rgba(200, 155, 60, 0.22));
+      border: 1px solid rgba(229, 190, 103, 0.4);
+    }
+
+    .diff-group { display: inline-flex; background: rgba(7, 11, 20, 0.72); border: 1px solid rgba(229, 190, 103, 0.25); border-radius: 12px; padding: 4px; gap: 4px; }
+    .diff-btn { padding: 8px 16px; border: none; border-radius: 9px; background: transparent; color: var(--beige-400); font-family: var(--font-display); font-weight: 600; font-size: 0.88rem; cursor: pointer; transition: all 0.2s; }
+    .diff-btn.active[data-diff="easy"] { background: rgba(16, 185, 129, 0.25); color: #6ee7b7; }
+    .diff-btn.active[data-diff="medium"] { background: rgba(245, 158, 11, 0.25); color: #fcd34d; }
+    .diff-btn.active[data-diff="hard"] { background: rgba(239, 68, 68, 0.25); color: #fca5a5; }
+
+    /* Game HUD */
+    .game-hud {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 16px;
+      align-items: center;
+      padding: 15px 18px;
+      background: rgba(11, 17, 32, 0.92);
+      border: 1px solid rgba(229, 190, 103, 0.35);
+      border-radius: 16px;
+      margin-bottom: 18px;
+    }
+    .hud-stats { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .hud-stat { display: flex; flex-direction: column; line-height: 1.2; }
+    .hud-stat-label { font-size: 0.72rem; color: var(--beige-400); }
+    .hud-stat-val { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--gold-300); }
+
+    .progress-track { height: 9px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--emerald-500), var(--gold-400)); transition: width 0.3s ease; }
+    .timer-track { height: 7px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); overflow: hidden; margin-top: 7px; }
+    .timer-fill { height: 100%; background: linear-gradient(90deg, var(--emerald-400), var(--gold-400)); transition: width 0.2s linear; }
+    .timer-fill.urgent { background: linear-gradient(90deg, #f97316, #ef4444); }
+
+    /* Word Connection */
+    .wc-board-wrap { position: relative; padding: 18px; background: rgba(7, 11, 20, 0.55); border: 1px solid rgba(229, 190, 103, 0.22); border-radius: 18px; user-select: none; touch-action: none; }
+    .wc-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+    .wc-columns { position: relative; z-index: 3; display: grid; grid-template-columns: 1fr 110px 1fr; gap: 12px; align-items: stretch; }
+    .wc-col { display: flex; flex-direction: column; gap: 12px; }
+    .wc-node {
+      position: relative;
+      padding: 14px 16px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, rgba(23, 34, 59, 0.94), rgba(17, 26, 46, 0.94));
+      border: 1.5px solid rgba(229, 190, 103, 0.32);
+      color: var(--ivory);
+      font-weight: 500;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 58px;
+    }
+    .wc-node:hover:not(.matched) { border-color: var(--gold-400); transform: translateY(-2px); }
+    .wc-node.selected { border-color: var(--gold-300); background: linear-gradient(135deg, rgba(200, 155, 60, 0.24), rgba(23, 34, 59, 0.95)); box-shadow: 0 0 20px rgba(229, 190, 103, 0.32); }
+    .wc-node.matched { border-color: var(--emerald-400); background: linear-gradient(135deg, rgba(16, 120, 94, 0.38), rgba(11, 79, 63, 0.45)); color: #d1fae5; cursor: default; }
+    .wc-node.wrong-shake { border-color: var(--danger); background: rgba(239, 68, 68, 0.22); animation: shakeAnim 0.4s ease; }
+    .wc-anchor { width: 13px; height: 13px; border-radius: 50%; background: var(--navy-950); border: 2px solid var(--gold-400); flex-shrink: 0; }
+    .wc-node.matched .wc-anchor { background: var(--emerald-400); border-color: #fff; }
+    @keyframes shakeAnim { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+    /* Story Timeline */
+    .timeline-list { display: flex; flex-direction: column; gap: 11px; }
+    .timeline-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      background: linear-gradient(135deg, rgba(23, 34, 59, 0.92), rgba(17, 26, 46, 0.92));
+      border: 1.5px solid rgba(229, 190, 103, 0.3);
+      border-radius: 14px;
+      cursor: grab;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .timeline-item.dragging { opacity: 0.48; border-style: dashed; border-color: var(--gold-300); }
+    .timeline-item.drag-over { border-color: var(--emerald-400); background: rgba(16, 120, 94, 0.22); }
+    .timeline-item.correct-pos { border-color: var(--emerald-400); background: var(--success-soft); }
+    .timeline-item.wrong-pos { border-color: var(--danger); background: var(--danger-soft); }
+    .timeline-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: rgba(200, 155, 60, 0.2);
+      border: 1px solid rgba(229, 190, 103, 0.45);
+      color: var(--gold-300);
+      font-family: var(--font-display);
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .timeline-controls { display: flex; gap: 6px; margin-left: auto; flex-shrink: 0; }
+
+    /* Choices */
+    .choice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
+    .choice-btn {
+      text-align: left;
+      padding: 15px 16px;
+      border-radius: 14px;
+      background: rgba(17, 26, 46, 0.88);
+      border: 1.5px solid rgba(229, 190, 103, 0.28);
+      color: var(--ivory);
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .choice-btn:hover:not(:disabled) { border-color: var(--gold-400); background: rgba(200, 155, 60, 0.14); transform: translateY(-2px); }
+    .choice-btn.correct { border-color: var(--emerald-400); background: var(--success-soft); color: #d1fae5; }
+    .choice-btn.wrong { border-color: var(--danger); background: var(--danger-soft); color: #fecaca; }
+    .choice-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(229, 190, 103, 0.35);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--gold-300);
+      flex-shrink: 0;
+    }
+
+    .hint-box {
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(200, 155, 60, 0.14), rgba(17, 26, 46, 0.85));
+      border-left: 4px solid var(--gold-400);
+      margin-bottom: 10px;
+      animation: pageFadeIn 0.25s ease;
+    }
+
+    /* Leaderboard */
+    .podium { display: grid; grid-template-columns: 1fr 1.12fr 1fr; gap: 16px; align-items: end; margin: 18px 0 24px; }
+    .podium-card { text-align: center; padding: 18px 14px; border-radius: 18px; border: 1px solid var(--glass-border); background: rgba(17, 26, 46, 0.84); }
+    .podium-1 { border-color: rgba(250, 204, 21, 0.65); background: linear-gradient(180deg, rgba(200, 155, 60, 0.26) 0%, rgba(17, 26, 46, 0.92) 100%); padding: 26px 14px; box-shadow: 0 0 32px rgba(234, 179, 8, 0.2); }
+    .podium-2 { border-color: rgba(203, 213, 225, 0.5); background: linear-gradient(180deg, rgba(148, 163, 184, 0.18) 0%, rgba(17, 26, 46, 0.9) 100%); }
+    .podium-3 { border-color: rgba(217, 119, 6, 0.5); background: linear-gradient(180deg, rgba(180, 83, 9, 0.18) 0%, rgba(17, 26, 46, 0.9) 100%); }
+
+    .rank-table { width: 100%; border-collapse: collapse; }
+    .rank-table th { text-align: left; padding: 11px 14px; font-size: 0.82rem; color: var(--beige-400); border-bottom: 1px solid rgba(229, 190, 103, 0.2); font-weight: 600; }
+    .rank-table td { padding: 11px 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); vertical-align: middle; }
+    .rank-row.is-me { background: rgba(16, 120, 94, 0.24); }
+
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab-btn { padding: 8px 16px; border-radius: 10px; border: 1px solid rgba(229, 190, 103, 0.25); background: rgba(17, 26, 46, 0.72); color: var(--beige-200); font-family: var(--font-display); font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+    .tab-btn.active { background: linear-gradient(135deg, var(--gold-500), var(--gold-400)); color: var(--navy-950); border-color: transparent; }
+
+    /* Popups & Modals */
+    .score-float {
+      position: fixed;
+      right: 28px;
+      bottom: 84px;
+      z-index: 9000;
+      padding: 10px 18px;
+      border-radius: 99px;
+      background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+      color: var(--navy-950);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.1rem;
+      box-shadow: 0 10px 26px rgba(200, 155, 60, 0.45);
+      animation: floatUp 1.5s ease forwards;
+      pointer-events: none;
+    }
+    @keyframes floatUp { 0% { opacity: 0; transform: translateY(16px) scale(0.85); } 20% { opacity: 1; transform: translateY(0) scale(1.05); } 100% { opacity: 0; transform: translateY(-44px) scale(0.95); } }
+
+    .toast-stack { position: fixed; top: 82px; right: 20px; z-index: 9500; display: flex; flex-direction: column; gap: 10px; max-width: 360px; width: calc(100% - 40px); pointer-events: none; }
+    .toast { pointer-events: auto; padding: 13px 16px; border-radius: 14px; background: rgba(11, 17, 32, 0.96); border: 1px solid rgba(229, 190, 103, 0.45); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6); animation: pageFadeIn 0.25s ease; }
+    .toast.achievement { border-color: #facc15; background: linear-gradient(135deg, rgba(200, 155, 60, 0.26), rgba(11, 17, 32, 0.97)); }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(4, 8, 18, 0.78); backdrop-filter: blur(8px); z-index: 8000; display: none; align-items: center; justify-content: center; padding: 18px; }
+    .modal-backdrop.open { display: flex; animation: pageFadeIn 0.2s ease; }
+    .modal-box { width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; background: var(--navy-800); border: 1px solid rgba(229, 190, 103, 0.45); border-radius: 22px; padding: 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72); }
+
+    .avatar-picker { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 8px; }
+    .avatar-opt { padding: 10px 8px; border-radius: 12px; background: rgba(7, 11, 20, 0.65); border: 1.5px solid rgba(229, 190, 103, 0.22); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--beige-200); font-size: 0.78rem; transition: all 0.2s; }
+    .avatar-opt.selected { border-color: var(--gold-400); background: rgba(200, 155, 60, 0.2); color: var(--gold-300); }
+
+    .library-layout { display: grid; grid-template-columns: 270px 1fr; gap: 20px; align-items: start; }
+    .library-nav { display: flex; flex-direction: column; gap: 6px; position: sticky; top: 88px; }
+    .lib-cat-btn { text-align: left; padding: 10px 14px; border-radius: 11px; border: 1px solid transparent; background: rgba(17, 26, 46, 0.6); color: var(--beige-200); font-family: var(--font-body); font-size: 0.9rem; font-weight: 500; cursor: pointer; transition: all 0.2s; }
+    .lib-cat-btn:hover { background: rgba(229, 190, 103, 0.1); color: var(--gold-300); }
+    .lib-cat-btn.active { background: linear-gradient(135deg, rgba(16, 120, 94, 0.42), rgba(200, 155, 60, 0.16)); border-color: rgba(229, 190, 103, 0.45); color: var(--gold-300); }
+    .verse-quote { margin: 14px 0; padding: 14px 18px; border-radius: 14px; background: rgba(7, 11, 20, 0.72); border-left: 4px solid var(--gold-400); font-style: italic; color: var(--gold-300); line-height: 1.85; }
+
+    .empty-state { text-align: center; padding: 36px 18px; color: var(--beige-400); }
+
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .hero-cta-grid { justify-content: center; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .library-layout { grid-template-columns: 1fr; }
+      .library-nav { position: static; flex-direction: row; flex-wrap: wrap; }
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: grid; }
+    }
+
+    @media (max-width: 720px) {
+      .grid-2, .grid-3, .grid-4, .choice-grid, .podium { grid-template-columns: 1fr; }
+      .podium-1 { order: -1; }
+      .wc-columns { grid-template-columns: 1fr 46px 1fr; gap: 6px; }
+      .wc-node { padding: 11px 10px; font-size: 0.84rem; min-height: 52px; }
+      .game-hud { grid-template-columns: 1fr; gap: 10px; }
+      .avatar-picker { grid-template-columns: repeat(2, 1fr); }
+      .brand-sub { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+  <div class="toast-stack" id="toastStack"></div>
+
+  <div class="app-shell">
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <a class="brand" href="#home" onclick="App.navigate('home'); return false;">
+          <div class="brand-emblem">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L15 7L21 8L16.5 12.5L17.5 19L12 16L6.5 19L7.5 12.5L3 8L9 7L12 2Z" stroke="#e5be67" stroke-width="1.8" fill="rgba(229,190,103,0.2)"/>
+              <circle cx="12" cy="11.5" r="2.5" fill="#34d399"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">SAMAKKHI LINK</span>
+            <span class="brand-sub">ศึกเชื่อมคำ สามัคคีเภท</span>
+          </div>
+        </a>
+
+        <nav class="nav-links" id="desktopNav">
+          <button class="nav-btn active" data-route="home" onclick="App.navigate('home')">หน้าแรก</button>
+          <button class="nav-btn" data-route="play" onclick="App.navigate('play')">โหมดเกม</button>
+          <button class="nav-btn" data-route="leaderboard" onclick="App.navigate('leaderboard')">อันดับคะแนน</button>
+          <button class="nav-btn" data-route="library" onclick="App.navigate('library')">คลังความรู้</button>
+          <button class="nav-btn" data-route="howto" onclick="App.navigate('howto')">วิธีเล่น</button>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="icon-btn" id="soundToggleBtn" onclick="SoundEngine.toggleMute()" title="เปิด/ปิดเสียง">🔊</button>
+
+          <button class="player-pill" onclick="App.openProfileModal()">
+            <div class="avatar-circle" id="navAvatar"></div>
+            <div style="text-align:left; line-height:1.15;">
+              <div id="navPlayerName" style="font-size:0.84rem; font-weight:600; max-width:110px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">ผู้เล่น</div>
+              <div id="navPlayerLevel" style="font-size:0.7rem; color:var(--gold-300);">Lv.1</div>
+            </div>
+          </button>
+
+          <button class="icon-btn mobile-menu-btn" onclick="App.toggleMobileDrawer()" title="เมนู">☰</button>
+        </div>
+      </div>
+
+      <div id="mobileDrawer" style="display:none; padding:12px 20px 18px; border-top:1px solid rgba(229,190,103,0.16); background:var(--navy-950);">
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="nav-btn" onclick="App.navigate('home'); App.toggleMobileDrawer(false)">หน้าแรก</button>
+          <button class="nav-btn" onclick="App.navigate('play'); App.toggleMobileDrawer(false)">โหมดเกม</button>
+          <button class="nav-btn" onclick="App.navigate('leaderboard'); App.toggleMobileDrawer(false)">อันดับคะแนน</button>
+          <button class="nav-btn" onclick="App.navigate('library'); App.toggleMobileDrawer(false)">คลังความรู้</button>
+          <button class="nav-btn" onclick="App.navigate('howto'); App.toggleMobileDrawer(false)">วิธีเล่น</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- HOME -->
+      <section class="page-view active" id="view-home">
+        <div class="hero">
+          <div>
+            <div class="hero-tag">✦ สามัคคีเภทคำฉันท์</div>
+            <h1><span class="text-gold">SAMAKKHI LINK</span></h1>
+            <div class="hero-thai-title">ศึกเชื่อมคำ สามัคคีเภท</div>
+            <div class="hero-tagline">✦ เชื่อมโยงความรู้ ท้าประลองปัญญา ✦</div>
+            <div class="hero-cta-grid">
+              <button class="btn btn-primary btn-lg" onclick="App.navigate('play')">▶ เริ่มเล่นเกม</button>
+              <button class="btn btn-emerald btn-lg" onclick="App.navigate('leaderboard')">🏆 อันดับคะแนน</button>
+              <button class="btn btn-outline" onclick="App.navigate('library')">📚 คลังความรู้</button>
+              <button class="btn btn-ghost" onclick="App.navigate('howto')">❔ วิธีเล่น</button>
+            </div>
+          </div>
+
+          <div class="hero-art">
+            <svg viewBox="0 0 420 350" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="สามัคคีเภทคำฉันท์">
+              <defs>
+                <radialGradient id="heroGlow" cx="50%" cy="48%" r="50%">
+                  <stop offset="0%" stop-color="#e5be67" stop-opacity="0.35"/>
+                  <stop offset="65%" stop-color="#18a983" stop-opacity="0.14"/>
+                  <stop offset="100%" stop-color="#0b1120" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f5dc9b"/>
+                  <stop offset="50%" stop-color="#e5be67"/>
+                  <stop offset="100%" stop-color="#b2872e"/>
+                </linearGradient>
+              </defs>
+              <circle cx="210" cy="175" r="150" fill="url(#heroGlow)"/>
+              <circle cx="210" cy="175" r="130" stroke="url(#goldGrad)" stroke-opacity="0.35" stroke-dasharray="6 6"/>
+              <circle cx="210" cy="175" r="98" stroke="#34d399" stroke-opacity="0.28"/>
+              <path d="M210 42 L222 86 L236 94 L228 118 L254 128 L254 220 L166 220 L166 128 L192 118 L184 94 L198 86 Z" fill="#111a2e" stroke="url(#goldGrad)" stroke-width="2"/>
+              <path d="M126 168 L146 138 L166 168 L166 220 L126 220 Z" fill="#0b4f3f" fill-opacity="0.55" stroke="url(#goldGrad)" stroke-width="1.5"/>
+              <path d="M254 168 L274 138 L294 168 L294 220 L254 220 Z" fill="#0b4f3f" fill-opacity="0.55" stroke="url(#goldGrad)" stroke-width="1.5"/>
+              <rect x="96" y="220" width="228" height="14" rx="4" fill="#17223b" stroke="url(#goldGrad)" stroke-width="1.5"/>
+              <circle cx="210" cy="175" r="24" fill="#070b14" stroke="url(#goldGrad)" stroke-width="2.5"/>
+              <path d="M210 158 L215 170 L228 175 L215 180 L210 192 L205 180 L192 175 L205 170 Z" fill="url(#goldGrad)"/>
+              <path d="M84 96 L154 138 M336 96 L266 138 M72 254 L152 214 M348 254 L268 214" stroke="#34d399" stroke-width="1.8" stroke-dasharray="4 4"/>
+              <circle cx="84" cy="96" r="22" fill="#111a2e" stroke="url(#goldGrad)" stroke-width="2"/>
+              <text x="84" y="101" text-anchor="middle" fill="#f5dc9b" font-size="11" font-family="Prompt">วัชชี</text>
+              <circle cx="336" cy="96" r="22" fill="#111a2e" stroke="url(#goldGrad)" stroke-width="2"/>
+              <text x="336" y="101" text-anchor="middle" fill="#f5dc9b" font-size="11" font-family="Prompt">มคธ</text>
+              <circle cx="72" cy="254" r="24" fill="#0b4f3f" stroke="#34d399" stroke-width="2"/>
+              <text x="72" y="258" text-anchor="middle" fill="#faf6ee" font-size="10.5" font-family="Prompt">สามัคคี</text>
+              <circle cx="348" cy="254" r="24" fill="#111a2e" stroke="#f87171" stroke-width="2"/>
+              <text x="348" y="258" text-anchor="middle" fill="#fecaca" font-size="10.5" font-family="Prompt">กลอุบาย</text>
+              <path d="M120 294 Q165 274 210 294 Q255 314 300 294" stroke="url(#goldGrad)" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <text x="210" y="324" text-anchor="middle" fill="#e5be67" font-size="12" font-family="Prompt" font-weight="600">อปริหานิยธรรม ๗ ประการ</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:22px;">
+          <div class="card thai-ornament-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+              <h3 class="text-gold">🏅 Top 5 อันดับคะแนน</h3>
+              <button class="btn btn-sm btn-outline" onclick="App.navigate('leaderboard')">ดูทั้งหมด</button>
+            </div>
+            <div id="homeTopLeaderboard"></div>
+          </div>
+
+          <div class="card thai-ornament-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+              <h3 class="text-gold">📜 สถิติผู้เล่น</h3>
+              <button class="btn btn-sm btn-outline" onclick="App.openProfileModal()">เปลี่ยนชื่อ / ตัวละคร</button>
+            </div>
+            <div id="homePlayerSummary"></div>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h2 class="section-title">⚔️ โหมดการเล่น</h2>
+          <button class="btn btn-sm btn-ghost" onclick="App.openTutorialModal()">📖 คู่มือ</button>
+        </div>
+        <div class="grid-4" id="homeModesGrid"></div>
+      </section>
+
+      <!-- PLAY HUB & ACTIVE GAME -->
+      <section class="page-view" id="view-play">
+        <div id="playHubPanel">
+          <div class="section-header" style="margin-top:0;">
+            <h2 class="section-title">🎮 เลือกโหมดการเล่น</h2>
+            <div class="diff-group" id="soloDiffGroup">
+              <button class="diff-btn active" data-diff="easy" onclick="GameEngine.setDifficulty('easy')">Easy</button>
+              <button class="diff-btn" data-diff="medium" onclick="GameEngine.setDifficulty('medium')">Medium</button>
+              <button class="diff-btn" data-diff="hard" onclick="GameEngine.setDifficulty('hard')">Hard</button>
+            </div>
+          </div>
+          <div class="grid-2" id="soloModeCards"></div>
+        </div>
+
+        <div id="soloArenaPanel" style="display:none;">
+          <div class="game-hud">
+            <div>
+              <span class="badge badge-gold" id="soloModeBadge">MODE</span>
+              <span class="badge badge-navy" id="soloDiffBadge" style="margin-left:6px;">EASY</span>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:0.84rem; margin-bottom:6px;">
+                <span id="soloProgressLabel">ข้อที่ 1 / 3</span>
+                <span id="soloTimerText" style="font-weight:700; color:var(--gold-300);">45 วินาที</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" id="soloProgressBar" style="width:0%;"></div></div>
+              <div class="timer-track"><div class="timer-fill" id="soloTimerBar" style="width:100%;"></div></div>
+            </div>
+            <div class="hud-stats">
+              <div class="hud-stat">
+                <span class="hud-stat-label">คะแนน</span>
+                <span class="hud-stat-val" id="soloScoreVal">0</span>
+              </div>
+              <div class="hud-stat">
+                <span class="hud-stat-label">Combo</span>
+                <span class="hud-stat-val text-emerald" id="soloComboVal">0x</span>
+              </div>
+              <button class="btn btn-sm btn-ghost" onclick="GameEngine.confirmExit()">ออก</button>
+            </div>
+          </div>
+
+          <div class="card card-gold thai-ornament-card" id="soloQuestionStage"></div>
+        </div>
+      </section>
+
+      <!-- LEADERBOARD (SIMPLE LOCAL SCORE RANKING) -->
+      <section class="page-view" id="view-leaderboard">
+        <div class="section-header" style="margin-top:0;">
+          <h2 class="section-title">🏆 ตารางอันดับคะแนน</h2>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="badge badge-navy" id="lbTotalCountBadge">ผู้เล่น: 0</span>
+            <button class="btn btn-sm btn-danger" onclick="Leaderboard.clearAll()">ล้างอันดับ</button>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" data-scope="global" onclick="Leaderboard.switchScope('global')">🌐 คะแนนรวมทั้งหมด</button>
+          <button class="tab-btn" data-scope="weekly" onclick="Leaderboard.switchScope('weekly')">📅 สัปดาห์นี้</button>
+          <button class="tab-btn" data-scope="daily" onclick="Leaderboard.switchScope('daily')">☀️ วันนี้</button>
+        </div>
+
+        <div class="card" id="lbMyRankBanner" style="padding:14px 20px; margin-bottom:18px; display:none; border-color:var(--emerald-500);"></div>
+        <div class="podium" id="lbPodium"></div>
+
+        <div class="card" style="overflow-x:auto;">
+          <table class="rank-table">
+            <thead>
+              <tr>
+                <th>อันดับ</th>
+                <th>ผู้เล่น</th>
+                <th>ระดับ</th>
+                <th>คะแนน</th>
+                <th>ชนะ</th>
+                <th>ความแม่นยำ</th>
+              </tr>
+            </thead>
+            <tbody id="lbTableBody"></tbody>
+          </table>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px; flex-wrap:wrap; gap:10px;">
+            <span class="text-muted" id="lbPageInfo" style="font-size:0.85rem;"></span>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-sm btn-outline" id="lbPrevBtn" onclick="Leaderboard.changePage(-1)">← ก่อนหน้า</button>
+              <button class="btn btn-sm btn-outline" id="lbNextBtn" onclick="Leaderboard.changePage(1)">ถัดไป →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KNOWLEDGE LIBRARY -->
+      <section class="page-view" id="view-library">
+        <div class="section-header" style="margin-top:0;">
+          <h2 class="section-title">📚 คลังความรู้ : สามัคคีเภทคำฉันท์</h2>
+          <div style="min-width:260px;">
+            <input class="input" id="librarySearchInput" placeholder="🔍 ค้นหา..." oninput="KnowledgeLibrary.onSearch(this.value)" />
+          </div>
+        </div>
+        <div class="library-layout">
+          <aside class="library-nav" id="libraryNav"></aside>
+          <article class="card thai-ornament-card" id="libraryContent"></article>
+        </div>
+      </section>
+
+      <!-- HOW TO PLAY -->
+      <section class="page-view" id="view-howto">
+        <div class="section-header" style="margin-top:0;">
+          <h2 class="section-title">📖 วิธีเล่นและคะแนน</h2>
+          <button class="btn btn-primary" onclick="App.openTutorialModal()">✨ Tutorial</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="card thai-ornament-card">
+            <h3 class="text-gold" style="margin-bottom:8px;">🔗 WORD CONNECTION</h3>
+            <p class="text-muted">ลากเส้นหรือแตะจับคู่คำที่สัมพันธ์กัน (Easy / Medium / Hard)</p>
+          </div>
+          <div class="card thai-ornament-card">
+            <h3 class="text-gold" style="margin-bottom:8px;">⏳ STORY TIMELINE</h3>
+            <p class="text-muted">เรียงลำดับเหตุการณ์ในเรื่องด้วย Drag &amp; Drop หรือปุ่ม ↑ ↓</p>
+          </div>
+          <div class="card thai-ornament-card">
+            <h3 class="text-gold" style="margin-bottom:8px;">🔍 MYSTERY CHALLENGE</h3>
+            <p class="text-muted">ทายคำตอบจากคำใบ้ 3 ขั้น (100 → 70 → 40 คะแนน)</p>
+          </div>
+          <div class="card thai-ornament-card">
+            <h3 class="text-gold" style="margin-bottom:8px;">⚡ QUICK QUIZ</h3>
+            <p class="text-muted">ตอบคำถามปรนัยจับเวลา ทดสอบความเร็วและความแม่นยำ</p>
+          </div>
+        </div>
+
+        <div class="card card-gold" style="margin-top:20px;">
+          <h3 class="text-gold" style="margin-bottom:12px;">🧮 ระบบคะแนน</h3>
+          <div class="grid-4">
+            <div style="padding:12px; background:rgba(7,11,20,0.6); border-radius:12px;">
+              <div class="text-muted" style="font-size:0.82rem;">ตอบถูก</div>
+              <div class="font-display text-gold" style="font-size:1.3rem; font-weight:700;">+100 คะแนน</div>
+            </div>
+            <div style="padding:12px; background:rgba(7,11,20,0.6); border-radius:12px;">
+              <div class="text-muted" style="font-size:0.82rem;">ตอบเร็ว (Speed)</div>
+              <div class="font-display text-emerald" style="font-size:1.3rem; font-weight:700;">สูงสุด +50</div>
+            </div>
+            <div style="padding:12px; background:rgba(7,11,20,0.6); border-radius:12px;">
+              <div class="text-muted" style="font-size:0.82rem;">Combo ต่อเนื่อง</div>
+              <div class="font-display text-gold" style="font-size:1.05rem; font-weight:700;">3 ข้อ +15 • 5 ข้อ +30 • 10 ข้อ +50</div>
+            </div>
+            <div style="padding:12px; background:rgba(7,11,20,0.6); border-radius:12px;">
+              <div class="text-muted" style="font-size:0.82rem;">ตอบถูกครบทุกข้อ</div>
+              <div class="font-display text-emerald" style="font-size:1.3rem; font-weight:700;">+50 คะแนน</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:20px;">
+          <h3 class="text-gold" style="margin-bottom:14px;">🏅 เหรียญรางวัล (Achievements)</h3>
+          <div class="grid-3" id="howtoAchievementsGrid"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- PROFILE MODAL -->
+  <div class="modal-backdrop" id="profileModal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h3 class="text-gold">👤 ข้อมูลผู้เล่น</h3>
+        <button class="btn btn-sm btn-ghost" onclick="App.closeModal('profileModal')">✕</button>
+      </div>
+
+      <div id="profileStatsHeader" style="display:flex; align-items:center; gap:14px; padding:14px; background:rgba(7,11,20,0.6); border-radius:14px; margin-bottom:16px;"></div>
+
+      <div style="margin-bottom:14px;">
+        <label class="label">ชื่อผู้เล่น (2–24 ตัวอักษร)</label>
+        <input class="input" id="profileNameInput" maxlength="24" placeholder="กรอกชื่อผู้เล่น..." />
+      </div>
+
+      <div style="margin-bottom:18px;">
+        <label class="label">เลือกตัวละคร (Avatar)</label>
+        <div class="avatar-picker" id="avatarPicker"></div>
+      </div>
+
+      <div id="profileAchievementsWrap" style="margin-bottom:18px;"></div>
+
+      <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-outline btn-sm" onclick="App.switchToNewPlayer()">🔄 สลับ / เพิ่มผู้เล่นใหม่</button>
+        <div style="display:flex; gap:10px;">
+          <button class="btn btn-ghost" onclick="App.closeModal('profileModal')">ปิด</button>
+          <button class="btn btn-primary" onclick="App.saveProfile()">💾 บันทึก</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TUTORIAL MODAL -->
+  <div class="modal-backdrop" id="tutorialModal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 class="text-gold">✨ คู่มือการเล่น</h3>
+        <button class="btn btn-sm btn-ghost" onclick="App.closeModal('tutorialModal')">✕</button>
+      </div>
+      <div id="tutorialStepBody"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:20px;">
+        <button class="btn btn-ghost btn-sm" id="tutPrevBtn" onclick="App.stepTutorial(-1)">← ย้อนกลับ</button>
+        <span class="text-muted" id="tutStepCounter" style="font-size:0.84rem;">1 / 3</span>
+        <button class="btn btn-primary btn-sm" id="tutNextBtn" onclick="App.stepTutorial(1)">ถัดไป →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEYS = {
+      PLAYERS: 'samakkhi_players_v1',
+      CURRENT_PLAYER_ID: 'samakkhi_current_player_id_v1'
+    };
+
+    const AVATARS = [
+      { id: 'scholar', label: 'จอมปราชญ์', svg: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#0b4f3f"/><circle cx="24" cy="19" r="8" fill="#f5dc9b"/><path d="M10 42c2-9 26-9 28 0" fill="#e5be67"/><path d="M16 14l8-7 8 7z" fill="#34d399"/></svg>' },
+      { id: 'king', label: 'กษัตริย์ลิจฉวี', svg: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#17223b"/><path d="M15 14l4-8 5 5 5-5 4 8z" fill="#facc15"/><circle cx="24" cy="22" r="8" fill="#fde68a"/><path d="M10 42c3-9 25-9 28 0" fill="#c89b3c"/></svg>' },
+      { id: 'brahmin', label: 'พราหมณ์เจ้าปัญญา', svg: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#272047"/><circle cx="24" cy="19" r="8" fill="#e8dfca"/><path d="M18 11c3-4 9-4 12 0" stroke="#f5dc9b" stroke-width="2.5" fill="none"/><path d="M10 42c2-9 26-9 28 0" fill="#faf6ee"/></svg>' },
+      { id: 'general', label: 'แม่ทัพมคธ', svg: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#4c131b"/><path d="M16 16l8-9 8 9z" fill="#e5be67"/><circle cx="24" cy="22" r="7.5" fill="#fde68a"/><path d="M10 42c3-8 25-8 28 0" fill="#b91c1c"/></svg>' },
+      { id: 'envoy', label: 'ราชทูต', svg: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#0f4c5c"/><circle cx="24" cy="20" r="8" fill="#f5dc9b"/><path d="M10 42c2-9 26-9 28 0" fill="#18a983"/><circle cx="24" cy="11" r="3" fill="#e5be67"/></svg>' },
+      { id: 'poet', label: 'กวีเอก', svg: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#2e2212"/><circle cx="24" cy="20" r="8" fill="#fde68a"/><path d="M10 42c2-9 26-9 28 0" fill="#b2872e"/><path d="M32 10l4-4-2 8z" fill="#34d399"/></svg>' },
+      { id: 'guard', label: 'ราชองครักษ์', svg: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#152b47"/><path d="M16 16h16l-2-6h-12z" fill="#94a3b8"/><circle cx="24" cy="22" r="7.5" fill="#f5dc9b"/><path d="M10 42c2-9 26-9 28 0" fill="#334155"/></svg>' },
+      { id: 'sage', label: 'บัณฑิตเวสาลี', svg: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#05382b"/><circle cx="24" cy="19" r="8" fill="#faf6ee"/><path d="M10 42c2-9 26-9 28 0" fill="#10785e"/><path d="M19 28h10" stroke="#facc15" stroke-width="2.5"/></svg>' }
+    ];
+
+    const ACHIEVEMENTS = [
+      { code: 'first_victory', name: 'First Victory', description: 'เล่นจบและชนะครั้งแรก', icon: '🏅' },
+      { code: 'word_master', name: 'Word Master', description: 'เชื่อมคำถูกสะสมครบ 20 คู่', icon: '🔗' },
+      { code: 'speed_master', name: 'Speed Master', description: 'ตอบเร็วและถูกสะสมครบ 10 ข้อ', icon: '⚡' },
+      { code: 'perfect_game', name: 'Perfect Game', description: 'ตอบถูกทุกข้อในหนึ่งเกม', icon: '💎' },
+      { code: 'literature_expert', name: 'Literature Expert', description: 'ผ่านด่านระดับ Hard สำเร็จ', icon: '📜' },
+      { code: 'combo_king', name: 'Combo King', description: 'ตอบถูกต่อเนื่องครบ 5 ข้อขึ้นไป', icon: '🔥' }
+    ];
+
+    // =========================================================================
+    // QUESTION BANK (สามัคคีเภทคำฉันท์ — ครบทั้ง 4 โหมด × 3 ระดับ)
+    // =========================================================================
+    const QUESTION_BANK = {
+      word_connection: {
+        easy: [
+          {
+            id: 'wc-e1', category: 'ตัวละครและผู้แต่ง', title: 'ปฐมบทแห่งสามัคคีเภท',
+            prompt: 'เชื่อมชื่อบุคคลให้ตรงกับบทบาทหน้าที่', time_limit_sec: 45, base_points: 100,
+            explanation: 'การรู้จักตัวละครและผู้ประพันธ์เป็นพื้นฐานสำคัญในการเข้าใจเรื่องสามัคคีเภทคำฉันท์',
+            pairs: [
+              { id: '1', left: 'วัสสการพราหมณ์', right: 'ปุโรหิตผู้ใช้อุบายทำลายความสามัคคี', note: 'วัสสการพราหมณ์เป็นปุโรหิตแคว้นมคธ' },
+              { id: '2', left: 'พระเจ้าอชาตศัตรู', right: 'กษัตริย์ผู้ครองแคว้นมคธ', note: 'พระเจ้าอชาตศัตรูทรงครองแคว้นมคธ' },
+              { id: '3', left: 'กษัตริย์ลิจฉวี', right: 'ผู้ปกครองแคว้นวัชชีด้วยความสามัคคี', note: 'กษัตริย์ลิจฉวีทรงปกครองแคว้นวัชชีร่วมกัน' },
+              { id: '4', left: 'นายชิต บุรทัต', right: 'ผู้ประพันธ์สามัคคีเภทคำฉันท์', note: 'แต่งเมื่อ พ.ศ. 2457 ในสมัยรัชกาลที่ 6' }
+            ]
+          },
+          {
+            id: 'wc-e2', category: 'สถานที่และที่มา', title: 'ภูมิศาสตร์และรากฐานวรรณคดี',
+            prompt: 'เชื่อมชื่อสถานที่และคัมภีร์ให้ตรงกับความหมาย', time_limit_sec: 45, base_points: 100,
+            explanation: 'เค้าโครงเรื่องมาจากมหาปรินิพพานสูตรในพระไตรปิฎก',
+            pairs: [
+              { id: '1', left: 'แคว้นวัชชี', right: 'ดินแดนของเหล่ากษัตริย์ลิจฉวี', note: 'แคว้นวัชชีเข้มแข็งด้วยความสามัคคี' },
+              { id: '2', left: 'เมืองเวสาลี', right: 'ราชธานีสำคัญของแคว้นวัชชี', note: 'เวสาลี (ไพศาลี) คือเมืองหลวงแคว้นวัชชี' },
+              { id: '3', left: 'แคว้นมคธ', right: 'แคว้นฝ่ายรุกรานที่มีกรุงราชคฤห์เป็นเมืองหลวง', note: 'พระเจ้าอชาตศัตรูทรงครองแคว้นมคธ' },
+              { id: '4', left: 'มหาปรินิพพานสูตร', right: 'ที่มาของเค้าโครงเรื่องในพระไตรปิฎก', note: 'เป็นพระสูตรในทีฆนิกาย' }
+            ]
+          },
+          {
+            id: 'wc-e3', category: 'คำศัพท์พื้นฐาน', title: 'ถอดความคำศัพท์ในคำฉันท์',
+            prompt: 'เชื่อมคำศัพท์วรรณคดีให้ตรงกับความหมาย', time_limit_sec: 45, base_points: 100,
+            explanation: 'คำฉันท์นิยมใช้คำบาลี-สันสกฤตเพื่อความไพเราะตามครุลหุ',
+            pairs: [
+              { id: '1', left: 'สามัคคีเภท', right: 'การแตกความสามัคคี', note: 'เภท แปลว่า การแตกหรือการทำลาย' },
+              { id: '2', left: 'ปุโรหิต', right: 'พราหมณ์ที่ปรึกษาพระมหากษัตริย์', note: 'เป็นที่ปรึกษาราชการแผ่นดิน' },
+              { id: '3', left: 'กลอุบาย', right: 'แผนลวงเพื่อทำลายฝ่ายตรงข้าม', note: 'เป็นวิธีการชิงความได้เปรียบโดยไม่ต้องรบตรงๆ' },
+              { id: '4', left: 'ราชทัณฑ์', right: 'การลงโทษตามอาญาแผ่นดิน', note: 'เช่น การเฆี่ยนตีและเนรเทศในเรื่อง' }
+            ]
+          }
+        ],
+        medium: [
+          {
+            id: 'wc-m1', category: 'ตัวละครและเหตุการณ์', title: 'สายใยแห่งกลยุทธ์',
+            prompt: 'เชื่อมตัวละครให้ตรงกับเหตุการณ์สำคัญ', time_limit_sec: 50, base_points: 100,
+            explanation: 'แผนของวัสสการพราหมณ์ดำเนินเป็นขั้นเป็นตอนตั้งแต่แกล้งถูกเนรเทศจนถึงยุยง',
+            pairs: [
+              { id: '1', left: 'วัสสการพราหมณ์ (ในมคธ)', right: 'แกล้งทูลคัดค้านจนถูกเฆี่ยนตีและเนรเทศ', note: 'ยอมเจ็บตัวเพื่อตบตาชาวเมืองเวสาลี' },
+              { id: '2', left: 'เหล่ากษัตริย์ลิจฉวี', right: 'รับพราหมณ์ไว้เป็นอาจารย์และตุลาการ', note: 'ทรงเชื่อถือในความรู้และความยุติธรรม' },
+              { id: '3', left: 'กุมารลิจฉวี (ศิษย์)', right: 'แตกแยกเพราะสงสัยว่าเพื่อนนำความลับไปฟ้อง', note: 'ถูกเรียกไปถามในที่ลับทีละคน' },
+              { id: '4', left: 'พระเจ้าอชาตศัตรู', right: 'ยกทัพยึดครองแคว้นวัชชีโดยไม่ต้องรบหนัก', note: 'ทรงยกทัพเมื่อได้รับข่าวลับจากพราหมณ์' }
+            ]
+          },
+          {
+            id: 'wc-m2', category: 'ธรรมะและสัญลักษณ์', title: 'ธรรมแห่งความไม่เสื่อม',
+            prompt: 'เชื่อมแนวคิดและสัญลักษณ์ให้ตรงกับบทบาท', time_limit_sec: 50, base_points: 100,
+            explanation: 'ตราบใดที่ยึดมั่นในอปริหานิยธรรม แคว้นวัชชีก็ไม่อาจถูกตีแตกได้',
+            pairs: [
+              { id: '1', left: 'อปริหานิยธรรม 7', right: 'ธรรมอันเป็นเหตุแห่งความไม่เสื่อม', note: 'หลักธรรม 7 ประการของชาววัชชี' },
+              { id: '2', left: 'กลองนัดประชุม', right: 'สัญญาณรวมสภาที่ไร้ผู้ขานรับเมื่อแตกสามัคคี', note: 'ตีกลองแล้วไม่มีกษัตริย์มาร่วมสภา' },
+              { id: '3', left: 'การถามในที่ลับ', right: 'กลวิธีสร้างความคลางแคลงใจระหว่างศิษย์', note: 'เพาะความสงสัยโดยไม่ต้องใส่ร้ายตรงๆ' },
+              { id: '4', left: 'สารลับสู่ราชคฤห์', right: 'สัญญาณให้กองทัพมคธเคลื่อนพลเข้ายึดเมือง', note: 'ส่งข่าวเมื่อแผนทำลายสามัคคีสำเร็จ' }
+            ]
+          },
+          {
+            id: 'wc-m3', category: 'คำประพันธ์', title: 'ลีลาฉันทลักษณ์แห่งชิต บุรทัต',
+            prompt: 'เชื่อมชื่อฉันท์และกาพย์ให้ตรงกับลักษณะเด่น', time_limit_sec: 50, base_points: 100,
+            explanation: 'กวีเลือกใช้ฉันท์และกาพย์หลายชนิดสลับกันตามอารมณ์ของเรื่อง',
+            pairs: [
+              { id: '1', left: 'อินทรวิเชียรฉันท์ 11', right: 'ฉันท์ 11 คำ ใช้ดำเนินเรื่องและบทเจรจา', note: 'จังหวะกระชับ สง่างาม' },
+              { id: '2', left: 'สัททุลวิกกีฬิตฉันท์ 19', right: 'ฉันท์ 19 คำ จังหวะหนักแน่นใช้ตอนอารมณ์เข้มข้น', note: 'ใช้ในฉากกริ้วเกรี้ยวและลงทัณฑ์' },
+              { id: '3', left: 'กาพย์ฉบัง 16', right: 'กาพย์ 16 คำ ใช้บรรยายเหตุการณ์ได้อย่างคล่องตัว', note: 'ใช้สลับกับฉันท์เพื่อความลื่นไหล' },
+              { id: '4', left: 'วสันตดิลกฉันท์ 14', right: 'ฉันท์ 14 คำ จังหวะไพเราะใช้พรรณนาและให้ข้อคิด', note: 'นิยมใช้ในบทชมความงามหรือข้อคิด' }
+            ]
+          }
+        ],
+        hard: [
+          {
+            id: 'wc-h1', category: 'วิเคราะห์เหตุการณ์', title: 'เจาะลึกกลยุทธ์และสัจธรรม',
+            prompt: 'เชื่อมพฤติกรรมในเรื่องให้ตรงกับการวิเคราะห์เชิงลึก', time_limit_sec: 60, base_points: 120,
+            explanation: 'เหตุการณ์ในเรื่องสะท้อนจิตวิทยาการเมืองและความเปราะบางของความไว้ใจ',
+            pairs: [
+              { id: '1', left: 'ยอมรับทัณฑ์เฆี่ยนตีต่อหน้าธารกำนัล', right: 'สร้างความน่าเชื่อถือด้วยความเจ็บปวดเพื่อตบตาศัตรู', note: 'ทำให้ฝ่ายตรงข้ามเชื่อว่าแปรพักตร์จริง' },
+              { id: '2', left: 'กล่าวคำคลุมเครือว่าเพื่อนเล่าความลับ', right: 'ใช้จิตวิทยาเพาะความระแวงโดยไม่ต้องใส่ร้ายตรงๆ', note: 'อาศัยการคิดไปเองเมื่อขาดการสื่อสาร' },
+              { id: '3', left: 'ไม่สืบสวนความจริงก่อนโกรธเคือง', right: 'ขาดวิจารณญาณและการตรวจสอบข้อเท็จจริงร่วมกัน', note: 'ด่วนตัดสินจากอคติเป็นเหตุแห่งความเสื่อม' },
+              { id: '4', left: 'ความพ่ายแพ้ของแคว้นวัชชี', right: 'ความแตกแยกภายในทำลายชาติได้เร็วกว่าศัตรูภายนอก', note: 'ศัตรูภายนอกแพ้พ่ายต่อเอกภาพภายใน' }
+            ]
+          },
+          {
+            id: 'wc-h2', category: 'บริบทและวรรณศิลป์', title: 'วรรณคดีกับบริบทสังคมไทย',
+            prompt: 'เชื่อมองค์ประกอบทางประวัติศาสตร์ให้ตรงกับการตีความ', time_limit_sec: 60, base_points: 120,
+            explanation: 'แต่งขึ้นเพื่อปลุกจิตสำนึกความสามัคคีในสมัยรัชกาลที่ 6',
+            pairs: [
+              { id: '1', left: 'ประพันธ์ขึ้นใน พ.ศ. 2457 (ร.6)', right: 'ปลุกใจให้คนในชาติสามัคคีในยุคภัยคุกคามโลก', note: 'ช่วงสงครามโลกครั้งที่ 1 และหลัง ร.ศ. 130' },
+              { id: '2', left: 'อรรถกถาสุมังคลวิลาสินี', right: 'แหล่งอ้างอิงที่ขยายรายละเอียดกลอุบายของพราหมณ์', note: 'ขยายความเรื่องวัสสการพราหมณ์ใช้เวลา 3 ปี' },
+              { id: '3', left: 'รับผู้ลี้ภัยเป็นอาจารย์ราชโอรส', right: 'ความเมตตาต้องควบคู่กับความรอบคอบในการตรวจสอบ', note: 'ข้อควรระวังเรื่องความไว้ใจฝ่ายศัตรู' },
+              { id: '4', left: 'หมั่นประชุมเนืองนิตย์', right: 'กลไกประชาคมช่วยป้องกันข่าวลือและความระแวง', note: 'หัวใจของอปริหานิยธรรมข้อแรก' }
+            ]
+          }
+        ]
+      },
+
+      story_timeline: {
+        easy: [
+          {
+            id: 'st-e1', category: 'โครงเรื่องหลัก', title: 'เส้นทางกลอุบายสู่การเสียแคว้นวัชชี',
+            prompt: 'เรียงลำดับเหตุการณ์ตั้งแต่ต้นจนจบ', time_limit_sec: 60, base_points: 100,
+            explanation: 'เริ่มจากแผนลับในมคธ การแสร้งถูกเนรเทศ การยุยงในเวสาลี และจบที่การเสียเมือง',
+            events: [
+              { id: 'e1', text: 'พระเจ้าอชาตศัตรูปรารถนาจะตีแคว้นวัชชี แต่วัสสการพราหมณ์แนะว่าต้องทำลายความสามัคคีก่อน', order: 1 },
+              { id: 'e2', text: 'วัสสการพราหมณ์แกล้งทูลค้านการรบจนถูกเฆี่ยนตีและเนรเทศ เดินทางเข้าสู่แคว้นวัชชี', order: 2 },
+              { id: 'e3', text: 'กษัตริย์ลิจฉวีทรงไว้วางใจ จึงแต่งตั้งวัสสการพราหมณ์เป็นอาจารย์สอนโอรสและเป็นตุลาการ', order: 3 },
+              { id: 'e4', text: 'วัสสการพราหมณ์ใช้อุบายลวงให้ศิษย์และกษัตริย์ลิจฉวีเกิดความระแวงแคลงใจกัน', order: 4 },
+              { id: 'e5', text: 'แคว้นวัชชีแตกความสามัคคีไม่ยอมเข้าประชุมสภา พระเจ้าอชาตศัตรูจึงยกทัพเข้ายึดครองได้โดยง่าย', order: 5 }
+            ]
+          },
+          {
+            id: 'st-e2', category: 'เหตุการณ์ต้นเรื่อง', title: 'แผนการลับในราชสำนักมคธ',
+            prompt: 'เรียงลำดับช่วงวางแผนระหว่างพระเจ้าอชาตศัตรูและวัสสการพราหมณ์', time_limit_sec: 50, base_points: 100,
+            explanation: 'วัสสการพราหมณ์ยอมรับทัณฑ์รุนแรงเพื่อให้อุบายดูสมจริงที่สุด',
+            events: [
+              { id: 'e1', text: 'พระเจ้าอชาตศัตรูทรงปรึกษาข้อราชการเรื่องการยกทัพไปปราบแคว้นวัชชี', order: 1 },
+              { id: 'e2', text: 'วัสสการพราหมณ์ทูลว่ากษัตริย์ลิจฉวียังสามัคคีกัน ยากที่จะเอาชนะด้วยกำลังทหาร', order: 2 },
+              { id: 'e3', text: 'วัสสการพราหมณ์ถวายอุบายลับและขอให้ลงทัณฑ์ตนอย่างหนักเพื่อลวงสายตาผู้อื่น', order: 3 },
+              { id: 'e4', text: 'พระเจ้าอชาตศัตรูรับสั่งให้เฆี่ยนตี โกนศีรษะ และขับไล่วัสสการพราหมณ์ออกจากแคว้นมคธ', order: 4 }
+            ]
+          }
+        ],
+        medium: [
+          {
+            id: 'st-m1', category: 'เหตุการณ์ในแคว้นวัชชี', title: 'เมื่อพราหมณ์เข้าสู่เวสาลี',
+            prompt: 'เรียงลำดับตั้งแต่พราหมณ์มาถึงเวสาลีจนได้รับตำแหน่ง', time_limit_sec: 60, base_points: 100,
+            explanation: 'พราหมณ์ใช้ความสุภาพและความสามารถจนได้รับความไว้วางใจอย่างเต็มเปี่ยม',
+            events: [
+              { id: 'e1', text: 'วัสสการพราหมณ์เดินทางมาถึงเมืองเวสาลีในสภาพบอบช้ำจากการถูกลงทัณฑ์', order: 1 },
+              { id: 'e2', text: 'กษัตริย์ลิจฉวีทรงทราบเรื่องจึงเสด็จมาไต่ถามด้วยความสงสัยและเห็นใจ', order: 2 },
+              { id: 'e3', text: 'วัสสการพราหมณ์ทูลเล่าว่าตนถูกเนรเทศเพราะทูลคัดค้านไม่ให้รบกับแคว้นวัชชี', order: 3 },
+              { id: 'e4', text: 'กษัตริย์ลิจฉวีทรงเชื่อและตั้งให้เป็นตุลาการและอาจารย์สอนศิลปวิทยา', order: 4 },
+              { id: 'e5', text: 'วัสสการพราหมณ์สอนศิษย์และวินิจฉัยคดีอย่างยุติธรรมจนเป็นที่เคารพรักทั่วพระนคร', order: 5 }
+            ]
+          },
+          {
+            id: 'st-m2', category: 'กลวิธียุยง', title: 'เมล็ดพันธุ์แห่งความระแวง',
+            prompt: 'เรียงลำดับกลวิธียุยงที่ทำให้กษัตริย์ลิจฉวีแตกแยก', time_limit_sec: 60, base_points: 100,
+            explanation: 'พราหมณ์ใช้การถามในที่ลับสลับกับการพูดคลุมเครือจนศิษย์เข้าใจผิดกันเอง',
+            events: [
+              { id: 'e1', text: 'วัสสการพราหมณ์เรียกศิษย์คนหนึ่งเข้าไปถามเรื่องราวในที่ลับตามลำพัง', order: 1 },
+              { id: 'e2', text: 'เมื่อศิษย์คนอื่นถาม ศิษย์คนแรกตอบตามจริงว่าอาจารย์ถามเรื่องทั่วไป', order: 2 },
+              { id: 'e3', text: 'พราหมณ์เรียกศิษย์คนที่สองมาถามในที่ลับ แล้วเอ่ยถึงศิษย์คนแรกทำนองว่ามาเล่าความลับ', order: 3 },
+              { id: 'e4', text: 'ความหวาดระแวงลุกลามไปในหมู่โอรสและขยายสู่พระบิดาซึ่งเป็นกษัตริย์ลิจฉวี', order: 4 },
+              { id: 'e5', text: 'กษัตริย์ลิจฉวีเกิดความโกรธเคืองกันเองและไม่ยอมร่วมปรึกษาราชการดังเช่นเคย', order: 5 }
+            ]
+          }
+        ],
+        hard: [
+          {
+            id: 'st-h1', category: 'จุดแตกหัก', title: 'อวสานแห่งสภาเวสาลี',
+            prompt: 'เรียงลำดับเหตุการณ์ช่วงวิกฤตการณ์ก่อนแคว้นวัชชีล่มสลาย', time_limit_sec: 70, base_points: 120,
+            explanation: 'สะท้อนผลจากการละทิ้งอปริหานิยธรรมข้อแรก คือการหมั่นประชุมร่วมกัน',
+            events: [
+              { id: 'e1', text: 'กษัตริย์ลิจฉวีแต่ละพระองค์เริ่มแคลงพระทัยและแบ่งพรรคแบ่งพวกกันภายในราชสำนัก', order: 1 },
+              { id: 'e2', text: 'มีการตีกลองสัญญาณนัดประชุมราชการตามโบราณราชประเพณีแห่งแคว้นวัชชี', order: 2 },
+              { id: 'e3', text: 'ไม่มีกษัตริย์พระองค์ใดเสด็จมาร่วมประชุม ต่างอ้างเหตุและเกี่ยงงอนกัน', order: 3 },
+              { id: 'e4', text: 'วัสสการพราหมณ์เห็นแคว้นวัชชีแตกแยกสิ้นแล้ว จึงลอบส่งข่าวลับกลับไปยังแคว้นมคธ', order: 4 },
+              { id: 'e5', text: 'พระเจ้าอชาตศัตรูยกทัพข้ามเขตแดนเข้ายึดเมืองเวสาลีได้โดยปราศจากผู้ต้านทาน', order: 5 }
+            ]
+          },
+          {
+            id: 'st-h2', category: 'วิเคราะห์เหตุและผล', title: 'ห่วงโซ่แห่งความพินาศ',
+            prompt: 'เรียงลำดับเหตุและผลเชิงวิเคราะห์ของความล่มสลาย', time_limit_sec: 70, base_points: 120,
+            explanation: 'ความพินาศเกิดจากความประมาท ความระแวง การขาดสติไต่สวน และความแตกแยก',
+            events: [
+              { id: 'e1', text: 'ความเชื่อใจผู้แปรพักตร์จากแคว้นศัตรูโดยไม่ตรวจสอบเจตนาที่แท้จริงให้ถี่ถ้วน', order: 1 },
+              { id: 'e2', text: 'การมอบอำนาจทางการศึกษาและตุลาการให้คนนอกเข้าใกล้ชิดชนชั้นปกครอง', order: 2 },
+              { id: 'e3', text: 'การเชื่อคำพูดคลุมเครือในที่ลับโดยไม่ตรวจสอบข้อเท็จจริงระหว่างมิตรสหาย', order: 3 },
+              { id: 'e4', text: 'การละทิ้งอปริหานิยธรรมและหยุดการประชุมปรึกษาหารือร่วมกัน', order: 4 },
+              { id: 'e5', text: 'ความอ่อนแอทางเอกภาพที่เปิดโอกาสให้กองทัพมคธเข้ายึดครองได้โดยง่าย', order: 5 }
+            ]
+          }
+        ]
+      },
+
+      mystery_challenge: {
+        easy: [
+          {
+            id: 'my-e1', category: 'ตัวละคร', title: 'ปริศนาบุคคลสำคัญ 1',
+            prompt: 'บุคคลผู้นี้คือผู้ใดในเรื่องสามัคคีเภทคำฉันท์?', time_limit_sec: 45,
+            explanation: 'วัสสการพราหมณ์ เป็นปุโรหิตของพระเจ้าอชาตศัตรู ผู้ยอมเจ็บตัวเพื่อเข้าไปยุยงกษัตริย์ลิจฉวี',
+            hints: [
+              'เป็นบุคคลสำคัญที่มีบทบาทในการวางแผนทำลายศัตรูจากภายใน',
+              'เคยแกล้งถูกเฆี่ยนตีและโกนศีรษะเพื่อตบตาชาวเมืองเวสาลี',
+              'เป็นปุโรหิตพราหมณ์ที่ปรึกษาของพระเจ้าอชาตศัตรู'
+            ],
+            choices: ['วัสสการพราหมณ์', 'พระเจ้าอชาตศัตรู', 'นายชิต บุรทัต', 'กษัตริย์ลิจฉวี'],
+            answer: 'วัสสการพราหมณ์'
+          },
+          {
+            id: 'my-e2', category: 'ตัวละคร', title: 'ปริศนาจอมราชันย์',
+            prompt: 'กษัตริย์พระองค์นี้คือผู้ใด?', time_limit_sec: 45,
+            explanation: 'พระเจ้าอชาตศัตรูทรงเป็นกษัตริย์แห่งแคว้นมคธ ผู้ปรารถนาเข้ายึดครองแคว้นวัชชี',
+            hints: [
+              'ทรงเป็นพระมหากษัตริย์ผู้มีพระราชประสงค์จะแผ่พระราชอำนาจ',
+              'ทรงร่วมวางแผนลับกับปุโรหิตโดยแสร้งลงทัณฑ์ปุโรหิต',
+              'ทรงครองราชย์ ณ แคว้นมคธ และยกทัพยึดแคว้นวัชชีได้ในตอนท้าย'
+            ],
+            choices: ['พระเจ้าอชาตศัตรู', 'วัสสการพราหมณ์', 'พระเจ้าพิมพิสาร', 'กษัตริย์ลิจฉวี'],
+            answer: 'พระเจ้าอชาตศัตรู'
+          },
+          {
+            id: 'my-e3', category: 'สถานที่', title: 'ปริศนาดินแดนแห่งสภา',
+            prompt: 'สถานที่แห่งนี้คือที่ใด?', time_limit_sec: 45,
+            explanation: 'แคว้นวัชชี (ราชธานีคือเมืองเวสาลี) เป็นแคว้นของเหล่ากษัตริย์ลิจฉวี',
+            hints: [
+              'เป็นดินแดนที่เข้มแข็งมั่นคงมากจนศัตรูไม่อาจรบชนะได้ในตอนแรก',
+              'ปกครองโดยหมู่กษัตริย์ที่ยึดมั่นในอปริหานิยธรรมและการประชุมสภา',
+              'มีราชธานีชื่อว่าเมืองเวสาลี เป็นที่ตั้งของเหล่ากษัตริย์ลิจฉวี'
+            ],
+            choices: ['แคว้นวัชชี', 'แคว้นมคธ', 'เมืองราชคฤห์', 'กรุงกบิลพัสดุ์'],
+            answer: 'แคว้นวัชชี'
+          },
+          {
+            id: 'my-e4', category: 'ผู้แต่ง', title: 'ปริศนากวีเอกแห่งคำฉันท์',
+            prompt: 'กวีผู้นี้คือใคร?', time_limit_sec: 45,
+            explanation: 'นายชิต บุรทัต (ชิต ชวางกูร) ประพันธ์สามัคคีเภทคำฉันท์เมื่อ พ.ศ. 2457',
+            hints: [
+              'เป็นกวีไทยผู้เชี่ยวชาญในการแต่งคำฉันท์ในสมัยรัชกาลที่ 6',
+              'แต่งวรรณคดีเรื่องนี้ขึ้นเมื่อปี พ.ศ. 2457 ขณะมีอายุประมาณ 22 ปี',
+              'มีนามเดิมว่า ชิต ชวางกูร และใช้นามสกุลพระราชทานว่า บุรทัต'
+            ],
+            choices: ['นายชิต บุรทัต', 'น.ม.ส.', 'พระยาศรีสุนทรโวหาร', 'สุนทรภู่'],
+            answer: 'นายชิต บุรทัต'
+          }
+        ],
+        medium: [
+          {
+            id: 'my-m1', category: 'หลักธรรม', title: 'ปริศนาธรรมคุ้มครองนคร',
+            prompt: 'หลักธรรมนี้มีชื่อเรียกว่าอะไร?', time_limit_sec: 50,
+            explanation: 'อปริหานิยธรรม 7 ประการ เป็นธรรมอันไม่เป็นที่ตั้งแห่งความเสื่อม',
+            hints: [
+              'เป็นหลักปฏิบัติที่ทำให้ผู้ปกครองและบ้านเมืองเจริญมั่นคง ไม่เสื่อมถอย',
+              'ประกอบด้วย 7 ประการ เช่น หมั่นประชุมเนืองนิตย์ เคารพผู้ใหญ่ ไม่ข่มเหงสตรี',
+              'ชื่อหลักธรรมในมหาปรินิพพานสูตรที่เป็นเกราะป้องกันแคว้นวัชชี'
+            ],
+            choices: ['อปริหานิยธรรม 7', 'ทศพิธราชธรรม 10', 'สังคหวัตถุ 4', 'พรหมวิหาร 4'],
+            answer: 'อปริหานิยธรรม 7'
+          },
+          {
+            id: 'my-m2', category: 'เหตุการณ์', title: 'ปริศนาสัญญาณไร้เสียงตอบรับ',
+            prompt: 'เหตุการณ์นี้หมายถึงเหตุการณ์ใด?', time_limit_sec: 50,
+            explanation: 'เมื่อกษัตริย์ลิจฉวีแตกสามัคคี แม้ตีกลองนัดประชุมก็ไม่มีผู้ใดมาเข้าร่วม',
+            hints: [
+              'เป็นเหตุการณ์ที่เป็นดัชนีชี้วัดความสามัคคีของเหล่ากษัตริย์ลิจฉวี',
+              'ใช้เครื่องดนตรีประเภทเครื่องตีเป็นสัญญาณแจ้งข่าวแก่สมาชิกสภา',
+              'ในตอนท้ายเรื่อง แม้ทำสิ่งนี้แล้วก็ไม่มีกษัตริย์พระองค์ใดเสด็จมาประชุมเลย'
+            ],
+            choices: ['การตีกลองนัดประชุมสภากษัตริย์ลิจฉวี', 'การเปิดประตูเมืองต้อนรับทูตมคธ', 'พิธีราชาภิเษกพระเจ้าอชาตศัตรู', 'การป่าวประกาศเนรเทศพราหมณ์'],
+            answer: 'การตีกลองนัดประชุมสภากษัตริย์ลิจฉวี'
+          },
+          {
+            id: 'my-m3', category: 'ความเป็นมา', title: 'ปริศนาคัมภีร์ต้นฉบับ',
+            prompt: 'คัมภีร์ที่เป็นต้นเค้าของเรื่องนี้คือข้อใด?', time_limit_sec: 50,
+            explanation: 'นำเค้าโครงมาจากมหาปรินิพพานสูตรในพระสุตตันตปิฎก ทีฆนิกาย',
+            hints: [
+              'เป็นพระสูตรสำคัญในพระสุตตันตปิฎก ทีฆนิกาย',
+              'กล่าวถึงพุทธดำรัสที่ตรัสแก่พระอานนท์เรื่องเหตุที่กษัตริย์วัชชีจะไม่เสื่อม',
+              'เป็นพระสูตรที่เป็นที่มาของเค้าโครงเรื่องสามัคคีเภทคำฉันท์'
+            ],
+            choices: ['มหาปรินิพพานสูตร', 'ทศชาติชาดก', 'ธรรมบท', 'มิลินทปัญหา'],
+            answer: 'มหาปรินิพพานสูตร'
+          },
+          {
+            id: 'my-m4', category: 'สถานที่', title: 'ปริศนาราชธานีโบราณ',
+            prompt: 'เมืองหลวงแห่งนี้มีชื่อว่าอะไร?', time_limit_sec: 50,
+            explanation: 'เมืองเวสาลี (ไพศาลี) เป็นราชธานีของแคว้นวัชชี',
+            hints: [
+              'เป็นเมืองหลวงอันรุ่งเรืองและมีระเบียบแบบแผนการปกครองแบบคณาธิปไตย',
+              'เป็นที่ที่วัสสการพราหมณ์มาขอพึ่งพระบรมโพธิสมภารและรับหน้าที่สอนโอรส',
+              'ราชธานีของแคว้นวัชชี บางครั้งเรียกเพี้ยนว่าไพศาลี'
+            ],
+            choices: ['เมืองเวสาลี', 'เมืองราชคฤห์', 'เมืองสาวัตถี', 'เมืองพาราณสี'],
+            answer: 'เมืองเวสาลี'
+          }
+        ],
+        hard: [
+          {
+            id: 'my-h1', category: 'คำประพันธ์', title: 'ปริศนาฉันท์แห่งราชสีห์',
+            prompt: 'ฉันท์ชนิดนี้มีชื่อเรียกว่าอะไร?', time_limit_sec: 55,
+            explanation: 'สัททุลวิกกีฬิตฉันท์ 19 แปลว่าลีลาเสือโคร่ง ใช้ในบทอารมณ์โกรธ',
+            hints: [
+              'เป็นคำฉันท์ที่มีจังหวะค่อนข้างยาวและหนักแน่น ทรงพลัง',
+              'นิยมใช้ในฉากแสดงความโกรธเกรี้ยว เช่น ตอนพระเจ้าอชาตศัตรูกริ้วพราหมณ์',
+              'ชื่อมีความหมายว่าอาการเยื้องกรายของเสือโคร่ง มี 19 คำต่อบาท'
+            ],
+            choices: ['สัททุลวิกกีฬิตฉันท์ 19', 'อินทรวิเชียรฉันท์ 11', 'ภุชงคประยาตฉันท์ 12', 'มาลินีฉันท์ 15'],
+            answer: 'สัททุลวิกกีฬิตฉันท์ 19'
+          },
+          {
+            id: 'my-h2', category: 'กลวิธีในเรื่อง', title: 'ปริศนาตำแหน่งสร้างศรัทธา',
+            prompt: 'หน้าที่สองประการที่วัสสการพราหมณ์ได้รับในเมืองเวสาลีคือข้อใด?', time_limit_sec: 55,
+            explanation: 'ทรงแต่งตั้งเป็นตุลาการ (ผู้พิพากษา) และอาจารย์สอนศิลปวิทยาแก่กุมารลิจฉวี',
+            hints: [
+              'เป็นตำแหน่งที่ทำให้เข้าถึงทั้งชนชั้นปกครองและเยาวชนรุ่นใหม่',
+              'งานหนึ่งเกี่ยวกับการชี้ขาดคดีความ อีกงานเกี่ยวกับการอบรมสั่งสอนราชโอรส',
+              'ช่วยให้พราหมณ์มีโอกาสเรียกศิษย์มาถามในที่ลับได้อย่างแนบเนียน'
+            ],
+            choices: ['อาจารย์สอนศิลปวิทยาและตุลาการ', 'แม่ทัพใหญ่และราชทูต', 'มหาดเล็กและโหรหลวง', 'เจ้ากรมคลังและผู้ตรวจการ'],
+            answer: 'อาจารย์สอนศิลปวิทยาและตุลาการ'
+          },
+          {
+            id: 'my-h3', category: 'ความเป็นมา', title: 'ปริศนาอรรถกถาขยายความ',
+            prompt: 'คัมภีร์อรรถกถาที่เล่าอุบายของวัสสการพราหมณ์โดยละเอียดคือข้อใด?', time_limit_sec: 55,
+            explanation: 'สุมังคลวิลาสินี เป็นอรรถกถาอธิบายความในทีฆนิกาย',
+            hints: [
+              'เป็นคัมภีร์ชั้นอรรถกถาที่ขยายความพระไตรปิฎกในส่วนทีฆนิกาย',
+              'เล่าการแทรกซึมและยุยงกษัตริย์ลิจฉวีที่ใช้เวลาถึง 3 ปีของพราหมณ์',
+              'มีชื่อคัมภีร์แปลว่าความงามแห่งมงคล'
+            ],
+            choices: ['สุมังคลวิลาสินี', 'วิสุทธิมรรค', 'ปัญจตันตระ', 'ไตรภูมิพระร่วง'],
+            answer: 'สุมังคลวิลาสินี'
+          },
+          {
+            id: 'my-h4', category: 'คุณค่าด้านสังคม', title: 'ปริศนาบริบทแห่งยุคสมัย',
+            prompt: 'จุดมุ่งหมายสำคัญที่นายชิต บุรทัต ประพันธ์สามัคคีเภทคำฉันท์คือข้อใด?', time_limit_sec: 55,
+            explanation: 'แต่งเมื่อ พ.ศ. 2457 เพื่อให้คนไทยตระหนักถึงความสำคัญของความสามัคคีในชาติ',
+            hints: [
+              'เป็นเจตนารมณ์ทางการเมืองและสังคมในสมัยรัชกาลที่ 6',
+              'เกิดขึ้นท่ามกลางบรรยากาศความตึงเครียดของสงครามโลกครั้งที่ 1 และเหตุการณ์ ร.ศ. 130',
+              'มุ่งเตือนสติให้คนในชาติเห็นภัยของการแตกแยกและหันมาร่วมใจเป็นหนึ่งเดียว'
+            ],
+            choices: ['ปลุกใจให้คนไทยเห็นคุณค่าของความสามัคคีเพื่อรักษาเอกราช', 'บันทึกพระราชพิธีบรมราชาภิเษก', 'ส่งเสริมการค้าขายทางทะเล', 'สอนวิธีจัดทัพพิชัยสงคราม'],
+            answer: 'ปลุกใจให้คนไทยเห็นคุณค่าของความสามัคคีเพื่อรักษาเอกราช'
+          }
+        ]
+      },
+
+      quick_quiz: {
+        easy: [
+          { id: 'qq-e1', category: 'ผู้แต่ง', title: 'ผู้ประพันธ์', prompt: 'ใครคือผู้ประพันธ์วรรณคดีเรื่อง "สามัคคีเภทคำฉันท์"?', choices: ['นายชิต บุรทัต', 'พระมหามนตรี (ทรัพย์)', 'เจ้าพระยาพระคลัง (หน)', 'น.ม.ส.'], answer: 'นายชิต บุรทัต', explanation: 'นายชิต บุรทัต ประพันธ์สามัคคีเภทคำฉันท์ในปี พ.ศ. 2457', time_limit_sec: 25 },
+          { id: 'qq-e2', category: 'ตัวละคร', title: 'ปุโรหิตแคว้นมคธ', prompt: 'ตัวละครใดเป็นผู้คิดและดำเนินกลอุบายเข้าไปยุยงให้กษัตริย์ลิจฉวีแตกสามัคคี?', choices: ['วัสสการพราหมณ์', 'พระเจ้าอชาตศัตรู', 'พระเจ้าพิมพิสาร', 'มหาอำมาตย์สุนทร'], answer: 'วัสสการพราหมณ์', explanation: 'วัสสการพราหมณ์ ปุโรหิตแคว้นมคธ เป็นผู้วางแผนและลงมือยุยงด้วยตนเอง', time_limit_sec: 25 },
+          { id: 'qq-e3', category: 'สถานที่', title: 'เมืองหลวงแคว้นวัชชี', prompt: 'กษัตริย์ลิจฉวีทรงปกครองแคว้นวัชชี โดยมีเมืองใดเป็นราชธานี?', choices: ['เมืองเวสาลี', 'เมืองราชคฤห์', 'เมืองตักศิลา', 'เมืองมิถิลา'], answer: 'เมืองเวสาลี', explanation: 'เมืองเวสาลี (ไพศาลี) เป็นราชธานีของแคว้นวัชชี', time_limit_sec: 25 },
+          { id: 'qq-e4', category: 'ชื่อเรื่อง', title: 'ความหมายของสามัคคีเภท', prompt: 'คำว่า "สามัคคีเภท" มีความหมายตรงกับข้อใด?', choices: ['การแตกความสามัคคี', 'การสร้างความสามัคคี', 'การรวมแผ่นดินเป็นหนึ่งเดียว', 'การเจรจาสงบศึก'], answer: 'การแตกความสามัคคี', explanation: '"เภท" แปลว่า การแตกหรือการทำลาย', time_limit_sec: 25 },
+          { id: 'qq-e5', category: 'ตัวละคร', title: 'กษัตริย์ฝ่ายรุกราน', prompt: 'พระเจ้าอชาตศัตรูทรงเป็นกษัตริย์ผู้ครองแคว้นใด?', choices: ['แคว้นมคธ', 'แคว้นวัชชี', 'แคว้นโกศล', 'แคว้นกาสี'], answer: 'แคว้นมคธ', explanation: 'พระเจ้าอชาตศัตรูทรงครองแคว้นมคธ มีกรุงราชคฤห์เป็นราชธานี', time_limit_sec: 25 },
+          { id: 'qq-e6', category: 'คำประพันธ์', title: 'ประเภทคำประพันธ์', prompt: 'วรรณคดีเรื่องสามัคคีเภทคำฉันท์แต่งด้วยคำประพันธ์ประเภทใดเป็นหลัก?', choices: ['ฉันท์และกาพย์', 'โคลงและร่าย', 'กลอนบทละครและกลอนเสภา', 'ร่ายยาวมหาชาติ'], answer: 'ฉันท์และกาพย์', explanation: 'แต่งด้วยฉันท์และกาพย์หลายชนิดสลับกัน โดยไม่มีโคลงหรือร่ายแทรก', time_limit_sec: 25 }
+        ],
+        medium: [
+          { id: 'qq-m1', category: 'หลักธรรม', title: 'หลักธรรมชาววัชชี', prompt: 'หลักธรรมที่ทำให้กษัตริย์ลิจฉวีเข้มแข็งจนศัตรูไม่อาจเอาชนะได้คือหลักธรรมใด?', choices: ['อปริหานิยธรรม 7', 'เบญจศีล 5', 'อริยสัจ 4', 'ฆราวาสธรรม 4'], answer: 'อปริหานิยธรรม 7', explanation: 'อปริหานิยธรรม 7 ประการ เป็นธรรมอันไม่เป็นที่ตั้งแห่งความเสื่อม', time_limit_sec: 25 },
+          { id: 'qq-m2', category: 'เหตุการณ์', title: 'จุดเริ่มต้นแผนลับ', prompt: 'เหตุใดพระเจ้าอชาตศัตรูจึงสั่งเฆี่ยนตีและเนรเทศวัสสการพราหมณ์?', choices: ['เป็นกลอุบายตบตาให้กษัตริย์ลิจฉวีเชื่อว่าแปรพักตร์จริง', 'เพราะพราหมณ์ลอบขายความลับทางทหารจริง', 'เพราะพราหมณ์พ่ายแพ้ในการรบหน้าด่าน', 'เพราะพราหมณ์ปฏิเสธตำแหน่งปุโรหิต'], answer: 'เป็นกลอุบายตบตาให้กษัตริย์ลิจฉวีเชื่อว่าแปรพักตร์จริง', explanation: 'เป็นการแสร้งลงโทษตามแผนที่ตกลงกันไว้ล่วงหน้า', time_limit_sec: 25 },
+          { id: 'qq-m3', category: 'กลวิธี', title: 'ตำแหน่งในเวสาลี', prompt: 'เมื่อเข้าเมืองเวสาลี กษัตริย์ลิจฉวีทรงแต่งตั้งวัสสการพราหมณ์ให้รับหน้าที่ใด?', choices: ['ตุลาการและอาจารย์สอนศิลปวิทยาแก่โอรส', 'แม่ทัพหน้าและผู้ดูแลประตูเมือง', 'ราชทูตประจำแคว้นมคธ', 'เสนาบดีกระทรวงพระคลัง'], answer: 'ตุลาการและอาจารย์สอนศิลปวิทยาแก่โอรส', explanation: 'ทรงตั้งให้เป็นทั้งผู้พิพากษาและอาจารย์ของเหล่ากุมารลิจฉวี', time_limit_sec: 25 },
+          { id: 'qq-m4', category: 'กลวิธียุยง', title: 'วิธีสร้างความระแวง', prompt: 'วัสสการพราหมณ์ใช้วิธีใดทำให้เหล่ากุมารลิจฉวีเกิดความระแวงกัน?', choices: ['เรียกศิษย์มาถามในที่ลับทีละคนแล้วพูดคลุมเครือให้เข้าใจผิดว่าเพื่อนฟ้อง', 'ปลอมแปลงพระราชสาส์นตัดสิทธิ์ราชสมบัติ', 'ให้สินบนทหารยามใส่ร้ายแม่ทัพใหญ่', 'ปล่อยข่าวว่ามคธจะมอบรางวัลผู้ยอมจำนน'], answer: 'เรียกศิษย์มาถามในที่ลับทีละคนแล้วพูดคลุมเครือให้เข้าใจผิดว่าเพื่อนฟ้อง', explanation: 'ใช้วิธีถามทีละคนและเปรียบเปรยจนเกิดความสงสัยกันเอง', time_limit_sec: 25 },
+          { id: 'qq-m5', category: 'ที่มา', title: 'รากฐานพระไตรปิฎก', prompt: 'เค้าโครงเรื่องสามัคคีเภทคำฉันท์นำมาจากพระสูตรใด?', choices: ['มหาปรินิพพานสูตร', 'เวสสันดรชาดก', 'ธัมมจักกัปปวัตตนสูตร', 'มังคลัตถทีปนี'], answer: 'มหาปรินิพพานสูตร', explanation: 'นำมาจากมหาปรินิพพานสูตร ในทีฆนิกาย และอรรถกถาสุมังคลวิลาสินี', time_limit_sec: 25 },
+          { id: 'qq-m6', category: 'ปลายเรื่อง', title: 'สัญญาณการแตกสลาย', prompt: 'เหตุการณ์ใดแสดงให้เห็นว่ากษัตริย์ลิจฉวีแตกความสามัคคีจนสิ้นเชิงแล้ว?', choices: ['ตีกลองนัดประชุมราชการแต่ไม่มีผู้ใดมาร่วมสภา', 'กษัตริย์ลิจฉวีตีแคว้นมคธแล้วพ่ายแพ้', 'วัสสการพราหมณ์ถูกจับได้', 'ชาวเวสาลีอพยพหนีภัยแล้ง'], answer: 'ตีกลองนัดประชุมราชการแต่ไม่มีผู้ใดมาร่วมสภา', explanation: 'แม้ตีกลองนัดประชุมตามธรรมเนียมก็ไม่มีกษัตริย์พระองค์ใดเสด็จมา', time_limit_sec: 25 }
+        ],
+        hard: [
+          { id: 'qq-h1', category: 'วิเคราะห์', title: 'สาเหตุความสำเร็จของอุบาย', prompt: 'เหตุใดกลอุบายของวัสสการพราหมณ์จึงประสบความสำเร็จในแคว้นวัชชี?', choices: ['ขาดการตรวจสอบข้อเท็จจริงอย่างเปิดเผยและปล่อยให้ความระแวงครอบงำสติ', 'แคว้นวัชชีไม่มีกองทัพและอาวุธ', 'มคธส่งทหารนับหมื่นแฝงตัวเข้ามาก่อน', 'ชาวเวสาลีไม่รู้จักอปริหานิยธรรมเลย'], answer: 'ขาดการตรวจสอบข้อเท็จจริงอย่างเปิดเผยและปล่อยให้ความระแวงครอบงำสติ', explanation: 'กษัตริย์และโอรสหลงเชื่อความระแวงโดยไม่ไต่สวนความจริงร่วมกัน', time_limit_sec: 25 },
+          { id: 'qq-h2', category: 'วรรณศิลป์', title: 'ฉันทลักษณ์สื่ออารมณ์', prompt: 'ในฉากพระเจ้าอชาตศัตรูทรงแสร้งกริ้วลงโทษพราหมณ์ กวีเลือกใช้ฉันท์ชนิดใด?', choices: ['สัททุลวิกกีฬิตฉันท์ 19 และอีทิสังฉันท์ 20', 'วิชชุมมาลาฉันท์ 8', 'โตฏกฉันท์ 12', 'กาพย์ห่อโคลง'], answer: 'สัททุลวิกกีฬิตฉันท์ 19 และอีทิสังฉันท์ 20', explanation: 'มีจังหวะหนักแน่นทรงพลัง เหมาะแก่บทแสดงอารมณ์โกรธเกรี้ยว', time_limit_sec: 25 },
+          { id: 'qq-h3', category: 'ประวัติวรรณคดี', title: 'บริบทการประพันธ์', prompt: 'นายชิต บุรทัต ประพันธ์สามัคคีเภทคำฉันท์ในปี พ.ศ. 2457 ตรงกับรัชสมัยใด?', choices: ['พระบาทสมเด็จพระมงกุฎเกล้าเจ้าอยู่หัว (ร.6)', 'พระบาทสมเด็จพระจุลจอมเกล้าเจ้าอยู่หัว (ร.5)', 'พระบาทสมเด็จพระปกเกล้าเจ้าอยู่หัว (ร.7)', 'พระบาทสมเด็จพระจอมเกล้าเจ้าอยู่หัว (ร.4)'], answer: 'พระบาทสมเด็จพระมงกุฎเกล้าเจ้าอยู่หัว (ร.6)', explanation: 'แต่งขึ้นในรัชกาลที่ 6 พ.ศ. 2457', time_limit_sec: 25 },
+          { id: 'qq-h4', category: 'หลักธรรม', title: 'อปริหานิยธรรมข้อแรก', prompt: 'ข้อใดคือหัวใจสำคัญข้อแรกของอปริหานิยธรรม 7?', choices: ['หมั่นประชุมกันเนืองนิตย์และพร้อมเพรียงกันในการประชุม', 'เก็บภาษีอากรให้มากที่สุด', 'ห้ามคนต่างถิ่นเข้าแคว้นเด็ดขาด', 'มอบอำนาจเด็ดขาดให้กษัตริย์องค์เดียว'], answer: 'หมั่นประชุมกันเนืองนิตย์และพร้อมเพรียงกันในการประชุม', explanation: 'การประชุมหารืออย่างพร้อมเพรียงช่วยรักษาความเป็นปึกแผ่นของแคว้น', time_limit_sec: 25 },
+          { id: 'qq-h5', category: 'กลวิธีประพันธ์', title: 'การเปิดเรื่อง', prompt: 'นายชิต บุรทัต เริ่มต้นสามัคคีเภทคำฉันท์ด้วยบทใดตามขนบโบราณ?', choices: ['บทประณามพจน์นมัสการพระรัตนตรัยและสดุดีพระมหากษัตริย์', 'บทชมความงามแม่น้ำคงคา', 'บทสนทนาของทหารยาม', 'บทสรุปข้อคิดสอนใจทันที'], answer: 'บทประณามพจน์นมัสการพระรัตนตรัยและสดุดีพระมหากษัตริย์', explanation: 'เริ่มด้วยบทนมัสการพระรัตนตรัยและสรรเสริญพระบารมีพระมหากษัตริย์', time_limit_sec: 25 },
+          { id: 'qq-h6', category: 'การตีความ', title: 'แก่นเรื่อง', prompt: 'ข้อใดสะท้อนแก่นเรื่อง (Theme) ของสามัคคีเภทคำฉันท์ได้ตรงที่สุด?', choices: ['ความแตกความสามัคคีภายในเป็นเหตุแห่งความพินาศของบ้านเมือง', 'สงครามชนะได้ด้วยกำลังพลที่เหนือกว่าเท่านั้น', 'ความเมตตาเป็นจุดอ่อนที่ไม่ควรมี', 'อำนาจวาสนาขึ้นอยู่กับโชคชะตา'], answer: 'ความแตกความสามัคคีภายในเป็นเหตุแห่งความพินาศของบ้านเมือง', explanation: 'เมื่อคนในแตกสามัคคีย่อมตกเป็นเหยื่อของศัตรู แม้เคยเข้มแข็งเพียงใดก็ตาม', time_limit_sec: 25 }
+        ]
+      }
+    };
+
+    const KNOWLEDGE_CATEGORIES = [
+      { id: 'author', title: '1. ประวัติผู้แต่ง', subtitle: 'นายชิต บุรทัต (พ.ศ. 2435 – 2485)', body: '<p><strong>นายชิต บุรทัต</strong> นามเดิม ชิต ชวางกูร เกิดวันที่ 6 กันยายน พ.ศ. 2435 เคยบรรพชาเป็นสามเณรและศึกษาภาษาบาลีอย่างแตกฉาน ต่อมาได้รับพระราชทานนามสกุล “บุรทัต” จากรัชกาลที่ 6 ประพันธ์สามัคคีเภทคำฉันท์เมื่อ พ.ศ. 2457 ขณะอายุ 22 ปี</p>' },
+      { id: 'origin', title: '2. ประวัติความเป็นมา', subtitle: 'ที่มาและบริบท พ.ศ. 2457', body: '<p>นำเค้าโครงเรื่องมาจาก<strong>มหาปรินิพพานสูตร</strong> (พระสุตตันตปิฎก ทีฆนิกาย) และอรรถกถา<strong>สุมังคลวิลาสินี</strong> แต่งขึ้นในรัชกาลที่ 6 ท่ามกลางบรรยากาศสงครามโลกครั้งที่ 1 เพื่อปลุกใจให้คนไทยเห็นคุณค่าของความสามัคคี</p>' },
+      { id: 'prosody', title: '3. ลักษณะคำประพันธ์', subtitle: 'ฉันท์และกาพย์หลากชนิด', body: '<p>แต่งเป็นคำฉันท์ใช้ฉันท์และกาพย์หลายชนิดสลับกันตามอารมณ์เรื่อง เช่น อินทรวิเชียรฉันท์ 11, วสันตดิลกฉันท์ 14, สัททุลวิกกีฬิตฉันท์ 19, อีทิสังฉันท์ 20, กาพย์ฉบัง 16 และกาพย์สุรางคนางค์ 28 (ไม่มีโคลงหรือร่าย)</p>', verse: '“เอออุเหม่นะมึงชิช่างกระไร / ทุทาสสถุลฉะนี้ไฉน / ก็มาเป็น”', verseNote: 'สัททุลวิกกีฬิตฉันท์ 19 และอีทิสังฉันท์ 20 สื่ออารมณ์กริ้วเกรี้ยว' },
+      { id: 'synopsis', title: '4. เนื้อเรื่องโดยย่อ', subtitle: 'มคธลวงวัชชี', body: '<p>พระเจ้าอชาตศัตรูแห่งแคว้นมคธหวังยึดแคว้นวัชชี แต่กษัตริย์ลิจฉวีทรงสามัคคีกันมาก วัสสการพราหมณ์จึงเสนออุบายแสร้งถูกเฆี่ยนตีและเนรเทศเข้าไปยังเมืองเวสาลี จนได้รับแต่งตั้งเป็นอาจารย์โอรสและตุลาการ แล้วลอบถามศิษย์ในที่ลับทีละคนจนเกิดความระแวงแตกแยก ไม่เข้าประชุมสภา แคว้นมคธจึงเข้ายึดเมืองได้โดยง่าย</p>' },
+      { id: 'characters', title: '5. ตัวละครสำคัญ', subtitle: 'บุคคลหลักในเรื่อง', body: '<ul style="margin-left:20px; line-height:1.9;"><li><strong>วัสสการพราหมณ์:</strong> ปุโรหิตแคว้นมคธ ผู้ฉลาดและเจ้าเล่ห์</li><li><strong>พระเจ้าอชาตศัตรู:</strong> กษัตริย์แคว้นมคธ (กรุงราชคฤห์)</li><li><strong>เหล่ากษัตริย์ลิจฉวี:</strong> ผู้ปกครองแคว้นวัชชี (เมืองเวสาลี)</li><li><strong>กุมารลิจฉวี:</strong> พระโอรสที่ถูกยุยงให้ระแวงกัน</li></ul>' },
+      { id: 'events', title: '6. เหตุการณ์สำคัญ', subtitle: 'ลำดับเหตุการณ์หลัก', body: '<ol style="margin-left:20px; line-height:1.9;"><li>วางแผนลับในราชสำนักมคธ</li><li>แกล้งลงทัณฑ์เฆี่ยนตีและเนรเทศพราหมณ์</li><li>กษัตริย์ลิจฉวีตั้งพราหมณ์เป็นอาจารย์และตุลาการ</li><li>ถามศิษย์ในที่ลับสร้างความระแวง</li><li>ตีกลองนัดประชุมแต่ไร้ผู้มาสภา</li><li>แคว้นมคธยึดแคว้นวัชชีได้สำเร็จ</li></ol>' },
+      { id: 'techniques', title: '7. กลวิธีดำเนินเรื่อง', subtitle: 'ชั้นเชิงของกวี', body: '<p>เปิดเรื่องด้วยบทประณามพจน์ตามขนบ เลือกใช้ฉันท์และกาพย์ตรงตามอารมณ์ของฉาก และลำดับเหตุ-ผลทางจิตวิทยาได้อย่างสมจริง</p>' },
+      { id: 'literary', title: '8. คุณค่าด้านวรรณศิลป์', subtitle: 'ยอดแห่งคำฉันท์', body: '<p>ได้รับการยกย่องว่าเป็นยอดแห่งคำฉันท์สมัยรัตนโกสินทร์ เลือกสรรคำครุ-ลหุได้ไพเราะ สัมผัสกลมกลืน และสร้างจินตภาพชัดเจน</p>' },
+      { id: 'social', title: '9. คุณค่าด้านสังคม', subtitle: 'การปกครองและเอกภาพ', body: '<p>สะท้อนการปกครองที่ต้องอาศัยฉันทามติและการประชุมหารือร่วมกัน (อปริหานิยธรรม 7) เพื่อความมั่นคงของรัฐ</p>' },
+      { id: 'moral', title: '10. ข้อคิดจากเรื่อง', subtitle: 'สัจธรรมประจำใจ', body: '<ul style="margin-left:20px; line-height:1.9;"><li>ความสามัคคีคือเกราะป้องกันภัยที่แข็งแกร่งที่สุด</li><li>ความแตกแยกภายในนำไปสู่ความพินาศ</li><li>อย่าหลงเชื่อคำยุยงและความระแวงโดยไม่ไต่สวนหาความจริง</li></ul>' }
+    ];
+
+    function getAvatarSvg(id) { return (AVATARS.find(a => a.id === id) || AVATARS[0]).svg; }
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+    function getBangkokDateKey() {
+      const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      return parts;
+    }
+    function getBangkokWeekKey() {
+      const now = new Date();
+      const bkk = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Bangkok' }));
+      const day = (bkk.getDay() + 6) % 7; // Monday = 0
+      bkk.setDate(bkk.getDate() - day);
+      return `${bkk.getFullYear()}-${String(bkk.getMonth() + 1).padStart(2, '0')}-${String(bkk.getDate()).padStart(2, '0')}`;
+    }
+
+    // =========================================================================
+    // SOUND ENGINE & VISUAL FX
+    // =========================================================================
+    const SoundEngine = {
+      ctx: null,
+      muted: false,
+      init() {
+        if (!this.ctx && (window.AudioContext || window.webkitAudioContext)) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new Ctx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+      },
+      toggleMute() {
+        this.init();
+        this.muted = !this.muted;
+        const btn = document.getElementById('soundToggleBtn');
+        if (btn) btn.textContent = this.muted ? '🔇' : '🔊';
+        if (!this.muted) this.play('click');
+      },
+      play(type) {
+        if (this.muted) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          const tone = (freq, dur, wave = 'sine', vol = 0.12, delay = 0) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = wave;
+            osc.frequency.setValueAtTime(freq, now + delay);
+            gain.gain.setValueAtTime(0.001, now + delay);
+            gain.gain.exponentialRampToValueAtTime(vol, now + delay + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + delay + dur);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now + delay);
+            osc.stop(now + delay + dur + 0.02);
+          };
+          if (type === 'click') tone(660, 0.06, 'triangle', 0.07);
+          else if (type === 'correct') { tone(523.25, 0.14, 'triangle', 0.12, 0); tone(659.25, 0.16, 'triangle', 0.12, 0.07); tone(783.99, 0.22, 'sine', 0.14, 0.14); }
+          else if (type === 'wrong') { tone(220, 0.16, 'sawtooth', 0.08, 0); tone(175, 0.24, 'sawtooth', 0.08, 0.1); }
+          else if (type === 'tick') tone(880, 0.05, 'square', 0.04);
+          else if (type === 'start') [392, 523.25, 659.25, 783.99].forEach((f, i) => tone(f, 0.18, 'triangle', 0.12, i * 0.1));
+          else if (type === 'victory') [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.28, 'triangle', 0.14, i * 0.1));
+          else if (type === 'rankup') [587.33, 739.99, 880, 1174.66].forEach((f, i) => tone(f, 0.2, 'sine', 0.11, i * 0.07));
+        } catch (_) {}
+      }
+    };
+
+    const VisualFX = {
+      particles: [],
+      rafId: null,
+      burstConfetti(count = 90) {
+        const canvas = document.getElementById('confettiCanvas');
+        if (!canvas) return;
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const colors = ['#facc15', '#e5be67', '#34d399', '#faf6ee', '#f59e0b'];
+        for (let i = 0; i < count; i++) {
+          this.particles.push({
+            x: canvas.width * (0.25 + Math.random() * 0.5),
+            y: canvas.height * 0.38,
+            vx: (Math.random() - 0.5) * 14,
+            vy: -Math.random() * 12 - 3,
+            size: 5 + Math.random() * 6,
+            color: colors[i % colors.length],
+            rot: Math.random() * Math.PI * 2,
+            vr: (Math.random() - 0.5) * 0.22,
+            life: 1
+          });
+        }
+        if (!this.rafId) this.animate();
+      },
+      animate() {
+        const canvas = document.getElementById('confettiCanvas');
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        this.particles = this.particles.filter(p => p.life > 0.02);
+        for (const p of this.particles) {
+          p.x += p.vx; p.y += p.vy; p.vy += 0.34; p.rot += p.vr; p.life -= 0.011;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          ctx.restore();
+        }
+        if (this.particles.length > 0) this.rafId = requestAnimationFrame(() => this.animate());
+        else { this.rafId = null; ctx.clearRect(0, 0, canvas.width, canvas.height); }
+      },
+      floatScore(pts) {
+        if (!pts || pts <= 0) return;
+        const el = document.createElement('div');
+        el.className = 'score-float';
+        el.textContent = `+${pts} คะแนน`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1600);
+      },
+      animateNumber(el, from, to, duration = 500) {
+        if (!el) return;
+        const start = performance.now();
+        const step = (now) => {
+          const p = Math.min(1, (now - start) / duration);
+          el.textContent = Math.round(from + (to - from) * p).toLocaleString('th-TH');
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }
+    };
+
+    // =========================================================================
+    // LOCAL PLAYER STORE & SIMPLE SCORE RANKING
+    // =========================================================================
+    const PlayerStore = {
+      players: [],
+      currentId: null,
+
+      load() {
+        try {
+          this.players = JSON.parse(localStorage.getItem(STORAGE_KEYS.PLAYERS) || '[]');
+        } catch (_) { this.players = []; }
+        this.currentId = localStorage.getItem(STORAGE_KEYS.CURRENT_PLAYER_ID);
+
+        if (!this.currentId || !this.players.find(p => p.id === this.currentId)) {
+          if (this.players.length > 0) {
+            this.currentId = this.players[0].id;
+          } else {
+            const fresh = this.createPlayerObj('นักปราชญ์ 1', 'scholar');
+            this.players.push(fresh);
+            this.currentId = fresh.id;
+          }
+          this.save();
+        }
+      },
+
+      createPlayerObj(name, avatarId = 'scholar') {
+        const rand = Math.random().toString(36).substring(2, 8).toUpperCase();
+        return {
+          id: 'p_' + Date.now() + '_' + rand,
+          player_code: 'SMK-' + rand,
+          display_name: name,
+          avatar_id: avatarId,
+          total_score: 0,
+          weekly_score: 0,
+          daily_score: 0,
+          week_key: getBangkokWeekKey(),
+          daily_key: getBangkokDateKey(),
+          games_played: 0,
+          games_won: 0,
+          correct_answers: 0,
+          total_answers: 0,
+          word_correct_count: 0,
+          fast_correct_count: 0,
+          hard_mode_cleared: false,
+          level: 1,
+          achievements: [],
+          last_score_at: Date.now()
+        };
+      },
+
+      getCurrent() {
+        return this.players.find(p => p.id === this.currentId) || this.players[0];
+      },
+
+      save() {
+        localStorage.setItem(STORAGE_KEYS.PLAYERS, JSON.stringify(this.players));
+        localStorage.setItem(STORAGE_KEYS.CURRENT_PLAYER_ID, this.currentId);
+      },
+
+      validateName(raw) {
+        const clean = String(raw || '').trim().replace(/\s+/g, ' ');
+        if (clean.length < 2 || clean.length > 24) throw new Error('ชื่อผู้เล่นต้องยาว 2–24 ตัวอักษร');
+        const banned = ['ควย', 'เหี้ย', 'เย็ด', 'หี', 'แตด', 'มึง', 'กู', 'fuck', 'shit', 'bitch'];
+        const lower = clean.toLowerCase();
+        if (banned.some(w => lower.includes(w))) throw new Error('ชื่อผู้เล่นมีคำที่ไม่เหมาะสม');
+        return clean;
+      },
+
+      updateProfile(name, avatarId) {
+        const clean = this.validateName(name);
+        const cur = this.getCurrent();
+        cur.display_name = clean;
+        cur.avatar_id = avatarId;
+        this.save();
+        return cur;
+      },
+
+      switchOrCreatePlayer(name, avatarId) {
+        const clean = this.validateName(name);
+        const existing = this.players.find(p => p.display_name.toLowerCase() === clean.toLowerCase());
+        if (existing) {
+          existing.avatar_id = avatarId;
+          this.currentId = existing.id;
+        } else {
+          const fresh = this.createPlayerObj(clean, avatarId);
+          this.players.push(fresh);
+          this.currentId = fresh.id;
+        }
+        this.save();
+        return this.getCurrent();
+      },
+
+      recordProgress({ pointsDelta = 0, correctDelta = 0, answersDelta = 0, wordCorrectDelta = 0, fastCorrectDelta = 0, gameCompleted = false, isWin = false, isPerfect = false, hardCleared = false, maxCombo = 0 }) {
+        const p = this.getCurrent();
+        const today = getBangkokDateKey();
+        const week = getBangkokWeekKey();
+
+        if (p.daily_key !== today) { p.daily_score = 0; p.daily_key = today; }
+        if (p.week_key !== week) { p.weekly_score = 0; p.week_key = week; }
+
+        if (pointsDelta > 0) {
+          p.total_score += pointsDelta;
+          p.weekly_score += pointsDelta;
+          p.daily_score += pointsDelta;
+          p.last_score_at = Date.now();
+        }
+        p.correct_answers += correctDelta;
+        p.total_answers += answersDelta;
+        p.word_correct_count += wordCorrectDelta;
+        p.fast_correct_count += fastCorrectDelta;
+        if (gameCompleted) p.games_played += 1;
+        if (isWin) p.games_won += 1;
+        if (hardCleared) p.hard_mode_cleared = true;
+        p.level = Math.max(1, Math.floor(p.total_score / 500) + 1);
+
+        const newlyUnlocked = [];
+        const check = (code, cond) => {
+          if (cond && !p.achievements.includes(code)) {
+            p.achievements.push(code);
+            const ach = ACHIEVEMENTS.find(a => a.code === code);
+            if (ach) newlyUnlocked.push(ach);
+          }
+        };
+        check('first_victory', p.games_won >= 1);
+        check('word_master', p.word_correct_count >= 20);
+        check('speed_master', p.fast_correct_count >= 10);
+        check('perfect_game', isPerfect);
+        check('literature_expert', p.hard_mode_cleared);
+        check('combo_king', maxCombo >= 5);
+
+        this.save();
+        return newlyUnlocked;
+      }
+    };
+
+    // =========================================================================
+    // APP CONTROLLER
+    // =========================================================================
+    const App = {
+      selectedAvatarId: 'scholar',
+      tutorialStep: 0,
+      tutorialSlides: [
+        { title: '1. ตั้งชื่อผู้เล่น', body: 'กดที่โปรไฟล์มุมขวาบนเพื่อตั้งชื่อและเลือก Avatar สามารถสลับผู้เล่นได้หลายชื่อเพื่อแข่งทำคะแนนบนเครื่องเดียวกัน' },
+        { title: '2. เล่นได้ทันทีทั้ง 4 โหมด', body: 'เลือกเล่น <strong>Word Connection</strong>, <strong>Story Timeline</strong>, <strong>Mystery Challenge</strong> และ <strong>Quick Quiz</strong> พร้อมปรับระดับ Easy / Medium / Hard' },
+        { title: '3. สะสมคะแนนและดูอันดับ', body: 'ทุกคะแนนจะถูกจัดอันดับอัตโนมัติในหน้า <strong>อันดับคะแนน</strong> ทั้งแบบทั้งหมด รายสัปดาห์ และรายวัน พร้อมปลดล็อกเหรียญรางวัล' }
+      ],
+
+      init() {
+        PlayerStore.load();
+        this.renderAvatarsPicker();
+        KnowledgeLibrary.init();
+        this.renderHowToAchievements();
+        this.updateProfileUI();
+        GameEngine.renderModeCards();
+        Leaderboard.render();
+        this.navigate('home');
+      },
+
+      updateProfileUI() {
+        const p = PlayerStore.getCurrent();
+        document.getElementById('navAvatar').innerHTML = getAvatarSvg(p.avatar_id);
+        document.getElementById('navPlayerName').textContent = p.display_name;
+        document.getElementById('navPlayerLevel').textContent = `Lv.${p.level} • ${p.total_score.toLocaleString('th-TH')} pts`;
+        this.renderHomeWidgets();
+      },
+
+      renderHomeWidgets() {
+        const p = PlayerStore.getCurrent();
+        const acc = p.total_answers > 0 ? Math.round((p.correct_answers / p.total_answers) * 100) : 0;
+        document.getElementById('homePlayerSummary').innerHTML = `
+          <div style="display:flex; align-items:center; gap:14px; margin-bottom:14px;">
+            <div class="avatar-circle lg">${getAvatarSvg(p.avatar_id)}</div>
+            <div>
+              <div style="font-size:1.15rem; font-weight:700;">${escapeHtml(p.display_name)}</div>
+              <div style="font-size:0.82rem; color:var(--gold-300);">ID: ${escapeHtml(p.player_code)} • ระดับ ${p.level}</div>
+            </div>
+          </div>
+          <div class="grid-4" style="gap:10px;">
+            <div style="padding:10px; background:rgba(7,11,20,0.6); border-radius:10px; text-align:center;">
+              <div class="text-muted" style="font-size:0.75rem;">คะแนนสะสม</div>
+              <div class="font-display text-gold" style="font-weight:700; font-size:1.1rem;">${p.total_score.toLocaleString('th-TH')}</div>
+            </div>
+            <div style="padding:10px; background:rgba(7,11,20,0.6); border-radius:10px; text-align:center;">
+              <div class="text-muted" style="font-size:0.75rem;">เกมที่เล่น</div>
+              <div class="font-display" style="font-weight:700; font-size:1.1rem;">${p.games_played}</div>
+            </div>
+            <div style="padding:10px; background:rgba(7,11,20,0.6); border-radius:10px; text-align:center;">
+              <div class="text-muted" style="font-size:0.75rem;">ชนะ</div>
+              <div class="font-display text-emerald" style="font-weight:700; font-size:1.1rem;">${p.games_won}</div>
+            </div>
+            <div style="padding:10px; background:rgba(7,11,20,0.6); border-radius:10px; text-align:center;">
+              <div class="text-muted" style="font-size:0.75rem;">แม่นยำ</div>
+              <div class="font-display" style="font-weight:700; font-size:1.1rem;">${acc}%</div>
+            </div>
+          </div>
+        `;
+        this.renderHomeModesGrid();
+        Leaderboard.renderHomeTop5();
+      },
+
+      renderHomeModesGrid() {
+        const modes = [
+          { key: 'word_connection', icon: '🔗', title: 'WORD CONNECTION', sub: 'เกมเชื่อมคำ', desc: 'เชื่อมคำศัพท์และข้อคิดที่สัมพันธ์กัน' },
+          { key: 'story_timeline', icon: '⏳', title: 'STORY TIMELINE', sub: 'เรียงลำดับเหตุการณ์', desc: 'เรียงเหตุการณ์ในเรื่องด้วย Drag & Drop' },
+          { key: 'mystery_challenge', icon: '🔍', title: 'MYSTERY CHALLENGE', sub: 'ปริศนาคำใบ้', desc: 'ทายคำตอบจากคำใบ้ 3 ระดับ' },
+          { key: 'quick_quiz', icon: '⚡', title: 'QUICK QUIZ', sub: 'ควิซจับเวลา', desc: 'ตอบคำถามปรนัยแข่งขันกับเวลา' }
+        ];
+        document.getElementById('homeModesGrid').innerHTML = modes.map(m => `
+          <div class="card mode-card thai-ornament-card" onclick="App.navigate('play'); GameEngine.start('${m.key}')">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <div class="mode-icon">${m.icon}</div>
+                <span class="badge badge-emerald">เล่นทันที</span>
+              </div>
+              <div style="font-size:0.75rem; color:var(--gold-400); font-weight:700; letter-spacing:0.06em;">${m.title}</div>
+              <h3 style="margin:4px 0 6px;">${m.sub}</h3>
+              <p class="text-muted" style="font-size:0.86rem;">${m.desc}</p>
+            </div>
+            <button class="btn btn-outline btn-sm" style="width:100%;">เริ่มเล่น →</button>
+          </div>
+        `).join('');
+      },
+
+      navigate(route) {
+        SoundEngine.play('click');
+        document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
+        document.getElementById(`view-${route}`)?.classList.add('active');
+        document.querySelectorAll('#desktopNav .nav-btn').forEach(b => b.classList.toggle('active', b.dataset.route === route));
+        if (route === 'leaderboard') Leaderboard.render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+
+      toggleMobileDrawer(force) {
+        const d = document.getElementById('mobileDrawer');
+        const show = force !== undefined ? force : d.style.display === 'none';
+        d.style.display = show ? 'block' : 'none';
+      },
+
+      renderAvatarsPicker() {
+        document.getElementById('avatarPicker').innerHTML = AVATARS.map(a => `
+          <div class="avatar-opt" data-avatar="${a.id}" onclick="App.selectAvatar('${a.id}')">
+            <div class="avatar-circle md">${a.svg}</div>
+            <span>${a.label}</span>
+          </div>
+        `).join('');
+      },
+
+      selectAvatar(id) {
+        SoundEngine.play('click');
+        this.selectedAvatarId = id;
+        document.querySelectorAll('.avatar-opt').forEach(el => el.classList.toggle('selected', el.dataset.avatar === id));
+      },
+
+      openProfileModal() {
+        SoundEngine.play('click');
+        const p = PlayerStore.getCurrent();
+        this.selectAvatar(p.avatar_id);
+        document.getElementById('profileNameInput').value = p.display_name;
+        const acc = p.total_answers > 0 ? Math.round((p.correct_answers / p.total_answers) * 100) : 0;
+        document.getElementById('profileStatsHeader').innerHTML = `
+          <div class="avatar-circle lg">${getAvatarSvg(p.avatar_id)}</div>
+          <div>
+            <div style="font-weight:700; font-size:1.05rem;">${escapeHtml(p.display_name)}</div>
+            <div style="font-size:0.82rem; color:var(--gold-300);">ID: ${escapeHtml(p.player_code)} • Lv.${p.level}</div>
+            <div style="font-size:0.8rem; color:var(--beige-400); margin-top:3px;">คะแนน ${p.total_score.toLocaleString('th-TH')} • เล่น ${p.games_played} • ชนะ ${p.games_won} • แม่นยำ ${acc}%</div>
+          </div>
+        `;
+        document.getElementById('profileAchievementsWrap').innerHTML = `
+          <label class="label">เหรียญรางวัล (${p.achievements.length}/${ACHIEVEMENTS.length})</label>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            ${ACHIEVEMENTS.map(a => {
+              const owned = p.achievements.includes(a.code);
+              return `<span class="badge ${owned ? 'badge-gold' : 'badge-navy'}" style="opacity:${owned ? 1 : 0.42};" title="${escapeHtml(a.description)}">${a.icon} ${escapeHtml(a.name)}</span>`;
+            }).join('')}
+          </div>
+        `;
+        document.getElementById('profileModal').classList.add('open');
+      },
+
+      saveProfile() {
+        try {
+          const name = document.getElementById('profileNameInput').value;
+          const p = PlayerStore.updateProfile(name, this.selectedAvatarId);
+          this.updateProfileUI();
+          Leaderboard.render();
+          this.closeModal('profileModal');
+          SoundEngine.play('correct');
+          this.showToast('บันทึกสำเร็จ', `อัปเดตชื่อเป็น ${p.display_name}`, 'emerald');
+        } catch (err) {
+          SoundEngine.play('wrong');
+          this.showToast('ชื่อไม่ถูกต้อง', err.message, 'danger');
+        }
+      },
+
+      switchToNewPlayer() {
+        try {
+          const name = document.getElementById('profileNameInput').value;
+          const p = PlayerStore.switchOrCreatePlayer(name, this.selectedAvatarId);
+          this.updateProfileUI();
+          Leaderboard.render();
+          this.closeModal('profileModal');
+          SoundEngine.play('correct');
+          this.showToast('สลับผู้เล่นแล้ว', `กำลังเล่นในชื่อ ${p.display_name}`, 'emerald');
+        } catch (err) {
+          SoundEngine.play('wrong');
+          this.showToast('สลับผู้เล่นไม่ได้', err.message, 'danger');
+        }
+      },
+
+      closeModal(id) { document.getElementById(id)?.classList.remove('open'); },
+
+      openTutorialModal() {
+        this.tutorialStep = 0;
+        this.renderTutorialStep();
+        document.getElementById('tutorialModal').classList.add('open');
+      },
+      stepTutorial(dir) {
+        const next = this.tutorialStep + dir;
+        if (next >= this.tutorialSlides.length) { this.closeModal('tutorialModal'); return; }
+        this.tutorialStep = Math.max(0, next);
+        this.renderTutorialStep();
+      },
+      renderTutorialStep() {
+        const slide = this.tutorialSlides[this.tutorialStep];
+        document.getElementById('tutorialStepBody').innerHTML = `
+          <div style="padding:16px; background:rgba(7,11,20,0.65); border-radius:14px; border:1px solid rgba(229,190,103,0.28);">
+            <h4 class="text-gold" style="margin-bottom:8px;">${slide.title}</h4>
+            <p style="color:var(--beige-200);">${slide.body}</p>
+          </div>
+        `;
+        document.getElementById('tutStepCounter').textContent = `${this.tutorialStep + 1} / ${this.tutorialSlides.length}`;
+        document.getElementById('tutPrevBtn').disabled = this.tutorialStep === 0;
+        document.getElementById('tutNextBtn').textContent = this.tutorialStep === this.tutorialSlides.length - 1 ? 'เริ่มเล่นเลย ✓' : 'ถัดไป →';
+      },
+
+      renderHowToAchievements() {
+        document.getElementById('howtoAchievementsGrid').innerHTML = ACHIEVEMENTS.map(a => `
+          <div style="padding:14px; background:rgba(7,11,20,0.6); border-radius:12px; border:1px solid rgba(229,190,103,0.22); display:flex; gap:12px; align-items:center;">
+            <div style="font-size:1.6rem;">${a.icon}</div>
+            <div>
+              <div style="font-weight:700; color:var(--gold-300);">${escapeHtml(a.name)}</div>
+              <div class="text-muted" style="font-size:0.82rem;">${escapeHtml(a.description)}</div>
+            </div>
+          </div>
+        `).join('');
+      },
+
+      showToast(title, message, variant = 'gold') {
+        const stack = document.getElementById('toastStack');
+        const div = document.createElement('div');
+        div.className = `toast ${variant === 'achievement' ? 'achievement' : ''}`;
+        const borderMap = { gold: 'rgba(229,190,103,0.55)', emerald: 'rgba(52,211,153,0.55)', danger: 'rgba(248,113,113,0.65)', achievement: '#facc15' };
+        div.style.borderColor = borderMap[variant] || borderMap.gold;
+        div.innerHTML = `<div style="font-weight:700; font-size:0.92rem; color:${variant === 'danger' ? '#fca5a5' : 'var(--gold-300)'};">${escapeHtml(title)}</div><div style="font-size:0.84rem; color:var(--beige-200); margin-top:2px;">${escapeHtml(message)}</div>`;
+        stack.appendChild(div);
+        setTimeout(() => div.remove(), 4200);
+      },
+
+      handleUnlockedAchievements(list) {
+        if (!Array.isArray(list) || list.length === 0) return;
+        SoundEngine.play('rankup');
+        VisualFX.burstConfetti(70);
+        list.forEach(a => this.showToast(`🎉 ปลดล็อกเหรียญ: ${a.icon} ${a.name}`, a.description, 'achievement'));
+      }
+    };
+
+    // =========================================================================
+    // GAME ENGINE (4 Instant-Play Modes)
+    // =========================================================================
+    const GameEngine = {
+      difficulty: 'easy',
+      session: null,
+      timerInterval: null,
+      questionStartMs: 0,
+      isBusy: false,
+      // Word Connection
+      wcLeft: [],
+      wcRight: [],
+      matchedPairs: [],
+      wrongBoardAttempts: 0,
+      selectedLeftId: null,
+      draggingLeftId: null,
+      dragPointer: null,
+      // Story Timeline
+      timelineItems: [],
+      dragIndex: null,
+      // Mystery
+      hintLevel: 1,
+
+      setDifficulty(diff) {
+        SoundEngine.play('click');
+        this.difficulty = diff;
+        document.querySelectorAll('#soloDiffGroup .diff-btn').forEach(b => b.classList.toggle('active', b.dataset.diff === diff));
+      },
+
+      renderModeCards() {
+        const modes = [
+          { key: 'word_connection', icon: '🔗', title: 'WORD CONNECTION', sub: 'เกมเชื่อมคำ', desc: 'จับคู่คำศัพท์ ตัวละคร และข้อคิด' },
+          { key: 'story_timeline', icon: '⏳', title: 'STORY TIMELINE', sub: 'เรียงลำดับเหตุการณ์', desc: 'เรียงเหตุการณ์ด้วย Drag & Drop' },
+          { key: 'mystery_challenge', icon: '🔍', title: 'MYSTERY CHALLENGE', sub: 'ปริศนาคำใบ้', desc: 'ทายคำตอบจากคำใบ้ 3 ขั้น (100 → 70 → 40)' },
+          { key: 'quick_quiz', icon: '⚡', title: 'QUICK QUIZ', sub: 'ควิซจับเวลา', desc: 'ตอบคำถามปรนัยแข่งขันกับเวลา' }
+        ];
+        document.getElementById('soloModeCards').innerHTML = modes.map(m => `
+          <div class="card mode-card thai-ornament-card" onclick="GameEngine.start('${m.key}')">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <div class="mode-icon">${m.icon}</div>
+                <span class="badge badge-gold">เล่นทันที</span>
+              </div>
+              <div style="font-size:0.75rem; color:var(--gold-400); font-weight:700;">${m.title}</div>
+              <h3 style="margin:4px 0 6px;">${m.sub}</h3>
+              <p class="text-muted" style="font-size:0.88rem;">${m.desc}</p>
+            </div>
+            <button class="btn btn-primary">▶ เริ่มเล่น</button>
+          </div>
+        `).join('');
+      },
+
+      calcComboBonus(combo) {
+        if (combo >= 10) return 50;
+        if (combo >= 5) return 30;
+        if (combo >= 3) return 15;
+        return 0;
+      },
+
+      start(mode) {
+        const pool = QUESTION_BANK[mode]?.[this.difficulty] || [];
+        if (pool.length === 0) {
+          App.showToast('ไม่พบคำถาม', 'ไม่มีชุดคำถามในระดับนี้', 'danger');
+          return;
+        }
+        SoundEngine.play('start');
+        const count = mode === 'quick_quiz' ? Math.min(5, pool.length) : Math.min(3, pool.length);
+        this.session = {
+          mode,
+          difficulty: this.difficulty,
+          questions: shuffleArray(pool).slice(0, count),
+          index: 0,
+          score: 0,
+          correctCount: 0,
+          combo: 0,
+          maxCombo: 0,
+          speedBonusTotal: 0,
+          comboBonusTotal: 0,
+          stageBonus: 0
+        };
+        document.getElementById('playHubPanel').style.display = 'none';
+        document.getElementById('soloArenaPanel').style.display = 'block';
+        this.renderCurrentQuestion();
+      },
+
+      renderCurrentQuestion() {
+        const s = this.session;
+        const q = s.questions[s.index];
+        this.isBusy = false;
+        this.questionStartMs = Date.now();
+
+        const labels = {
+          word_connection: '🔗 WORD CONNECTION',
+          story_timeline: '⏳ STORY TIMELINE',
+          mystery_challenge: '🔍 MYSTERY CHALLENGE',
+          quick_quiz: '⚡ QUICK QUIZ'
+        };
+
+        document.getElementById('soloModeBadge').textContent = labels[s.mode];
+        document.getElementById('soloDiffBadge').textContent = s.difficulty.toUpperCase();
+        document.getElementById('soloProgressLabel').textContent = `ด่านที่ ${s.index + 1} / ${s.questions.length}`;
+        document.getElementById('soloProgressBar').style.width = `${(s.index / s.questions.length) * 100}%`;
+        document.getElementById('soloScoreVal').textContent = s.score.toLocaleString('th-TH');
+        document.getElementById('soloComboVal').textContent = `${s.combo}x`;
+
+        this.startTimer(q.time_limit_sec);
+
+        if (s.mode === 'word_connection') this.renderWordConnection(q);
+        else if (s.mode === 'story_timeline') this.renderStoryTimeline(q);
+        else if (s.mode === 'mystery_challenge') this.renderMysteryChallenge(q);
+        else this.renderQuickQuiz(q);
+      },
+
+      startTimer(limitSec) {
+        clearInterval(this.timerInterval);
+        let lastSec = -1;
+        const update = () => {
+          const elapsed = (Date.now() - this.questionStartMs) / 1000;
+          const remain = Math.max(0, limitSec - elapsed);
+          const textEl = document.getElementById('soloTimerText');
+          const barEl = document.getElementById('soloTimerBar');
+          if (textEl) textEl.textContent = remain > 0 ? `${Math.ceil(remain)} วินาที` : '0 วินาที (หมดเวลาโบนัส)';
+          if (barEl) {
+            barEl.style.width = `${Math.max(0, Math.min(100, (remain / limitSec) * 100))}%`;
+            barEl.classList.toggle('urgent', remain <= 6);
+          }
+          const secCeil = Math.ceil(remain);
+          if (secCeil <= 5 && secCeil > 0 && secCeil !== lastSec) SoundEngine.play('tick');
+          lastSec = secCeil;
+        };
+        update();
+        this.timerInterval = setInterval(update, 200);
+      },
+
+      // ---------------- MODE 1: WORD CONNECTION ----------------
+      renderWordConnection(q) {
+        this.matchedPairs = [];
+        this.wrongBoardAttempts = 0;
+        this.selectedLeftId = null;
+        this.wcLeft = shuffleArray(q.pairs.map(p => ({ id: p.id, text: p.left, note: p.note })));
+        this.wcRight = shuffleArray(q.pairs.map(p => ({ id: p.id, text: p.right })));
+
+        document.getElementById('soloQuestionStage').innerHTML = `
+          <div style="margin-bottom:14px;">
+            <span class="badge badge-navy">${escapeHtml(q.category)}</span>
+            <h3 class="text-gold" style="margin-top:6px;">${escapeHtml(q.title)}</h3>
+            <p class="text-muted">${escapeHtml(q.prompt)} (ลากเส้นหรือแตะจับคู่)</p>
+          </div>
+          <div class="wc-board-wrap" id="wcBoardWrap">
+            <svg class="wc-svg" id="wcSvg"></svg>
+            <div class="wc-columns">
+              <div class="wc-col">
+                ${this.wcLeft.map(item => `
+                  <div class="wc-node" data-side="left" data-id="${item.id}">
+                    <span>${escapeHtml(item.text)}</span><span class="wc-anchor"></span>
+                  </div>
+                `).join('')}
+              </div>
+              <div></div>
+              <div class="wc-col">
+                ${this.wcRight.map(item => `
+                  <div class="wc-node" data-side="right" data-id="${item.id}">
+                    <span class="wc-anchor"></span><span style="text-align:right;">${escapeHtml(item.text)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+          <div id="wcFeedbackBox" style="margin-top:14px;"></div>
+        `;
+        this.bindWordEvents();
+        requestAnimationFrame(() => this.drawWordLines());
+      },
+
+      bindWordEvents() {
+        const board = document.getElementById('wcBoardWrap');
+        if (!board) return;
+        board.querySelectorAll('.wc-node[data-side="left"]').forEach(el => {
+          el.addEventListener('pointerdown', (e) => {
+            if (el.classList.contains('matched') || this.isBusy) return;
+            this.selectedLeftId = el.dataset.id;
+            this.draggingLeftId = el.dataset.id;
+            board.querySelectorAll('.wc-node[data-side="left"]').forEach(n => n.classList.toggle('selected', n.dataset.id === this.selectedLeftId && !n.classList.contains('matched')));
+            const rect = board.getBoundingClientRect();
+            this.dragPointer = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+            this.drawWordLines();
+          });
+        });
+        board.addEventListener('pointermove', (e) => {
+          if (!this.draggingLeftId) return;
+          const rect = board.getBoundingClientRect();
+          this.dragPointer = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+          this.drawWordLines();
+        });
+        board.addEventListener('pointerup', (e) => {
+          if (!this.draggingLeftId) return;
+          const targetEl = document.elementFromPoint(e.clientX, e.clientY)?.closest('.wc-node[data-side="right"]');
+          const leftId = this.draggingLeftId;
+          this.draggingLeftId = null;
+          this.dragPointer = null;
+          this.drawWordLines();
+          if (targetEl && !targetEl.classList.contains('matched')) this.checkWordPair(leftId, targetEl.dataset.id);
+        });
+        board.querySelectorAll('.wc-node[data-side="right"]').forEach(el => {
+          el.addEventListener('click', () => {
+            if (el.classList.contains('matched') || this.isBusy) return;
+            if (this.selectedLeftId) this.checkWordPair(this.selectedLeftId, el.dataset.id);
+            else App.showToast('คำแนะนำ', 'เลือกคำฝั่งซ้ายก่อน แล้วจึงเลือกฝั่งขวา', 'gold');
+          });
+        });
+      },
+
+      drawWordLines() {
+        const board = document.getElementById('wcBoardWrap');
+        const svg = document.getElementById('wcSvg');
+        if (!board || !svg) return;
+        const bRect = board.getBoundingClientRect();
+        let paths = '';
+        for (const id of this.matchedPairs) {
+          const lEl = board.querySelector(`.wc-node[data-side="left"][data-id="${id}"] .wc-anchor`);
+          const rEl = board.querySelector(`.wc-node[data-side="right"][data-id="${id}"] .wc-anchor`);
+          if (lEl && rEl) {
+            const lr = lEl.getBoundingClientRect(), rr = rEl.getBoundingClientRect();
+            const x1 = lr.left + lr.width / 2 - bRect.left, y1 = lr.top + lr.height / 2 - bRect.top;
+            const x2 = rr.left + rr.width / 2 - bRect.left, y2 = rr.top + rr.height / 2 - bRect.top;
+            const mx = (x1 + x2) / 2;
+            paths += `<path d="M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}" stroke="#34d399" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+          }
+        }
+        if (this.draggingLeftId && this.dragPointer) {
+          const lEl = board.querySelector(`.wc-node[data-side="left"][data-id="${this.draggingLeftId}"] .wc-anchor`);
+          if (lEl) {
+            const lr = lEl.getBoundingClientRect();
+            const x1 = lr.left + lr.width / 2 - bRect.left, y1 = lr.top + lr.height / 2 - bRect.top;
+            const x2 = this.dragPointer.x, y2 = this.dragPointer.y, mx = (x1 + x2) / 2;
+            paths += `<path d="M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}" stroke="#e5be67" stroke-width="3" stroke-dasharray="6 4" fill="none"/>`;
+          }
+        }
+        svg.innerHTML = paths;
+      },
+
+      checkWordPair(leftId, rightId) {
+        const q = this.session.questions[this.session.index];
+        const fb = document.getElementById('wcFeedbackBox');
+        const leftObj = this.wcLeft.find(x => x.id === leftId);
+        const rightObj = this.wcRight.find(x => x.id === rightId);
+
+        if (leftId !== rightId) {
+          SoundEngine.play('wrong');
+          this.wrongBoardAttempts += 1;
+          this.session.combo = 0;
+          document.getElementById('soloComboVal').textContent = '0x';
+          [document.querySelector(`.wc-node[data-side="left"][data-id="${leftId}"]`), document.querySelector(`.wc-node[data-side="right"][data-id="${rightId}"]`)].forEach(n => {
+            if (!n) return;
+            n.classList.add('wrong-shake');
+            setTimeout(() => n.classList.remove('wrong-shake'), 420);
+          });
+          fb.innerHTML = `<div class="hint-box" style="border-color:var(--danger); background:var(--danger-soft);">❌ "${escapeHtml(leftObj.text)}" กับ "${escapeHtml(rightObj.text)}" ยังไม่สัมพันธ์กัน</div>`;
+          return;
+        }
+
+        SoundEngine.play('correct');
+        this.matchedPairs.push(leftId);
+        this.selectedLeftId = null;
+        document.querySelector(`.wc-node[data-side="left"][data-id="${leftId}"]`)?.classList.add('matched');
+        document.querySelector(`.wc-node[data-side="right"][data-id="${rightId}"]`)?.classList.add('matched');
+        document.querySelectorAll('.wc-node[data-side="left"]').forEach(n => n.classList.remove('selected'));
+        this.drawWordLines();
+        fb.innerHTML = `<div class="hint-box" style="border-color:var(--emerald-400); background:var(--success-soft);">✅ ถูกต้อง! ${escapeHtml(leftObj.note || q.explanation)}</div>`;
+
+        if (this.matchedPairs.length >= q.pairs.length) {
+          this.isBusy = true;
+          clearInterval(this.timerInterval);
+          const elapsed = (Date.now() - this.questionStartMs) / 1000;
+          const base = Math.max(60, q.base_points - this.wrongBoardAttempts * 10);
+          const speed = Math.max(0, Math.min(50, Math.round(50 * Math.max(0, (q.time_limit_sec - elapsed) / q.time_limit_sec))));
+          const perfectBoard = this.wrongBoardAttempts === 0;
+          this.session.combo = perfectBoard ? this.session.combo + 1 : 1;
+          this.session.maxCombo = Math.max(this.session.maxCombo, this.session.combo);
+          const comboBonus = this.calcComboBonus(this.session.combo);
+          const earned = base + speed + comboBonus;
+          this.finalizeStep(earned, speed, comboBonus, perfectBoard, q.pairs.length);
+        }
+      },
+
+      // ---------------- MODE 2: STORY TIMELINE ----------------
+      renderStoryTimeline(q) {
+        this.timelineItems = shuffleArray(q.events);
+        document.getElementById('soloQuestionStage').innerHTML = `
+          <div style="margin-bottom:14px;">
+            <span class="badge badge-navy">${escapeHtml(q.category)}</span>
+            <h3 class="text-gold" style="margin-top:6px;">${escapeHtml(q.title)}</h3>
+            <p class="text-muted">${escapeHtml(q.prompt)} (ลากหรือกด ↑ ↓)</p>
+          </div>
+          <div class="timeline-list" id="timelineList"></div>
+          <div id="timelineFeedback" style="margin-top:14px;"></div>
+          <div style="margin-top:16px; display:flex; justify-content:flex-end;">
+            <button class="btn btn-primary" id="submitTimelineBtn" onclick="GameEngine.submitTimeline()">✓ ยืนยันลำดับ</button>
+          </div>
+        `;
+        this.paintTimelineList();
+      },
+
+      paintTimelineList(lockedOrder = null) {
+        const listEl = document.getElementById('timelineList');
+        if (!listEl) return;
+        listEl.innerHTML = this.timelineItems.map((item, idx) => {
+          let cls = '';
+          if (lockedOrder) cls = lockedOrder[idx]?.id === item.id ? 'correct-pos' : 'wrong-pos';
+          return `
+            <div class="timeline-item ${cls}" draggable="${!lockedOrder}" data-idx="${idx}">
+              <div class="timeline-num">${idx + 1}</div>
+              <div style="flex:1; font-size:0.95rem;">${escapeHtml(item.text)}</div>
+              ${lockedOrder ? '' : `
+                <div class="timeline-controls">
+                  <button class="btn btn-sm btn-ghost" onclick="GameEngine.moveTimeline(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}>↑</button>
+                  <button class="btn btn-sm btn-ghost" onclick="GameEngine.moveTimeline(${idx}, 1)" ${idx === this.timelineItems.length - 1 ? 'disabled' : ''}>↓</button>
+                </div>
+              `}
+            </div>
+          `;
+        }).join('');
+
+        if (!lockedOrder) {
+          listEl.querySelectorAll('.timeline-item').forEach(el => {
+            el.addEventListener('dragstart', () => { this.dragIndex = Number(el.dataset.idx); el.classList.add('dragging'); });
+            el.addEventListener('dragend', () => el.classList.remove('dragging'));
+            el.addEventListener('dragover', (e) => { e.preventDefault(); el.classList.add('drag-over'); });
+            el.addEventListener('dragleave', () => el.classList.remove('drag-over'));
+            el.addEventListener('drop', (e) => {
+              e.preventDefault();
+              el.classList.remove('drag-over');
+              const targetIdx = Number(el.dataset.idx);
+              if (this.dragIndex !== null && this.dragIndex !== targetIdx) {
+                const [moved] = this.timelineItems.splice(this.dragIndex, 1);
+                this.timelineItems.splice(targetIdx, 0, moved);
+                SoundEngine.play('click');
+                this.paintTimelineList();
+              }
+            });
+          });
+        }
+      },
+
+      moveTimeline(idx, delta) {
+        const next = idx + delta;
+        if (next < 0 || next >= this.timelineItems.length) return;
+        const [moved] = this.timelineItems.splice(idx, 1);
+        this.timelineItems.splice(next, 0, moved);
+        SoundEngine.play('click');
+        this.paintTimelineList();
+      },
+
+      submitTimeline() {
+        if (this.isBusy) return;
+        this.isBusy = true;
+        clearInterval(this.timerInterval);
+        document.getElementById('submitTimelineBtn').disabled = true;
+
+        const q = this.session.questions[this.session.index];
+        const correctSeq = [...q.events].sort((a, b) => a.order - b.order);
+        const isCorrect = this.timelineItems.every((it, idx) => it.id === correctSeq[idx].id);
+        this.paintTimelineList(correctSeq);
+
+        const elapsed = (Date.now() - this.questionStartMs) / 1000;
+        let earned = 0, speed = 0, comboBonus = 0;
+        const fb = document.getElementById('timelineFeedback');
+
+        if (isCorrect) {
+          SoundEngine.play('correct');
+          speed = Math.max(0, Math.min(50, Math.round(50 * Math.max(0, (q.time_limit_sec - elapsed) / q.time_limit_sec))));
+          this.session.combo += 1;
+          this.session.maxCombo = Math.max(this.session.maxCombo, this.session.combo);
+          comboBonus = this.calcComboBonus(this.session.combo);
+          earned = q.base_points + speed + comboBonus;
+          fb.innerHTML = `<div class="hint-box" style="border-color:var(--emerald-400); background:var(--success-soft);">✅ ถูกต้องสมบูรณ์! (+${earned} คะแนน)<br><span class="text-muted">${escapeHtml(q.explanation)}</span></div>`;
+        } else {
+          SoundEngine.play('wrong');
+          this.session.combo = 0;
+          fb.innerHTML = `<div class="hint-box" style="border-color:var(--danger); background:var(--danger-soft);">❌ ลำดับที่ถูกต้องคือ:<ol style="margin:6px 0 6px 20px;">${correctSeq.map(c => `<li>${escapeHtml(c.text)}</li>`).join('')}</ol><span class="text-muted">${escapeHtml(q.explanation)}</span></div>`;
+        }
+        this.finalizeStep(earned, speed, comboBonus, isCorrect, 0, isCorrect ? 1600 : 3200);
+      },
+
+      // ---------------- MODE 3: MYSTERY CHALLENGE ----------------
+      renderMysteryChallenge(q) {
+        this.hintLevel = 1;
+        const shuffledChoices = shuffleArray(q.choices);
+        const keys = ['ก', 'ข', 'ค', 'ง'];
+        document.getElementById('soloQuestionStage').innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+            <div>
+              <span class="badge badge-navy">${escapeHtml(q.category)}</span>
+              <h3 class="text-gold" style="margin-top:6px;">${escapeHtml(q.title)}</h3>
+            </div>
+            <span class="badge badge-gold" id="mysteryPointsBadge" style="font-size:0.9rem;">รางวัลข้อนี้: 100 คะแนน</span>
+          </div>
+          <p style="font-size:1.05rem; margin-bottom:12px;">${escapeHtml(q.prompt)}</p>
+          <div id="mysteryHintsContainer">
+            <div class="hint-box"><strong>คำใบ้ที่ 1:</strong> ${escapeHtml(q.hints[0])}</div>
+          </div>
+          <div style="margin:12px 0;">
+            <button class="btn btn-sm btn-outline" id="unlockHintBtn" onclick="GameEngine.unlockNextHint()">💡 เปิดคำใบ้ที่ 2 (คะแนนลดเหลือ 70)</button>
+          </div>
+          <div class="choice-grid" id="mysteryChoicesGrid">
+            ${shuffledChoices.map((c, idx) => `
+              <button class="choice-btn" data-choice="${escapeHtml(c)}" onclick="GameEngine.submitChoice('${escapeHtml(c)}', true)">
+                <span class="choice-key">${keys[idx]}</span><span>${escapeHtml(c)}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div id="choiceFeedbackBox" style="margin-top:14px;"></div>
+        `;
+      },
+
+      unlockNextHint() {
+        const q = this.session.questions[this.session.index];
+        if (this.hintLevel >= 3 || this.isBusy) return;
+        SoundEngine.play('click');
+        this.hintLevel += 1;
+        const pts = this.hintLevel === 2 ? 70 : 40;
+        document.getElementById('mysteryPointsBadge').textContent = `รางวัลข้อนี้: ${pts} คะแนน`;
+        document.getElementById('mysteryHintsContainer').innerHTML = q.hints.slice(0, this.hintLevel).map((h, i) => `
+          <div class="hint-box"><strong>คำใบ้ที่ ${i + 1}:</strong> ${escapeHtml(h)}</div>
+        `).join('');
+        const btn = document.getElementById('unlockHintBtn');
+        if (this.hintLevel >= 3) { btn.disabled = true; btn.textContent = '💡 เปิดคำใบ้ครบแล้ว'; }
+        else btn.textContent = '💡 เปิดคำใบ้ที่ 3 (คะแนนลดเหลือ 40)';
+      },
+
+      // ---------------- MODE 4: QUICK QUIZ ----------------
+      renderQuickQuiz(q) {
+        const shuffledChoices = shuffleArray(q.choices);
+        const keys = ['ก', 'ข', 'ค', 'ง'];
+        document.getElementById('soloQuestionStage').innerHTML = `
+          <div style="margin-bottom:12px;">
+            <span class="badge badge-navy">${escapeHtml(q.category)}</span>
+            <h3 class="text-gold" style="margin-top:6px;">${escapeHtml(q.title)}</h3>
+          </div>
+          <p style="font-size:1.08rem; margin-bottom:14px;">${escapeHtml(q.prompt)}</p>
+          <div class="choice-grid" id="mysteryChoicesGrid">
+            ${shuffledChoices.map((c, idx) => `
+              <button class="choice-btn" data-choice="${escapeHtml(c)}" onclick="GameEngine.submitChoice('${escapeHtml(c)}', false)">
+                <span class="choice-key">${keys[idx]}</span><span>${escapeHtml(c)}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div id="choiceFeedbackBox" style="margin-top:14px;"></div>
+        `;
+      },
+
+      submitChoice(chosenText, isMystery) {
+        if (this.isBusy) return;
+        this.isBusy = true;
+        clearInterval(this.timerInterval);
+        document.querySelectorAll('#mysteryChoicesGrid .choice-btn').forEach(b => b.disabled = true);
+        const unlockBtn = document.getElementById('unlockHintBtn');
+        if (unlockBtn) unlockBtn.disabled = true;
+
+        const q = this.session.questions[this.session.index];
+        const isCorrect = chosenText === q.answer;
+        document.querySelectorAll('#mysteryChoicesGrid .choice-btn').forEach(b => {
+          if (b.dataset.choice === q.answer) b.classList.add('correct');
+          else if (b.dataset.choice === chosenText && !isCorrect) b.classList.add('wrong');
+        });
+
+        const elapsed = (Date.now() - this.questionStartMs) / 1000;
+        let earned = 0, speed = 0, comboBonus = 0;
+        const fb = document.getElementById('choiceFeedbackBox');
+
+        if (isCorrect) {
+          SoundEngine.play('correct');
+          const base = isMystery ? (this.hintLevel === 1 ? 100 : this.hintLevel === 2 ? 70 : 40) : 100;
+          speed = Math.max(0, Math.min(50, Math.round(50 * Math.max(0, (q.time_limit_sec - elapsed) / q.time_limit_sec))));
+          this.session.combo += 1;
+          this.session.maxCombo = Math.max(this.session.maxCombo, this.session.combo);
+          comboBonus = this.calcComboBonus(this.session.combo);
+          earned = base + speed + comboBonus;
+          fb.innerHTML = `<div class="hint-box" style="border-color:var(--emerald-400); background:var(--success-soft);">✅ ถูกต้อง! (+${earned} คะแนน) — ${escapeHtml(q.explanation)}</div>`;
+        } else {
+          SoundEngine.play('wrong');
+          this.session.combo = 0;
+          fb.innerHTML = `<div class="hint-box" style="border-color:var(--danger); background:var(--danger-soft);">❌ ยังไม่ถูก! เฉลย: <strong>${escapeHtml(q.answer)}</strong><br>${escapeHtml(q.explanation)}</div>`;
+        }
+        this.finalizeStep(earned, speed, comboBonus, isCorrect, 0, 1800);
+      },
+
+      finalizeStep(earned, speed, comboBonus, isCorrect, wordPairsCount = 0, delayMs = 1150) {
+        const s = this.session;
+        const oldScore = s.score;
+        s.score += earned;
+        s.speedBonusTotal += speed;
+        s.comboBonusTotal += comboBonus;
+        if (isCorrect) s.correctCount += 1;
+
+        const isLast = s.index + 1 >= s.questions.length;
+        let isPerfect = false;
+        if (isLast && s.correctCount === s.questions.length) {
+          isPerfect = true;
+          s.stageBonus = 50;
+          s.score += 50;
+          earned += 50;
+        }
+
+        VisualFX.animateNumber(document.getElementById('soloScoreVal'), oldScore, s.score);
+        if (earned > 0) VisualFX.floatScore(earned);
+        document.getElementById('soloComboVal').textContent = `${s.combo}x`;
+
+        const newlyUnlocked = PlayerStore.recordProgress({
+          pointsDelta: earned,
+          correctDelta: isCorrect ? 1 : 0,
+          answersDelta: 1,
+          wordCorrectDelta: wordPairsCount,
+          fastCorrectDelta: (isCorrect && speed >= 35) ? 1 : 0,
+          gameCompleted: isLast,
+          isWin: isLast && s.correctCount >= Math.ceil(s.questions.length / 2),
+          isPerfect,
+          hardCleared: isLast && s.difficulty === 'hard' && s.correctCount > 0,
+          maxCombo: s.maxCombo
+        });
+
+        App.updateProfileUI();
+        App.handleUnlockedAchievements(newlyUnlocked);
+
+        setTimeout(() => {
+          if (isLast) {
+            this.showSummary();
+          } else {
+            s.index += 1;
+            this.renderCurrentQuestion();
+          }
+        }, delayMs);
+      },
+
+      showSummary() {
+        clearInterval(this.timerInterval);
+        SoundEngine.play('victory');
+        VisualFX.burstConfetti(110);
+        Leaderboard.render();
+        const s = this.session;
+        const acc = Math.round((s.correctCount / s.questions.length) * 100);
+        document.getElementById('soloProgressBar').style.width = '100%';
+        document.getElementById('soloQuestionStage').innerHTML = `
+          <div style="text-align:center; padding:18px 10px;">
+            <div style="font-size:3rem;">🏆</div>
+            <h2 class="text-gold" style="margin:6px 0;">เสร็จสิ้นภารกิจ!</h2>
+            <p class="text-muted">บันทึกคะแนนลงตารางอันดับเรียบร้อยแล้ว</p>
+
+            <div class="grid-4" style="margin:22px 0; text-align:center;">
+              <div class="card" style="padding:14px;">
+                <div class="text-muted" style="font-size:0.78rem;">คะแนนรวม</div>
+                <div class="font-display text-gold" style="font-size:1.7rem; font-weight:800;">${s.score.toLocaleString('th-TH')}</div>
+              </div>
+              <div class="card" style="padding:14px;">
+                <div class="text-muted" style="font-size:0.78rem;">ความแม่นยำ</div>
+                <div class="font-display text-emerald" style="font-size:1.7rem; font-weight:800;">${acc}%</div>
+              </div>
+              <div class="card" style="padding:14px;">
+                <div class="text-muted" style="font-size:0.78rem;">Combo สูงสุด</div>
+                <div class="font-display" style="font-size:1.7rem; font-weight:800;">${s.maxCombo}x</div>
+              </div>
+              <div class="card" style="padding:14px;">
+                <div class="text-muted" style="font-size:0.78rem;">โบนัสรวม</div>
+                <div class="font-display text-gold" style="font-size:1.7rem; font-weight:800;">+${(s.speedBonusTotal + s.comboBonusTotal + s.stageBonus).toLocaleString('th-TH')}</div>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="GameEngine.start('${s.mode}')">🔄 เล่นอีกครั้ง</button>
+              <button class="btn btn-emerald" onclick="GameEngine.exitToHub(); App.navigate('leaderboard')">🏆 ดูอันดับคะแนน</button>
+              <button class="btn btn-outline" onclick="GameEngine.exitToHub()">← เลือกโหมดอื่น</button>
+            </div>
+          </div>
+        `;
+      },
+
+      confirmExit() {
+        if (confirm('ต้องการออกจากรอบนี้หรือไม่?')) this.exitToHub();
+      },
+      exitToHub() {
+        clearInterval(this.timerInterval);
+        this.session = null;
+        document.getElementById('soloArenaPanel').style.display = 'none';
+        document.getElementById('playHubPanel').style.display = 'block';
+      }
+    };
+
+    window.addEventListener('resize', () => {
+      if (GameEngine.session?.mode === 'word_connection') GameEngine.drawWordLines();
+    });
+
+    // =========================================================================
+    // SIMPLE SCORE RANKING SYSTEM
+    // =========================================================================
+    const Leaderboard = {
+      scope: 'global',
+      page: 0,
+      pageSize: 15,
+
+      switchScope(scope) {
+        SoundEngine.play('click');
+        this.scope = scope;
+        this.page = 0;
+        document.querySelectorAll('#view-leaderboard .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.scope === scope));
+        this.render();
+      },
+
+      changePage(delta) {
+        this.page = Math.max(0, this.page + delta);
+        this.render();
+      },
+
+      getSortedRows(scope) {
+        const today = getBangkokDateKey();
+        const week = getBangkokWeekKey();
+        const list = PlayerStore.players.map(p => {
+          let score = p.total_score;
+          if (scope === 'weekly') score = p.week_key === week ? p.weekly_score : 0;
+          else if (scope === 'daily') score = p.daily_key === today ? p.daily_score : 0;
+          const acc = p.total_answers > 0 ? Math.round((p.correct_answers / p.total_answers) * 100) : 0;
+          return { ...p, display_score: score, accuracy: acc };
+        }).filter(r => scope === 'global' || r.display_score > 0);
+
+        list.sort((a, b) => {
+          if (b.display_score !== a.display_score) return b.display_score - a.display_score;
+          return a.last_score_at - b.last_score_at;
+        });
+
+        return list.map((r, i) => ({ ...r, rank: i + 1 }));
+      },
+
+      renderHomeTop5() {
+        const el = document.getElementById('homeTopLeaderboard');
+        if (!el) return;
+        const top5 = this.getSortedRows('global').slice(0, 5);
+        if (top5.length === 0) {
+          el.innerHTML = '<div class="empty-state" style="padding:16px;">ยังไม่มีคะแนน</div>';
+          return;
+        }
+        el.innerHTML = top5.map((r, idx) => `
+          <div style="display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:10px; margin-bottom:6px; background:rgba(7,11,20,0.55); border:1px solid rgba(229,190,103,0.16);">
+            <span style="width:26px; text-align:center; font-weight:700;">${idx === 0 ? '👑' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`}</span>
+            <div class="avatar-circle" style="width:30px;height:30px;">${getAvatarSvg(r.avatar_id)}</div>
+            <div style="flex:1; min-width:0;">
+              <div style="font-weight:600; font-size:0.9rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(r.display_name)}</div>
+              <div class="text-muted" style="font-size:0.74rem;">Lv.${r.level} • ชนะ ${r.games_won}</div>
+            </div>
+            <div class="font-display text-gold" style="font-weight:700;">${r.display_score.toLocaleString('th-TH')}</div>
+          </div>
+        `).join('');
+      },
+
+      render() {
+        const all = this.getSortedRows(this.scope);
+        const cur = PlayerStore.getCurrent();
+        const myRank = all.find(r => r.id === cur.id);
+
+        document.getElementById('lbTotalCountBadge').textContent = `ผู้เล่น: ${all.length}`;
+
+        const myBanner = document.getElementById('lbMyRankBanner');
+        if (myRank) {
+          myBanner.style.display = 'flex';
+          myBanner.style.justifyContent = 'space-between';
+          myBanner.style.alignItems = 'center';
+          myBanner.style.flexWrap = 'wrap';
+          myBanner.style.gap = '10px';
+          myBanner.innerHTML = `
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="badge badge-emerald">อันดับของคุณ</span>
+              <strong>#${myRank.rank}</strong>
+              <span>${escapeHtml(myRank.display_name)}</span>
+            </div>
+            <div class="font-display text-gold" style="font-weight:800; font-size:1.15rem;">${myRank.display_score.toLocaleString('th-TH')} คะแนน</div>
+          `;
+        } else {
+          myBanner.style.display = 'none';
+        }
+
+        const slice = all.slice(this.page * this.pageSize, (this.page + 1) * this.pageSize);
+        const podiumEl = document.getElementById('lbPodium');
+        if (this.page === 0 && all.length > 0) {
+          const [r1, r2, r3] = all;
+          podiumEl.style.display = 'grid';
+          podiumEl.innerHTML = `
+            ${r2 ? `<div class="podium-card podium-2"><div style="font-size:1.6rem;">🥈</div><div class="avatar-circle md" style="margin:8px auto;">${getAvatarSvg(r2.avatar_id)}</div><div style="font-weight:700;">${escapeHtml(r2.display_name)}</div><div class="text-gold font-display" style="font-weight:700;">${r2.display_score.toLocaleString('th-TH')}</div></div>` : '<div></div>'}
+            ${r1 ? `<div class="podium-card podium-1"><div style="font-size:2.1rem;">👑</div><div class="avatar-circle lg" style="margin:8px auto;">${getAvatarSvg(r1.avatar_id)}</div><div style="font-weight:700; font-size:1.08rem;">${escapeHtml(r1.display_name)}</div><div class="text-gold font-display" style="font-weight:800; font-size:1.25rem;">${r1.display_score.toLocaleString('th-TH')}</div></div>` : '<div></div>'}
+            ${r3 ? `<div class="podium-card podium-3"><div style="font-size:1.6rem;">🥉</div><div class="avatar-circle md" style="margin:8px auto;">${getAvatarSvg(r3.avatar_id)}</div><div style="font-weight:700;">${escapeHtml(r3.display_name)}</div><div class="text-gold font-display" style="font-weight:700;">${r3.display_score.toLocaleString('th-TH')}</div></div>` : '<div></div>'}
+          `;
+        } else {
+          podiumEl.style.display = 'none';
+        }
+
+        const tbody = document.getElementById('lbTableBody');
+        if (slice.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" class="empty-state">ยังไม่มีคะแนนในช่วงเวลานี้</td></tr>';
+        } else {
+          tbody.innerHTML = slice.map(r => {
+            const isMe = r.id === cur.id;
+            const rankBadge = r.rank === 1 ? '👑 #1' : r.rank === 2 ? '🥈 #2' : r.rank === 3 ? '🥉 #3' : `#${r.rank}`;
+            return `
+              <tr class="rank-row ${isMe ? 'is-me' : ''}">
+                <td><strong>${rankBadge}</strong></td>
+                <td>
+                  <div style="display:flex; align-items:center; gap:10px;">
+                    <div class="avatar-circle" style="width:32px;height:32px;">${getAvatarSvg(r.avatar_id)}</div>
+                    <div>
+                      <div style="font-weight:600;">${escapeHtml(r.display_name)} ${isMe ? '<span class="badge badge-emerald" style="font-size:0.65rem;">คุณ</span>' : ''}</div>
+                      <div class="text-muted" style="font-size:0.72rem;">${escapeHtml(r.player_code)}</div>
+                    </div>
+                  </div>
+                </td>
+                <td>Lv.${r.level}</td>
+                <td class="font-display text-gold" style="font-weight:700;">${r.display_score.toLocaleString('th-TH')}</td>
+                <td>${r.games_won}</td>
+                <td>${r.accuracy}%</td>
+              </tr>
+            `;
+          }).join('');
+        }
+
+        const totalPages = Math.max(1, Math.ceil(all.length / this.pageSize));
+        document.getElementById('lbPageInfo').textContent = `หน้า ${this.page + 1} / ${totalPages}`;
+        document.getElementById('lbPrevBtn').disabled = this.page === 0;
+        document.getElementById('lbNextBtn').disabled = (this.page + 1) >= totalPages;
+      },
+
+      clearAll() {
+        if (!confirm('ต้องการล้างข้อมูลคะแนนและอันดับทั้งหมดในเครื่องนี้หรือไม่?')) return;
+        const cur = PlayerStore.getCurrent();
+        const resetPlayer = PlayerStore.createPlayerObj(cur.display_name, cur.avatar_id);
+        PlayerStore.players = [resetPlayer];
+        PlayerStore.currentId = resetPlayer.id;
+        PlayerStore.save();
+        App.updateProfileUI();
+        this.render();
+        App.showToast('ล้างอันดับแล้ว', 'รีเซ็ตตารางคะแนนเรียบร้อย', 'emerald');
+      }
+    };
+
+    // =========================================================================
+    // KNOWLEDGE LIBRARY
+    // =========================================================================
+    const KnowledgeLibrary = {
+      activeId: KNOWLEDGE_CATEGORIES[0].id,
+      query: '',
+      debounce: null,
+
+      init() { this.renderNav(); this.renderContent(); },
+      select(id) {
+        SoundEngine.play('click');
+        this.activeId = id;
+        this.query = '';
+        document.getElementById('librarySearchInput').value = '';
+        this.renderNav();
+        this.renderContent();
+      },
+      onSearch(val) {
+        clearTimeout(this.debounce);
+        this.debounce = setTimeout(() => { this.query = val.trim().toLowerCase(); this.renderContent(); }, 180);
+      },
+      renderNav() {
+        document.getElementById('libraryNav').innerHTML = KNOWLEDGE_CATEGORIES.map(c => `
+          <button class="lib-cat-btn ${c.id === this.activeId ? 'active' : ''}" onclick="KnowledgeLibrary.select('${c.id}')">${escapeHtml(c.title)}</button>
+        `).join('');
+      },
+      renderContent() {
+        const container = document.getElementById('libraryContent');
+        if (this.query) {
+          const matches = KNOWLEDGE_CATEGORIES.filter(c => (c.title + ' ' + c.subtitle + ' ' + c.body + ' ' + (c.verse || '')).toLowerCase().includes(this.query));
+          if (matches.length === 0) {
+            container.innerHTML = `<div class="empty-state">ไม่พบเนื้อหาที่ตรงกับ "${escapeHtml(this.query)}"</div>`;
+            return;
+          }
+          container.innerHTML = `<h3 class="text-gold" style="margin-bottom:14px;">ผลการค้นหา (${matches.length})</h3>` + matches.map(c => `
+            <div style="padding:14px 0; border-bottom:1px solid rgba(255,255,255,0.08);">
+              <h4 class="text-emerald">${escapeHtml(c.title)}</h4>
+              <div style="margin-top:6px; color:var(--beige-200);">${c.body}</div>
+            </div>
+          `).join('');
+          return;
+        }
+        const cat = KNOWLEDGE_CATEGORIES.find(c => c.id === this.activeId) || KNOWLEDGE_CATEGORIES[0];
+        container.innerHTML = `
+          <span class="badge badge-gold">คลังความรู้วรรณคดีไทย</span>
+          <h2 class="text-gold" style="margin:8px 0 4px;">${escapeHtml(cat.title)}</h2>
+          <p class="text-muted" style="margin-bottom:14px;">${escapeHtml(cat.subtitle)}</p>
+          <div style="color:var(--ivory); line-height:1.85;">${cat.body}</div>
+          ${cat.verse ? `<div class="verse-quote"><div>${escapeHtml(cat.verse)}</div><div style="font-size:0.84rem; color:var(--beige-400); font-style:normal; margin-top:6px;">${escapeHtml(cat.verseNote || '')}</div></div>` : ''}
+          <div style="margin-top:20px; padding-top:14px; border-top:1px solid rgba(229,190,103,0.18);">
+            <button class="btn btn-primary btn-sm" onclick="App.navigate('play')">🎮 ทดสอบความรู้ในเกม</button>
+          </div>
+        `;
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => App.init());
+  </script>
+</body>
+</html>
