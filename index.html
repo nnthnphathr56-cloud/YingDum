@@ -6,36 +6,40 @@
   <title>SAMAKKHI LINK : ศึกเชื่อมคำ สามัคคีเภท</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Kanit:wght@400;500;600;700;800&family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700;800&family=Prompt:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --navy-950: #070b14;
-      --navy-900: #0b1120;
-      --navy-800: #111a2e;
-      --navy-700: #17223b;
-      --navy-600: #223154;
-      --emerald-900: #062f26;
-      --emerald-800: #0b4f3f;
-      --emerald-700: #10785e;
-      --emerald-500: #18a983;
+      --bg-space: #050814;
+      --bg-navy: #0a1024;
+      --bg-panel: #101833;
+      --bg-elevated: #162044;
+      --purple-700: #5b21b6;
+      --purple-600: #7c3aed;
+      --purple-500: #9333ea;
+      --purple-400: #c084fc;
+      --blue-600: #2563eb;
+      --blue-500: #3b82f6;
+      --blue-400: #38bdf8;
+      --gold-600: #d97706;
+      --gold-500: #f59e0b;
+      --gold-400: #fbbf24;
+      --gold-300: #fde68a;
+      --emerald-500: #10b981;
       --emerald-400: #34d399;
-      --gold-600: #b2872e;
-      --gold-500: #c89b3c;
-      --gold-400: #e5be67;
-      --gold-300: #f5dc9b;
-      --ivory: #faf6ee;
-      --beige-200: #e8dfca;
-      --beige-400: #c9bca3;
-      --danger: #ef4444;
-      --danger-soft: rgba(239, 68, 68, 0.16);
-      --success-soft: rgba(16, 185, 129, 0.18);
-      --glass-bg: rgba(17, 26, 46, 0.8);
-      --glass-border: rgba(229, 190, 103, 0.24);
-      --shadow-gold: 0 0 28px rgba(200, 155, 60, 0.16);
-      --shadow-card: 0 16px 40px rgba(4, 8, 18, 0.55);
-      --radius-lg: 18px;
+      --crimson-500: #ef4444;
+      --crimson-400: #f87171;
+      --text-white: #f8fafc;
+      --text-soft: #cbd5e1;
+      --text-muted: #94a3b8;
+      --glass-bg: rgba(16, 24, 51, 0.72);
+      --glass-border: rgba(147, 51, 234, 0.34);
+      --gold-border: rgba(251, 191, 36, 0.38);
+      --glow-purple: 0 0 28px rgba(124, 58, 237, 0.32);
+      --glow-blue: 0 0 26px rgba(56, 189, 248, 0.25);
+      --glow-gold: 0 0 26px rgba(251, 191, 36, 0.28);
+      --shadow-card: 0 18px 42px rgba(2, 6, 20, 0.68);
       --font-display: 'Prompt', 'Kanit', sans-serif;
-      --font-body: 'IBM Plex Sans Thai', 'Kanit', sans-serif;
+      --font-body: 'Kanit', 'Sarabun', sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -43,120 +47,193 @@
 
     body {
       font-family: var(--font-body);
-      background:
-        radial-gradient(circle at 12% 10%, rgba(16, 120, 94, 0.22) 0%, transparent 42%),
-        radial-gradient(circle at 88% 14%, rgba(200, 155, 60, 0.16) 0%, transparent 38%),
-        radial-gradient(circle at 50% 90%, rgba(11, 79, 63, 0.20) 0%, transparent 48%),
-        linear-gradient(160deg, var(--navy-950) 0%, var(--navy-900) 45%, #0c1724 100%);
-      color: var(--ivory);
+      color: var(--text-white);
+      background: var(--bg-space);
       min-height: 100vh;
       overflow-x: hidden;
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
-    body::before {
-      content: "";
+    /* Ambient Moving Gradient + Orbs */
+    .ambient-bg {
       position: fixed;
       inset: 0;
-      pointer-events: none;
-      opacity: 0.04;
-      background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23e5be67' stroke-width='1'%3E%3Cpath d='M40 4 L76 40 L40 76 L4 40 Z'/%3E%3Ccircle cx='40' cy='40' r='10'/%3E%3C/g%3E%3C/svg%3E");
       z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(124, 58, 237, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(37, 99, 235, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 50% 88%, rgba(245, 158, 11, 0.14) 0%, transparent 48%),
+        linear-gradient(155deg, #040611 0%, #0a1024 48%, #0d1330 100%);
+      background-size: 140% 140%;
+      animation: gradientDrift 18s ease-in-out infinite alternate;
     }
 
-    #confettiCanvas {
+    @keyframes gradientDrift {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 100% 100%; }
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(68px);
+      opacity: 0.4;
+      will-change: transform;
+      animation: orbFloat 16s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 340px; height: 340px; left: -60px; top: 8%; background: radial-gradient(circle, rgba(147, 51, 234, 0.55), transparent 70%); }
+    .orb-2 { width: 300px; height: 300px; right: -50px; top: 28%; background: radial-gradient(circle, rgba(56, 189, 248, 0.45), transparent 70%); animation-delay: -6s; animation-duration: 20s; }
+    .orb-3 { width: 280px; height: 280px; left: 36%; bottom: -80px; background: radial-gradient(circle, rgba(251, 191, 36, 0.32), transparent 70%); animation-delay: -11s; animation-duration: 22s; }
+
+    @keyframes orbFloat {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(38px, -28px, 0) scale(1.1); }
+    }
+
+    #bgParticlesCanvas, #confettiCanvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 9999;
+    }
+    #bgParticlesCanvas { z-index: 0; }
+    #confettiCanvas { z-index: 9999; }
+
+    /* Loading Screen */
+    .loading-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: radial-gradient(circle at 50% 42%, #131c3d 0%, #050814 75%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    .loading-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loading-emblem {
+      width: 84px;
+      height: 84px;
+      border-radius: 24px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, rgba(124, 58, 237, 0.4), rgba(37, 99, 235, 0.35));
+      border: 2px solid var(--gold-400);
+      box-shadow: var(--glow-purple), var(--glow-gold);
+      animation: logoPulse 1.4s ease-in-out infinite;
+    }
+    @keyframes logoPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.08) rotate(4deg); }
+    }
+    .loading-bar-wrap {
+      width: 240px;
+      height: 8px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      overflow: hidden;
+    }
+    .loading-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--purple-500), var(--blue-400), var(--gold-400));
+      transition: width 0.25s ease;
     }
 
+    /* Typography & Helpers */
     h1, h2, h3, h4, .font-display { font-family: var(--font-display); letter-spacing: -0.01em; }
     .text-gold {
-      background: linear-gradient(135deg, var(--gold-300) 0%, var(--gold-400) 50%, var(--gold-500) 100%);
+      background: linear-gradient(135deg, #fef08a 0%, #fbbf24 50%, #f59e0b 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .text-muted { color: var(--beige-400); }
-    .text-ivory { color: var(--ivory); }
+    .text-arcane {
+      background: linear-gradient(135deg, #e9d5ff 0%, #38bdf8 55%, #fbbf24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .text-muted { color: var(--text-muted); }
+    .text-soft { color: var(--text-soft); }
     .text-emerald { color: var(--emerald-400); }
-    .text-danger { color: #fca5a5; }
+    .text-danger { color: var(--crimson-400); }
 
     .app-shell { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column; }
-    .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+    .container { width: 100%; max-width: 1260px; margin: 0 auto; padding: 0 20px; }
 
     /* Navbar */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 100;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      background: rgba(7, 11, 20, 0.86);
-      border-bottom: 1px solid rgba(229, 190, 103, 0.2);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      background: rgba(5, 8, 20, 0.78);
+      border-bottom: 1px solid rgba(147, 51, 234, 0.32);
+      box-shadow: 0 6px 28px rgba(0, 0, 0, 0.45);
     }
-
-    .navbar-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      height: 68px;
-    }
-
+    .navbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; height: 70px; }
     .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; text-decoration: none; color: inherit; flex-shrink: 0; }
     .brand-emblem {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: linear-gradient(145deg, var(--emerald-800), var(--navy-800));
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, var(--purple-700), var(--blue-600));
       border: 1.5px solid var(--gold-400);
       display: grid;
       place-items: center;
-      box-shadow: 0 0 18px rgba(200, 155, 60, 0.25);
+      box-shadow: var(--glow-purple);
+      transition: transform 0.25s ease;
     }
+    .brand:hover .brand-emblem { transform: rotate(-6deg) scale(1.06); }
     .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
     .brand-title { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; letter-spacing: 0.04em; color: var(--gold-300); }
-    .brand-sub { font-size: 0.72rem; color: var(--beige-400); }
+    .brand-sub { font-size: 0.72rem; color: var(--text-soft); }
 
     .nav-links { display: flex; align-items: center; gap: 4px; }
     .nav-btn {
       background: transparent;
       border: 1px solid transparent;
-      color: var(--beige-200);
+      color: var(--text-soft);
       font-family: var(--font-body);
       font-size: 0.9rem;
       font-weight: 500;
       padding: 8px 13px;
       border-radius: 10px;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.22s ease;
       white-space: nowrap;
+      min-height: 40px;
     }
-    .nav-btn:hover { background: rgba(229, 190, 103, 0.1); color: var(--gold-300); }
+    .nav-btn:hover { background: rgba(124, 58, 237, 0.18); color: #fff; border-color: rgba(192, 132, 252, 0.3); }
     .nav-btn.active {
-      background: linear-gradient(135deg, rgba(16, 120, 94, 0.38), rgba(200, 155, 60, 0.18));
-      border-color: rgba(229, 190, 103, 0.4);
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.42), rgba(37, 99, 235, 0.34));
+      border-color: rgba(251, 191, 36, 0.45);
       color: var(--gold-300);
+      box-shadow: 0 0 18px rgba(124, 58, 237, 0.28);
     }
 
     .nav-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-
     .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
       border: 1px solid var(--glass-border);
-      background: var(--navy-800);
+      background: rgba(16, 24, 51, 0.9);
       color: var(--gold-300);
       display: grid;
       place-items: center;
       cursor: pointer;
       transition: all 0.2s ease;
     }
-    .icon-btn:hover { border-color: var(--gold-400); transform: translateY(-1px); background: var(--navy-700); }
+    .icon-btn:hover { border-color: var(--blue-400); box-shadow: var(--glow-blue); transform: translateY(-1px); }
 
     .player-pill {
       display: flex;
@@ -164,60 +241,82 @@
       gap: 9px;
       padding: 5px 12px 5px 6px;
       border-radius: 99px;
-      background: linear-gradient(135deg, rgba(23, 34, 59, 0.95), rgba(11, 79, 63, 0.55));
-      border: 1px solid rgba(229, 190, 103, 0.42);
+      background: linear-gradient(135deg, rgba(22, 32, 68, 0.95), rgba(91, 33, 182, 0.52));
+      border: 1px solid rgba(251, 191, 36, 0.48);
       cursor: pointer;
       transition: all 0.2s ease;
-      color: var(--ivory);
+      color: var(--text-white);
+      min-height: 42px;
     }
-    .player-pill:hover { border-color: var(--gold-300); box-shadow: 0 0 16px rgba(229, 190, 103, 0.2); }
+    .player-pill:hover { border-color: var(--gold-300); box-shadow: var(--glow-gold); transform: translateY(-1px); }
 
     .avatar-circle {
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
-      background: var(--navy-900);
+      background: var(--bg-space);
       border: 1.5px solid var(--gold-400);
       display: grid;
       place-items: center;
       overflow: hidden;
       flex-shrink: 0;
     }
-    .avatar-circle.lg { width: 58px; height: 58px; border-width: 2px; }
-    .avatar-circle.md { width: 42px; height: 42px; }
+    .avatar-circle.lg { width: 60px; height: 60px; border-width: 2px; }
+    .avatar-circle.md { width: 44px; height: 44px; }
     .mobile-menu-btn { display: none; }
 
-    main { flex: 1; padding: 26px 0 60px; }
-    .page-view { display: none; animation: pageFadeIn 0.25s ease; }
-    .page-view.active { display: block; }
-    @keyframes pageFadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    /* Pages & Transitions */
+    main { flex: 1; padding: 28px 0 68px; }
+    .page-view { display: none; }
+    .page-view.active { display: block; animation: pageEnter 0.36s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(14px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
 
+    .reveal-on-scroll { opacity: 0; transform: translateY(18px); transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal-on-scroll.revealed { opacity: 1; transform: translateY(0); }
+
+    /* Cards, Animated Borders & 3D Tilt */
     .card {
       position: relative;
       background: var(--glass-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--glass-border);
-      border-radius: var(--radius-lg);
+      border-radius: 20px;
       padding: 22px;
       box-shadow: var(--shadow-card);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.22s ease;
     }
-    .card-gold { border-color: rgba(229, 190, 103, 0.45); box-shadow: var(--shadow-card), var(--shadow-gold); }
+    .card-gold { border-color: var(--gold-border); box-shadow: var(--shadow-card), var(--glow-gold); }
 
-    .thai-ornament-card::before, .thai-ornament-card::after {
+    .card-animated-border { position: relative; overflow: hidden; }
+    .card-animated-border::before {
       content: "";
       position: absolute;
-      width: 22px;
-      height: 22px;
+      inset: -1px;
+      border-radius: 20px;
+      padding: 1.5px;
+      background: linear-gradient(125deg, rgba(147, 51, 234, 0.75), rgba(56, 189, 248, 0.65), rgba(251, 191, 36, 0.8), rgba(147, 51, 234, 0.75));
+      background-size: 250% 250%;
+      animation: borderShimmer 6s linear infinite;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
       pointer-events: none;
-      opacity: 0.72;
-      background-repeat: no-repeat;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 2 L14 2 L14 4 L4 4 L4 14 L2 14 Z' fill='%23e5be67'/%3E%3Cpath d='M7 7 L12 7 L7 12 Z' fill='%23c89b3c'/%3E%3C/svg%3E");
     }
-    .thai-ornament-card::before { top: 8px; left: 8px; }
-    .thai-ornament-card::after { bottom: 8px; right: 8px; transform: rotate(180deg); }
+    @keyframes borderShimmer {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
 
+    .tilt-card { transform-style: preserve-3d; will-change: transform; }
+
+    /* Buttons & Ripple */
     .btn {
+      position: relative;
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -225,25 +324,52 @@
       font-family: var(--font-display);
       font-weight: 600;
       font-size: 0.94rem;
-      padding: 10px 18px;
+      padding: 11px 18px;
+      min-height: 44px;
       border-radius: 12px;
       border: 1px solid transparent;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
       text-decoration: none;
+      user-select: none;
     }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; }
-    .btn-primary { background: linear-gradient(135deg, var(--gold-500) 0%, var(--gold-400) 50%, #d4a442 100%); color: var(--navy-950); box-shadow: 0 6px 20px rgba(200, 155, 60, 0.3); }
-    .btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(229, 190, 103, 0.42); }
-    .btn-emerald { background: linear-gradient(135deg, var(--emerald-700) 0%, var(--emerald-500) 100%); color: #fff; box-shadow: 0 6px 18px rgba(16, 120, 94, 0.34); }
-    .btn-emerald:hover:not(:disabled) { transform: translateY(-2px); }
-    .btn-outline { background: rgba(17, 26, 46, 0.72); border-color: rgba(229, 190, 103, 0.42); color: var(--gold-300); }
-    .btn-outline:hover:not(:disabled) { background: rgba(229, 190, 103, 0.14); border-color: var(--gold-300); }
-    .btn-ghost { background: transparent; color: var(--beige-200); border-color: rgba(255, 255, 255, 0.12); }
-    .btn-ghost:hover:not(:disabled) { background: rgba(255, 255, 255, 0.08); }
-    .btn-danger { background: rgba(220, 38, 38, 0.2); border-color: rgba(248, 113, 113, 0.45); color: #fecaca; }
-    .btn-sm { padding: 7px 13px; font-size: 0.84rem; border-radius: 9px; }
+    .btn-primary {
+      background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 55%, #f59e0b 100%);
+      color: #090d1e;
+      box-shadow: 0 6px 22px rgba(245, 158, 11, 0.35);
+    }
+    .btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(251, 191, 36, 0.5); }
+    .btn-arcane {
+      background: linear-gradient(135deg, var(--purple-600) 0%, var(--blue-600) 100%);
+      color: #fff;
+      box-shadow: 0 6px 22px rgba(124, 58, 237, 0.38);
+    }
+    .btn-arcane:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(56, 189, 248, 0.42); }
+    .btn-emerald {
+      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.34);
+    }
+    .btn-emerald:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(52, 211, 153, 0.45); }
+    .btn-outline { background: rgba(16, 24, 51, 0.78); border-color: rgba(192, 132, 252, 0.45); color: #e9d5ff; }
+    .btn-outline:hover:not(:disabled) { background: rgba(124, 58, 237, 0.22); border-color: var(--gold-400); color: var(--gold-300); }
+    .btn-ghost { background: rgba(255, 255, 255, 0.04); color: var(--text-soft); border-color: rgba(255, 255, 255, 0.14); }
+    .btn-ghost:hover:not(:disabled) { background: rgba(255, 255, 255, 0.1); color: #fff; }
+    .btn-danger { background: rgba(239, 68, 68, 0.18); border-color: rgba(248, 113, 113, 0.48); color: #fecaca; }
+    .btn-sm { padding: 7px 13px; min-height: 36px; font-size: 0.84rem; border-radius: 9px; }
     .btn-lg { padding: 13px 24px; font-size: 1.02rem; border-radius: 14px; }
+
+    .ripple-circle {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      background: rgba(255, 255, 255, 0.35);
+      animation: rippleAnim 0.55s ease-out;
+      pointer-events: none;
+    }
+    @keyframes rippleAnim { to { transform: scale(3.5); opacity: 0; } }
 
     .badge {
       display: inline-flex;
@@ -255,36 +381,40 @@
       font-weight: 600;
       border: 1px solid transparent;
     }
-    .badge-gold { background: rgba(200, 155, 60, 0.18); border-color: rgba(229, 190, 103, 0.4); color: var(--gold-300); }
-    .badge-emerald { background: rgba(16, 185, 129, 0.16); border-color: rgba(52, 211, 153, 0.35); color: var(--emerald-400); }
-    .badge-navy { background: rgba(34, 49, 84, 0.65); border-color: rgba(148, 163, 184, 0.25); color: var(--beige-200); }
+    .badge-gold { background: rgba(251, 191, 36, 0.16); border-color: rgba(251, 191, 36, 0.45); color: var(--gold-300); }
+    .badge-purple { background: rgba(147, 51, 234, 0.22); border-color: rgba(192, 132, 252, 0.45); color: #e9d5ff; }
+    .badge-blue { background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.42); color: #bae6fd; }
+    .badge-emerald { background: rgba(16, 185, 129, 0.18); border-color: rgba(52, 211, 153, 0.4); color: var(--emerald-400); }
+    .badge-navy { background: rgba(22, 32, 68, 0.8); border-color: rgba(148, 163, 184, 0.28); color: var(--text-soft); }
 
     .input {
       width: 100%;
-      background: rgba(7, 11, 20, 0.78);
-      border: 1px solid rgba(229, 190, 103, 0.28);
-      color: var(--ivory);
-      border-radius: 11px;
-      padding: 11px 14px;
+      min-height: 44px;
+      background: rgba(5, 8, 20, 0.82);
+      border: 1px solid rgba(147, 51, 234, 0.38);
+      color: var(--text-white);
+      border-radius: 12px;
+      padding: 10px 14px;
       font-family: var(--font-body);
       font-size: 0.95rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .input:focus { outline: none; border-color: var(--gold-400); box-shadow: 0 0 0 3px rgba(229, 190, 103, 0.16); }
-    .label { display: block; font-size: 0.85rem; color: var(--beige-200); margin-bottom: 6px; font-weight: 500; }
+    .input:focus { outline: none; border-color: var(--blue-400); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2); }
+    .label { display: block; font-size: 0.85rem; color: var(--text-soft); margin-bottom: 6px; font-weight: 500; }
 
     /* Hero */
     .hero {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: 26px;
+      gap: 28px;
       align-items: center;
-      padding: 28px;
+      padding: 32px;
       background:
-        radial-gradient(circle at 80% 30%, rgba(200, 155, 60, 0.14), transparent 55%),
-        linear-gradient(135deg, rgba(17, 26, 46, 0.92), rgba(6, 47, 38, 0.72));
-      border: 1px solid rgba(229, 190, 103, 0.36);
-      border-radius: 24px;
-      box-shadow: var(--shadow-card), var(--shadow-gold);
+        radial-gradient(circle at 82% 24%, rgba(56, 189, 248, 0.16), transparent 52%),
+        radial-gradient(circle at 18% 82%, rgba(147, 51, 234, 0.22), transparent 55%),
+        linear-gradient(135deg, rgba(16, 24, 51, 0.92), rgba(22, 18, 56, 0.86));
+      border-radius: 26px;
+      box-shadow: var(--shadow-card), var(--glow-purple);
     }
     .hero-tag {
       display: inline-flex;
@@ -292,52 +422,74 @@
       gap: 8px;
       padding: 6px 14px;
       border-radius: 99px;
-      background: rgba(200, 155, 60, 0.16);
-      border: 1px solid rgba(229, 190, 103, 0.42);
+      background: rgba(147, 51, 234, 0.22);
+      border: 1px solid rgba(251, 191, 36, 0.45);
       color: var(--gold-300);
       font-size: 0.82rem;
       font-weight: 600;
       margin-bottom: 12px;
     }
-    .hero h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.12; margin-bottom: 8px; }
-    .hero-thai-title { font-size: clamp(1.15rem, 2.2vw, 1.5rem); color: var(--beige-200); font-weight: 600; margin-bottom: 8px; }
-    .hero-tagline { font-size: 1.05rem; color: var(--emerald-400); font-weight: 600; margin-bottom: 20px; }
+    .hero h1 { font-size: clamp(2.1rem, 4.2vw, 3.2rem); font-weight: 800; line-height: 1.1; margin-bottom: 8px; }
+    .hero-thai-title { font-size: clamp(1.15rem, 2.2vw, 1.55rem); color: var(--text-white); font-weight: 600; margin-bottom: 8px; }
+    .hero-tagline { font-size: 1.06rem; color: var(--blue-400); font-weight: 600; margin-bottom: 22px; }
     .hero-cta-grid { display: flex; flex-wrap: wrap; gap: 10px; }
     .hero-art { display: flex; justify-content: center; align-items: center; }
-    .hero-art svg { width: 100%; max-width: 390px; height: auto; filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.45)); }
+    .hero-art svg {
+      width: 100%;
+      max-width: 390px;
+      height: auto;
+      filter: drop-shadow(0 16px 36px rgba(124, 58, 237, 0.35));
+      animation: mascotFloat 5s ease-in-out infinite;
+    }
+    @keyframes mascotFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-9px); }
+    }
 
+    /* Grids & Stagger */
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 
+    .stagger-item { opacity: 0; animation: staggerIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; animation-delay: calc(var(--stagger, 0) * 70ms); }
+    @keyframes staggerIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
     .section-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; margin: 30px 0 16px; flex-wrap: wrap; }
-    .section-title { font-size: 1.4rem; font-weight: 700; color: var(--gold-300); display: flex; align-items: center; gap: 10px; }
+    .section-title { font-size: 1.42rem; font-weight: 700; color: var(--gold-300); display: flex; align-items: center; gap: 10px; }
 
     .mode-card {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
       cursor: pointer;
     }
-    .mode-card:hover { transform: translateY(-4px); border-color: var(--gold-400); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 22px rgba(200, 155, 60, 0.22); }
+    .mode-card:hover { border-color: var(--gold-400); box-shadow: var(--shadow-card), var(--glow-purple), var(--glow-gold); }
     .mode-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 13px;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
       display: grid;
       place-items: center;
-      font-size: 1.4rem;
-      background: linear-gradient(135deg, rgba(16, 120, 94, 0.42), rgba(200, 155, 60, 0.22));
-      border: 1px solid rgba(229, 190, 103, 0.4);
+      font-size: 1.45rem;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.42), rgba(56, 189, 248, 0.25));
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      box-shadow: 0 0 18px rgba(124, 58, 237, 0.25);
     }
 
-    .diff-group { display: inline-flex; background: rgba(7, 11, 20, 0.72); border: 1px solid rgba(229, 190, 103, 0.25); border-radius: 12px; padding: 4px; gap: 4px; }
-    .diff-btn { padding: 8px 16px; border: none; border-radius: 9px; background: transparent; color: var(--beige-400); font-family: var(--font-display); font-weight: 600; font-size: 0.88rem; cursor: pointer; transition: all 0.2s; }
-    .diff-btn.active[data-diff="easy"] { background: rgba(16, 185, 129, 0.25); color: #6ee7b7; }
-    .diff-btn.active[data-diff="medium"] { background: rgba(245, 158, 11, 0.25); color: #fcd34d; }
-    .diff-btn.active[data-diff="hard"] { background: rgba(239, 68, 68, 0.25); color: #fca5a5; }
+    /* XP Progress Bar */
+    .xp-track { height: 10px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); overflow: hidden; border: 1px solid rgba(192, 132, 252, 0.28); }
+    .xp-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--purple-500), var(--blue-400), var(--gold-400)); transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    /* Difficulty Group */
+    .diff-group { display: inline-flex; background: rgba(5, 8, 20, 0.78); border: 1px solid rgba(147, 51, 234, 0.35); border-radius: 12px; padding: 4px; gap: 4px; }
+    .diff-btn { padding: 8px 16px; min-height: 38px; border: none; border-radius: 9px; background: transparent; color: var(--text-muted); font-family: var(--font-display); font-weight: 600; font-size: 0.88rem; cursor: pointer; transition: all 0.2s; }
+    .diff-btn.active[data-diff="easy"] { background: rgba(16, 185, 129, 0.25); color: #6ee7b7; box-shadow: 0 0 12px rgba(16, 185, 129, 0.25); }
+    .diff-btn.active[data-diff="medium"] { background: rgba(245, 158, 11, 0.26); color: #fde68a; box-shadow: 0 0 12px rgba(245, 158, 11, 0.25); }
+    .diff-btn.active[data-diff="hard"] { background: rgba(239, 68, 68, 0.26); color: #fca5a5; box-shadow: 0 0 12px rgba(239, 68, 68, 0.25); }
 
     /* Game HUD */
     .game-hud {
@@ -345,35 +497,41 @@
       grid-template-columns: auto 1fr auto;
       gap: 16px;
       align-items: center;
-      padding: 15px 18px;
-      background: rgba(11, 17, 32, 0.92);
-      border: 1px solid rgba(229, 190, 103, 0.35);
-      border-radius: 16px;
+      padding: 16px 20px;
+      background: rgba(10, 16, 36, 0.92);
+      border: 1px solid rgba(147, 51, 234, 0.42);
+      border-radius: 18px;
       margin-bottom: 18px;
+      box-shadow: var(--glow-purple);
     }
     .hud-stats { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
     .hud-stat { display: flex; flex-direction: column; line-height: 1.2; }
-    .hud-stat-label { font-size: 0.72rem; color: var(--beige-400); }
-    .hud-stat-val { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--gold-300); }
+    .hud-stat-label { font-size: 0.72rem; color: var(--text-muted); }
+    .hud-stat-val { font-family: var(--font-display); font-size: 1.28rem; font-weight: 700; color: var(--gold-300); }
+    .combo-pop { animation: comboPulse 0.4s ease; }
+    @keyframes comboPulse { 0% { transform: scale(1); } 50% { transform: scale(1.25); color: var(--blue-400); } 100% { transform: scale(1); } }
 
     .progress-track { height: 9px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
-    .progress-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--emerald-500), var(--gold-400)); transition: width 0.3s ease; }
-    .timer-track { height: 7px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); overflow: hidden; margin-top: 7px; }
+    .progress-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--purple-500), var(--blue-400)); transition: width 0.35s ease; }
+    .timer-track { height: 8px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); overflow: hidden; margin-top: 7px; }
     .timer-fill { height: 100%; background: linear-gradient(90deg, var(--emerald-400), var(--gold-400)); transition: width 0.2s linear; }
-    .timer-fill.urgent { background: linear-gradient(90deg, #f97316, #ef4444); }
+    .timer-fill.urgent { background: linear-gradient(90deg, #f97316, #ef4444); animation: urgentPulse 0.6s ease-in-out infinite alternate; }
+    @keyframes urgentPulse { from { filter: brightness(1); } to { filter: brightness(1.35); } }
 
     /* Word Connection */
-    .wc-board-wrap { position: relative; padding: 18px; background: rgba(7, 11, 20, 0.55); border: 1px solid rgba(229, 190, 103, 0.22); border-radius: 18px; user-select: none; touch-action: none; }
+    .wc-board-wrap { position: relative; padding: 18px; background: rgba(5, 8, 20, 0.62); border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 18px; user-select: none; touch-action: none; }
     .wc-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+    .wc-line-draw { stroke-dasharray: 400; stroke-dashoffset: 400; animation: drawLine 0.42s ease forwards; }
+    @keyframes drawLine { to { stroke-dashoffset: 0; } }
     .wc-columns { position: relative; z-index: 3; display: grid; grid-template-columns: 1fr 110px 1fr; gap: 12px; align-items: stretch; }
     .wc-col { display: flex; flex-direction: column; gap: 12px; }
     .wc-node {
       position: relative;
       padding: 14px 16px;
-      border-radius: 13px;
-      background: linear-gradient(135deg, rgba(23, 34, 59, 0.94), rgba(17, 26, 46, 0.94));
-      border: 1.5px solid rgba(229, 190, 103, 0.32);
-      color: var(--ivory);
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(22, 32, 68, 0.94), rgba(16, 24, 51, 0.94));
+      border: 1.5px solid rgba(147, 51, 234, 0.38);
+      color: var(--text-white);
       font-weight: 500;
       font-size: 0.95rem;
       cursor: pointer;
@@ -384,38 +542,55 @@
       gap: 10px;
       min-height: 58px;
     }
-    .wc-node:hover:not(.matched) { border-color: var(--gold-400); transform: translateY(-2px); }
-    .wc-node.selected { border-color: var(--gold-300); background: linear-gradient(135deg, rgba(200, 155, 60, 0.24), rgba(23, 34, 59, 0.95)); box-shadow: 0 0 20px rgba(229, 190, 103, 0.32); }
-    .wc-node.matched { border-color: var(--emerald-400); background: linear-gradient(135deg, rgba(16, 120, 94, 0.38), rgba(11, 79, 63, 0.45)); color: #d1fae5; cursor: default; }
-    .wc-node.wrong-shake { border-color: var(--danger); background: rgba(239, 68, 68, 0.22); animation: shakeAnim 0.4s ease; }
-    .wc-anchor { width: 13px; height: 13px; border-radius: 50%; background: var(--navy-950); border: 2px solid var(--gold-400); flex-shrink: 0; }
+    .wc-node:hover:not(.matched) { border-color: var(--blue-400); transform: translateY(-2px); box-shadow: var(--glow-blue); }
+    .wc-node.selected { border-color: var(--gold-400); background: linear-gradient(135deg, rgba(124, 58, 237, 0.35), rgba(245, 158, 11, 0.2)); box-shadow: var(--glow-gold); transform: scale(1.02); }
+    .wc-node.matched { border-color: var(--emerald-400); background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(6, 78, 59, 0.45)); color: #d1fae5; cursor: default; }
+    .wc-node.wrong-shake { border-color: var(--crimson-500); background: rgba(239, 68, 68, 0.24); animation: shakeAnim 0.4s ease; }
+    .wc-anchor { width: 14px; height: 14px; border-radius: 50%; background: var(--bg-space); border: 2px solid var(--gold-400); flex-shrink: 0; transition: transform 0.2s; }
+    .wc-node.selected .wc-anchor { transform: scale(1.3); background: var(--gold-400); }
     .wc-node.matched .wc-anchor { background: var(--emerald-400); border-color: #fff; }
-    @keyframes shakeAnim { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+    @keyframes shakeAnim { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
 
     /* Story Timeline */
-    .timeline-list { display: flex; flex-direction: column; gap: 11px; }
+    .timeline-list { position: relative; display: flex; flex-direction: column; gap: 12px; padding-left: 14px; }
+    .timeline-list::before {
+      content: "";
+      position: absolute;
+      left: 29px;
+      top: 18px;
+      bottom: 18px;
+      width: 3px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, var(--purple-500), var(--blue-400), var(--gold-400));
+      opacity: 0.55;
+      pointer-events: none;
+    }
     .timeline-item {
+      position: relative;
+      z-index: 1;
       display: flex;
       align-items: center;
       gap: 14px;
       padding: 14px 16px;
-      background: linear-gradient(135deg, rgba(23, 34, 59, 0.92), rgba(17, 26, 46, 0.92));
-      border: 1.5px solid rgba(229, 190, 103, 0.3);
+      background: linear-gradient(135deg, rgba(22, 32, 68, 0.94), rgba(16, 24, 51, 0.94));
+      border: 1.5px solid rgba(147, 51, 234, 0.36);
       border-radius: 14px;
       cursor: grab;
-      transition: transform 0.2s, border-color 0.2s;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
-    .timeline-item.dragging { opacity: 0.48; border-style: dashed; border-color: var(--gold-300); }
-    .timeline-item.drag-over { border-color: var(--emerald-400); background: rgba(16, 120, 94, 0.22); }
-    .timeline-item.correct-pos { border-color: var(--emerald-400); background: var(--success-soft); }
-    .timeline-item.wrong-pos { border-color: var(--danger); background: var(--danger-soft); }
+    .timeline-item.swapped { animation: swapFlash 0.35s ease; }
+    @keyframes swapFlash { 0% { transform: scale(1.02); border-color: var(--blue-400); } 100% { transform: scale(1); } }
+    .timeline-item.dragging { opacity: 0.5; border-style: dashed; border-color: var(--gold-300); }
+    .timeline-item.drag-over { border-color: var(--blue-400); background: rgba(56, 189, 248, 0.16); transform: translateX(4px); }
+    .timeline-item.correct-pos { border-color: var(--emerald-400); background: rgba(16, 185, 129, 0.2); }
+    .timeline-item.wrong-pos { border-color: var(--crimson-500); background: rgba(239, 68, 68, 0.2); }
     .timeline-num {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      background: rgba(200, 155, 60, 0.2);
-      border: 1px solid rgba(229, 190, 103, 0.45);
-      color: var(--gold-300);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--purple-600), var(--blue-600));
+      border: 1.5px solid var(--gold-400);
+      color: #fff;
       font-family: var(--font-display);
       font-weight: 700;
       display: grid;
@@ -424,15 +599,18 @@
     }
     .timeline-controls { display: flex; gap: 6px; margin-left: auto; flex-shrink: 0; }
 
-    /* Choices */
+    /* Choices & Hints */
     .choice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
     .choice-btn {
+      position: relative;
+      overflow: hidden;
       text-align: left;
       padding: 15px 16px;
+      min-height: 54px;
       border-radius: 14px;
-      background: rgba(17, 26, 46, 0.88);
-      border: 1.5px solid rgba(229, 190, 103, 0.28);
-      color: var(--ivory);
+      background: rgba(16, 24, 51, 0.9);
+      border: 1.5px solid rgba(147, 51, 234, 0.36);
+      color: var(--text-white);
       font-family: var(--font-body);
       font-size: 0.96rem;
       font-weight: 500;
@@ -442,15 +620,15 @@
       align-items: center;
       gap: 12px;
     }
-    .choice-btn:hover:not(:disabled) { border-color: var(--gold-400); background: rgba(200, 155, 60, 0.14); transform: translateY(-2px); }
-    .choice-btn.correct { border-color: var(--emerald-400); background: var(--success-soft); color: #d1fae5; }
-    .choice-btn.wrong { border-color: var(--danger); background: var(--danger-soft); color: #fecaca; }
+    .choice-btn:hover:not(:disabled) { border-color: var(--blue-400); background: rgba(56, 189, 248, 0.14); transform: translateY(-2px); box-shadow: var(--glow-blue); }
+    .choice-btn.correct { border-color: var(--emerald-400); background: rgba(16, 185, 129, 0.22); color: #d1fae5; box-shadow: 0 0 20px rgba(16, 185, 129, 0.3); }
+    .choice-btn.wrong { border-color: var(--crimson-500); background: rgba(239, 68, 68, 0.22); color: #fecaca; animation: shakeAnim 0.4s ease; }
     .choice-key {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(229, 190, 103, 0.35);
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: rgba(124, 58, 237, 0.28);
+      border: 1px solid rgba(251, 191, 36, 0.42);
       display: grid;
       place-items: center;
       font-family: var(--font-display);
@@ -461,68 +639,84 @@
 
     .hint-box {
       padding: 13px 16px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, rgba(200, 155, 60, 0.14), rgba(17, 26, 46, 0.85));
+      border-radius: 13px;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(16, 24, 51, 0.88));
       border-left: 4px solid var(--gold-400);
       margin-bottom: 10px;
-      animation: pageFadeIn 0.25s ease;
+      animation: hintReveal 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes hintReveal {
+      from { opacity: 0; transform: translateX(-12px) scale(0.98); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
     }
 
-    /* Leaderboard */
-    .podium { display: grid; grid-template-columns: 1fr 1.12fr 1fr; gap: 16px; align-items: end; margin: 18px 0 24px; }
-    .podium-card { text-align: center; padding: 18px 14px; border-radius: 18px; border: 1px solid var(--glass-border); background: rgba(17, 26, 46, 0.84); }
-    .podium-1 { border-color: rgba(250, 204, 21, 0.65); background: linear-gradient(180deg, rgba(200, 155, 60, 0.26) 0%, rgba(17, 26, 46, 0.92) 100%); padding: 26px 14px; box-shadow: 0 0 32px rgba(234, 179, 8, 0.2); }
-    .podium-2 { border-color: rgba(203, 213, 225, 0.5); background: linear-gradient(180deg, rgba(148, 163, 184, 0.18) 0%, rgba(17, 26, 46, 0.9) 100%); }
-    .podium-3 { border-color: rgba(217, 119, 6, 0.5); background: linear-gradient(180deg, rgba(180, 83, 9, 0.18) 0%, rgba(17, 26, 46, 0.9) 100%); }
+    /* Podium & Leaderboard */
+    .podium { display: grid; grid-template-columns: 1fr 1.14fr 1fr; gap: 16px; align-items: end; margin: 18px 0 24px; }
+    .podium-card { text-align: center; padding: 18px 14px; border-radius: 18px; border: 1px solid var(--glass-border); background: rgba(16, 24, 51, 0.86); }
+    .podium-1 { border-color: rgba(251, 191, 36, 0.72); background: linear-gradient(180deg, rgba(245, 158, 11, 0.26) 0%, rgba(16, 24, 51, 0.94) 100%); padding: 28px 14px; box-shadow: var(--glow-gold); }
+    .podium-2 { border-color: rgba(203, 213, 225, 0.52); background: linear-gradient(180deg, rgba(148, 163, 184, 0.18) 0%, rgba(16, 24, 51, 0.92) 100%); }
+    .podium-3 { border-color: rgba(217, 119, 6, 0.55); background: linear-gradient(180deg, rgba(180, 83, 9, 0.18) 0%, rgba(16, 24, 51, 0.92) 100%); }
 
     .rank-table { width: 100%; border-collapse: collapse; }
-    .rank-table th { text-align: left; padding: 11px 14px; font-size: 0.82rem; color: var(--beige-400); border-bottom: 1px solid rgba(229, 190, 103, 0.2); font-weight: 600; }
-    .rank-table td { padding: 11px 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); vertical-align: middle; }
-    .rank-row.is-me { background: rgba(16, 120, 94, 0.24); }
+    .rank-table th { text-align: left; padding: 12px 14px; font-size: 0.82rem; color: var(--text-muted); border-bottom: 1px solid rgba(147, 51, 234, 0.28); font-weight: 600; }
+    .rank-table td { padding: 12px 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); vertical-align: middle; }
+    .rank-row { transition: background 0.25s ease; }
+    .rank-row.is-me { background: linear-gradient(90deg, rgba(124, 58, 237, 0.24), rgba(56, 189, 248, 0.16)); }
 
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-    .tab-btn { padding: 8px 16px; border-radius: 10px; border: 1px solid rgba(229, 190, 103, 0.25); background: rgba(17, 26, 46, 0.72); color: var(--beige-200); font-family: var(--font-display); font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
-    .tab-btn.active { background: linear-gradient(135deg, var(--gold-500), var(--gold-400)); color: var(--navy-950); border-color: transparent; }
+    .tab-btn { padding: 9px 16px; min-height: 40px; border-radius: 11px; border: 1px solid rgba(147, 51, 234, 0.35); background: rgba(16, 24, 51, 0.78); color: var(--text-soft); font-family: var(--font-display); font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+    .tab-btn.active { background: linear-gradient(135deg, var(--gold-500), var(--gold-400)); color: #090d1e; border-color: transparent; box-shadow: var(--glow-gold); }
+
+    /* Skeleton Shimmer */
+    .skeleton {
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.05) 25%, rgba(147, 51, 234, 0.18) 50%, rgba(255, 255, 255, 0.05) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.2s infinite;
+      border-radius: 10px;
+      height: 46px;
+    }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
     /* Popups & Modals */
     .score-float {
       position: fixed;
       right: 28px;
-      bottom: 84px;
+      bottom: 88px;
       z-index: 9000;
       padding: 10px 18px;
       border-radius: 99px;
       background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
-      color: var(--navy-950);
+      color: #090d1e;
       font-family: var(--font-display);
       font-weight: 800;
-      font-size: 1.1rem;
-      box-shadow: 0 10px 26px rgba(200, 155, 60, 0.45);
+      font-size: 1.12rem;
+      box-shadow: 0 10px 26px rgba(251, 191, 36, 0.45);
       animation: floatUp 1.5s ease forwards;
       pointer-events: none;
     }
-    @keyframes floatUp { 0% { opacity: 0; transform: translateY(16px) scale(0.85); } 20% { opacity: 1; transform: translateY(0) scale(1.05); } 100% { opacity: 0; transform: translateY(-44px) scale(0.95); } }
+    @keyframes floatUp { 0% { opacity: 0; transform: translateY(16px) scale(0.85); } 20% { opacity: 1; transform: translateY(0) scale(1.06); } 100% { opacity: 0; transform: translateY(-48px) scale(0.95); } }
 
     .toast-stack { position: fixed; top: 82px; right: 20px; z-index: 9500; display: flex; flex-direction: column; gap: 10px; max-width: 360px; width: calc(100% - 40px); pointer-events: none; }
-    .toast { pointer-events: auto; padding: 13px 16px; border-radius: 14px; background: rgba(11, 17, 32, 0.96); border: 1px solid rgba(229, 190, 103, 0.45); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6); animation: pageFadeIn 0.25s ease; }
-    .toast.achievement { border-color: #facc15; background: linear-gradient(135deg, rgba(200, 155, 60, 0.26), rgba(11, 17, 32, 0.97)); }
+    .toast { pointer-events: auto; padding: 13px 16px; border-radius: 14px; background: rgba(10, 16, 36, 0.96); border: 1px solid rgba(192, 132, 252, 0.48); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.68); animation: pageEnter 0.25s ease; }
+    .toast.achievement { border-color: var(--gold-400); background: linear-gradient(135deg, rgba(124, 58, 237, 0.34), rgba(10, 16, 36, 0.97)); box-shadow: var(--glow-gold); }
 
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(4, 8, 18, 0.78); backdrop-filter: blur(8px); z-index: 8000; display: none; align-items: center; justify-content: center; padding: 18px; }
-    .modal-backdrop.open { display: flex; animation: pageFadeIn 0.2s ease; }
-    .modal-box { width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; background: var(--navy-800); border: 1px solid rgba(229, 190, 103, 0.45); border-radius: 22px; padding: 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72); }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(3, 6, 18, 0.82); backdrop-filter: blur(10px); z-index: 8000; display: none; align-items: center; justify-content: center; padding: 18px; }
+    .modal-backdrop.open { display: flex; animation: pageEnter 0.22s ease; }
+    .modal-box { width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto; background: var(--bg-panel); border: 1px solid rgba(192, 132, 252, 0.45); border-radius: 22px; padding: 24px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78), var(--glow-purple); }
 
     .avatar-picker { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 8px; }
-    .avatar-opt { padding: 10px 8px; border-radius: 12px; background: rgba(7, 11, 20, 0.65); border: 1.5px solid rgba(229, 190, 103, 0.22); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--beige-200); font-size: 0.78rem; transition: all 0.2s; }
-    .avatar-opt.selected { border-color: var(--gold-400); background: rgba(200, 155, 60, 0.2); color: var(--gold-300); }
+    .avatar-opt { padding: 10px 8px; border-radius: 12px; background: rgba(5, 8, 20, 0.7); border: 1.5px solid rgba(147, 51, 234, 0.28); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--text-soft); font-size: 0.78rem; transition: all 0.2s; }
+    .avatar-opt.selected { border-color: var(--gold-400); background: rgba(124, 58, 237, 0.26); color: var(--gold-300); box-shadow: var(--glow-gold); }
 
+    /* Library */
     .library-layout { display: grid; grid-template-columns: 270px 1fr; gap: 20px; align-items: start; }
     .library-nav { display: flex; flex-direction: column; gap: 6px; position: sticky; top: 88px; }
-    .lib-cat-btn { text-align: left; padding: 10px 14px; border-radius: 11px; border: 1px solid transparent; background: rgba(17, 26, 46, 0.6); color: var(--beige-200); font-family: var(--font-body); font-size: 0.9rem; font-weight: 500; cursor: pointer; transition: all 0.2s; }
-    .lib-cat-btn:hover { background: rgba(229, 190, 103, 0.1); color: var(--gold-300); }
-    .lib-cat-btn.active { background: linear-gradient(135deg, rgba(16, 120, 94, 0.42), rgba(200, 155, 60, 0.16)); border-color: rgba(229, 190, 103, 0.45); color: var(--gold-300); }
-    .verse-quote { margin: 14px 0; padding: 14px 18px; border-radius: 14px; background: rgba(7, 11, 20, 0.72); border-left: 4px solid var(--gold-400); font-style: italic; color: var(--gold-300); line-height: 1.85; }
+    .lib-cat-btn { text-align: left; padding: 10px 14px; min-height: 42px; border-radius: 11px; border: 1px solid transparent; background: rgba(16, 24, 51, 0.7); color: var(--text-soft); font-family: var(--font-body); font-size: 0.9rem; font-weight: 500; cursor: pointer; transition: all 0.2s; }
+    .lib-cat-btn:hover { background: rgba(124, 58, 237, 0.18); color: #fff; }
+    .lib-cat-btn.active { background: linear-gradient(135deg, rgba(124, 58, 237, 0.42), rgba(37, 99, 235, 0.3)); border-color: var(--gold-border); color: var(--gold-300); }
+    .verse-quote { margin: 14px 0; padding: 14px 18px; border-radius: 14px; background: rgba(5, 8, 20, 0.78); border-left: 4px solid var(--gold-400); font-style: italic; color: var(--gold-300); line-height: 1.85; }
 
-    .empty-state { text-align: center; padding: 36px 18px; color: var(--beige-400); }
+    .empty-state { text-align: center; padding: 36px 18px; color: var(--text-muted); }
 
     @media (max-width: 1024px) {
       .hero { grid-template-columns: 1fr; text-align: center; }
@@ -542,11 +736,37 @@
       .game-hud { grid-template-columns: 1fr; gap: 10px; }
       .avatar-picker { grid-template-columns: repeat(2, 1fr); }
       .brand-sub { display: none; }
+      .hero { padding: 22px 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      .reveal-on-scroll, .stagger-item { opacity: 1; transform: none; }
     }
   </style>
 </head>
 <body>
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <canvas id="bgParticlesCanvas"></canvas>
   <canvas id="confettiCanvas"></canvas>
+
+  <!-- Loading Screen -->
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loading-emblem">
+      <svg width="42" height="42" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2L15 7L21 8L16.5 12.5L17.5 19L12 16L6.5 19L7.5 12.5L3 8L9 7L12 2Z" stroke="#fbbf24" stroke-width="1.8" fill="rgba(251,191,36,0.24)"/>
+        <circle cx="12" cy="11.5" r="2.6" fill="#38bdf8"/>
+      </svg>
+    </div>
+    <div class="font-display text-gold" style="font-size:1.3rem; font-weight:800; letter-spacing:0.08em;">SAMAKKHI LINK</div>
+    <div class="loading-bar-wrap"><div class="loading-bar-fill" id="loadingBarFill"></div></div>
+    <div class="text-muted" id="loadingStatusText" style="font-size:0.84rem;">กำลังเปิดประตูสู่วรรณคดีไทย...</div>
+  </div>
+
   <div class="toast-stack" id="toastStack"></div>
 
   <div class="app-shell">
@@ -555,8 +775,8 @@
         <a class="brand" href="#home" onclick="App.navigate('home'); return false;">
           <div class="brand-emblem">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-              <path d="M12 2L15 7L21 8L16.5 12.5L17.5 19L12 16L6.5 19L7.5 12.5L3 8L9 7L12 2Z" stroke="#e5be67" stroke-width="1.8" fill="rgba(229,190,103,0.2)"/>
-              <circle cx="12" cy="11.5" r="2.5" fill="#34d399"/>
+              <path d="M12 2L15 7L21 8L16.5 12.5L17.5 19L12 16L6.5 19L7.5 12.5L3 8L9 7L12 2Z" stroke="#fbbf24" stroke-width="1.8" fill="rgba(251,191,36,0.22)"/>
+              <circle cx="12" cy="11.5" r="2.5" fill="#38bdf8"/>
             </svg>
           </div>
           <div class="brand-text">
@@ -570,7 +790,7 @@
           <button class="nav-btn" data-route="play" onclick="App.navigate('play')">โหมดเกม</button>
           <button class="nav-btn" data-route="leaderboard" onclick="App.navigate('leaderboard')">อันดับคะแนน</button>
           <button class="nav-btn" data-route="library" onclick="App.navigate('library')">คลังความรู้</button>
-          <button class="nav-btn" data-route="howto" onclick="App.navigate('howto')">วิธีเล่น</button>
+          <button class="nav-btn" data-route="howto" onclick="App.navigate('howto')">วิธีเล่น &amp; รางวัล</button>
         </nav>
 
         <div class="nav-actions">
@@ -588,13 +808,13 @@
         </div>
       </div>
 
-      <div id="mobileDrawer" style="display:none; padding:12px 20px 18px; border-top:1px solid rgba(229,190,103,0.16); background:var(--navy-950);">
+      <div id="mobileDrawer" style="display:none; padding:12px 20px 18px; border-top:1px solid rgba(147,51,234,0.24); background:rgba(5,8,20,0.96);">
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
           <button class="nav-btn" onclick="App.navigate('home'); App.toggleMobileDrawer(false)">หน้าแรก</button>
           <button class="nav-btn" onclick="App.navigate('play'); App.toggleMobileDrawer(false)">โหมดเกม</button>
           <button class="nav-btn" onclick="App.navigate('leaderboard'); App.toggleMobileDrawer(false)">อันดับคะแนน</button>
           <button class="nav-btn" onclick="App.navigate('library'); App.toggleMobileDrawer(false)">คลังความรู้</button>
-          <button class="nav-btn" onclick="App.navigate('howto'); App.toggleMobileDrawer(false)">วิธีเล่น</button>
+          <button class="nav-btn" onclick="App.navigate('howto'); App.toggleMobileDrawer(false)">วิธีเล่น &amp; รางวัล</button>
         </div>
       </div>
     </header>
@@ -602,79 +822,95 @@
     <main class="container">
       <!-- HOME -->
       <section class="page-view active" id="view-home">
-        <div class="hero">
+        <div class="hero card-animated-border tilt-card">
           <div>
-            <div class="hero-tag">✦ สามัคคีเภทคำฉันท์</div>
-            <h1><span class="text-gold">SAMAKKHI LINK</span></h1>
+            <div class="hero-tag">✦ วรรณคดีแฟนตาซีเชิงกลยุทธ์ • สามัคคีเภทคำฉันท์</div>
+            <h1><span class="text-arcane">SAMAKKHI LINK</span></h1>
             <div class="hero-thai-title">ศึกเชื่อมคำ สามัคคีเภท</div>
             <div class="hero-tagline">✦ เชื่อมโยงความรู้ ท้าประลองปัญญา ✦</div>
             <div class="hero-cta-grid">
               <button class="btn btn-primary btn-lg" onclick="App.navigate('play')">▶ เริ่มเล่นเกม</button>
-              <button class="btn btn-emerald btn-lg" onclick="App.navigate('leaderboard')">🏆 อันดับคะแนน</button>
+              <button class="btn btn-arcane btn-lg" onclick="App.navigate('leaderboard')">🏆 ดูอันดับคะแนน</button>
               <button class="btn btn-outline" onclick="App.navigate('library')">📚 คลังความรู้</button>
-              <button class="btn btn-ghost" onclick="App.navigate('howto')">❔ วิธีเล่น</button>
             </div>
           </div>
 
           <div class="hero-art">
-            <svg viewBox="0 0 420 350" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="สามัคคีเภทคำฉันท์">
+            <!-- Fantasy Thai Mascot / Arcane Lotus Emblem -->
+            <svg viewBox="0 0 420 350" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="มาสคอตประจำเกมสามัคคีเภทคำฉันท์">
               <defs>
                 <radialGradient id="heroGlow" cx="50%" cy="48%" r="50%">
-                  <stop offset="0%" stop-color="#e5be67" stop-opacity="0.35"/>
-                  <stop offset="65%" stop-color="#18a983" stop-opacity="0.14"/>
-                  <stop offset="100%" stop-color="#0b1120" stop-opacity="0"/>
+                  <stop offset="0%" stop-color="#9333ea" stop-opacity="0.45"/>
+                  <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.22"/>
+                  <stop offset="100%" stop-color="#050814" stop-opacity="0"/>
                 </radialGradient>
                 <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#f5dc9b"/>
-                  <stop offset="50%" stop-color="#e5be67"/>
-                  <stop offset="100%" stop-color="#b2872e"/>
+                  <stop offset="0%" stop-color="#fef08a"/>
+                  <stop offset="50%" stop-color="#fbbf24"/>
+                  <stop offset="100%" stop-color="#d97706"/>
+                </linearGradient>
+                <linearGradient id="arcaneGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#9333ea"/>
+                  <stop offset="100%" stop-color="#38bdf8"/>
                 </linearGradient>
               </defs>
-              <circle cx="210" cy="175" r="150" fill="url(#heroGlow)"/>
-              <circle cx="210" cy="175" r="130" stroke="url(#goldGrad)" stroke-opacity="0.35" stroke-dasharray="6 6"/>
-              <circle cx="210" cy="175" r="98" stroke="#34d399" stroke-opacity="0.28"/>
-              <path d="M210 42 L222 86 L236 94 L228 118 L254 128 L254 220 L166 220 L166 128 L192 118 L184 94 L198 86 Z" fill="#111a2e" stroke="url(#goldGrad)" stroke-width="2"/>
-              <path d="M126 168 L146 138 L166 168 L166 220 L126 220 Z" fill="#0b4f3f" fill-opacity="0.55" stroke="url(#goldGrad)" stroke-width="1.5"/>
-              <path d="M254 168 L274 138 L294 168 L294 220 L254 220 Z" fill="#0b4f3f" fill-opacity="0.55" stroke="url(#goldGrad)" stroke-width="1.5"/>
-              <rect x="96" y="220" width="228" height="14" rx="4" fill="#17223b" stroke="url(#goldGrad)" stroke-width="1.5"/>
-              <circle cx="210" cy="175" r="24" fill="#070b14" stroke="url(#goldGrad)" stroke-width="2.5"/>
-              <path d="M210 158 L215 170 L228 175 L215 180 L210 192 L205 180 L192 175 L205 170 Z" fill="url(#goldGrad)"/>
-              <path d="M84 96 L154 138 M336 96 L266 138 M72 254 L152 214 M348 254 L268 214" stroke="#34d399" stroke-width="1.8" stroke-dasharray="4 4"/>
-              <circle cx="84" cy="96" r="22" fill="#111a2e" stroke="url(#goldGrad)" stroke-width="2"/>
-              <text x="84" y="101" text-anchor="middle" fill="#f5dc9b" font-size="11" font-family="Prompt">วัชชี</text>
-              <circle cx="336" cy="96" r="22" fill="#111a2e" stroke="url(#goldGrad)" stroke-width="2"/>
-              <text x="336" y="101" text-anchor="middle" fill="#f5dc9b" font-size="11" font-family="Prompt">มคธ</text>
-              <circle cx="72" cy="254" r="24" fill="#0b4f3f" stroke="#34d399" stroke-width="2"/>
-              <text x="72" y="258" text-anchor="middle" fill="#faf6ee" font-size="10.5" font-family="Prompt">สามัคคี</text>
-              <circle cx="348" cy="254" r="24" fill="#111a2e" stroke="#f87171" stroke-width="2"/>
-              <text x="348" y="258" text-anchor="middle" fill="#fecaca" font-size="10.5" font-family="Prompt">กลอุบาย</text>
-              <path d="M120 294 Q165 274 210 294 Q255 314 300 294" stroke="url(#goldGrad)" stroke-width="2" fill="none" stroke-linecap="round"/>
-              <text x="210" y="324" text-anchor="middle" fill="#e5be67" font-size="12" font-family="Prompt" font-weight="600">อปริหานิยธรรม ๗ ประการ</text>
+              <circle cx="210" cy="175" r="152" fill="url(#heroGlow)"/>
+              <circle cx="210" cy="175" r="130" stroke="url(#goldGrad)" stroke-opacity="0.4" stroke-dasharray="6 6"/>
+              <circle cx="210" cy="175" r="98" stroke="url(#arcaneGrad)" stroke-opacity="0.5"/>
+              <!-- Prasat / Thai Fantasy Spire -->
+              <path d="M210 38 L224 84 L238 94 L230 118 L256 128 L256 220 L164 220 L164 128 L190 118 L182 94 L196 84 Z" fill="#101833" stroke="url(#goldGrad)" stroke-width="2.2"/>
+              <path d="M124 168 L144 138 L164 168 L164 220 L124 220 Z" fill="#31105e" fill-opacity="0.7" stroke="url(#goldGrad)" stroke-width="1.5"/>
+              <path d="M256 168 L276 138 L296 168 L296 220 L256 220 Z" fill="#102a5e" fill-opacity="0.7" stroke="url(#goldGrad)" stroke-width="1.5"/>
+              <rect x="96" y="220" width="228" height="14" rx="4" fill="#162044" stroke="url(#goldGrad)" stroke-width="1.5"/>
+              <!-- Arcane Core -->
+              <circle cx="210" cy="174" r="25" fill="#050814" stroke="url(#goldGrad)" stroke-width="2.5"/>
+              <path d="M210 156 L216 168 L229 174 L216 180 L210 192 L204 180 L191 174 L204 168 Z" fill="url(#goldGrad)"/>
+              <!-- Constellation Nodes -->
+              <path d="M84 96 L154 138 M336 96 L266 138 M72 254 L152 214 M348 254 L268 214" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 4"/>
+              <circle cx="84" cy="96" r="23" fill="#101833" stroke="url(#goldGrad)" stroke-width="2"/>
+              <text x="84" y="101" text-anchor="middle" fill="#fde68a" font-size="11" font-family="Prompt">วัชชี</text>
+              <circle cx="336" cy="96" r="23" fill="#101833" stroke="url(#goldGrad)" stroke-width="2"/>
+              <text x="336" y="101" text-anchor="middle" fill="#fde68a" font-size="11" font-family="Prompt">มคธ</text>
+              <circle cx="72" cy="254" r="25" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+              <text x="72" y="258" text-anchor="middle" fill="#ecfdf5" font-size="10.5" font-family="Prompt">สามัคคี</text>
+              <circle cx="348" cy="254" r="25" fill="#3b0764" stroke="#c084fc" stroke-width="2"/>
+              <text x="348" y="258" text-anchor="middle" fill="#f3e8ff" font-size="10.5" font-family="Prompt">กลอุบาย</text>
+              <path d="M120 294 Q165 274 210 294 Q255 314 300 294" stroke="url(#goldGrad)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <text x="210" y="324" text-anchor="middle" fill="#fbbf24" font-size="12" font-family="Prompt" font-weight="600">อปริหานิยธรรม ๗ ประการ</text>
             </svg>
           </div>
         </div>
 
-        <div class="grid-2" style="margin-top:22px;">
-          <div class="card thai-ornament-card">
+        <!-- Player Overview + Daily Missions -->
+        <div class="grid-2" style="margin-top:24px;">
+          <div class="card card-gold reveal-on-scroll">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-              <h3 class="text-gold">🏅 Top 5 อันดับคะแนน</h3>
-              <button class="btn btn-sm btn-outline" onclick="App.navigate('leaderboard')">ดูทั้งหมด</button>
-            </div>
-            <div id="homeTopLeaderboard"></div>
-          </div>
-
-          <div class="card thai-ornament-card">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-              <h3 class="text-gold">📜 สถิติผู้เล่น</h3>
-              <button class="btn btn-sm btn-outline" onclick="App.openProfileModal()">เปลี่ยนชื่อ / ตัวละคร</button>
+              <h3 class="text-gold">📜 ข้อมูลผู้เล่นปัจจุบัน</h3>
+              <button class="btn btn-sm btn-outline" onclick="App.openProfileModal()">เปลี่ยนชื่อ / Avatar</button>
             </div>
             <div id="homePlayerSummary"></div>
           </div>
+
+          <div class="card reveal-on-scroll">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+              <h3 class="text-gold">🎯 ภารกิจประจำวัน (Daily Missions)</h3>
+              <span class="badge badge-blue" id="homeMissionsBadge">0/4 สำเร็จ</span>
+            </div>
+            <div id="homeDailyMissions"></div>
+          </div>
         </div>
 
-        <div class="section-header">
-          <h2 class="section-title">⚔️ โหมดการเล่น</h2>
-          <button class="btn btn-sm btn-ghost" onclick="App.openTutorialModal()">📖 คู่มือ</button>
+        <!-- Top 1-3 Podium on Home -->
+        <div class="section-header reveal-on-scroll">
+          <h2 class="section-title">🏆 ทำเนียบผู้เล่นยอดเยี่ยม (Top 1–3)</h2>
+          <button class="btn btn-sm btn-outline" onclick="App.navigate('leaderboard')">ดูอันดับทั้งหมด →</button>
+        </div>
+        <div class="podium reveal-on-scroll" id="homeTopPodium"></div>
+
+        <!-- 4 Game Modes -->
+        <div class="section-header reveal-on-scroll">
+          <h2 class="section-title">⚔️ โหมดการเล่นทั้ง 4 รูปแบบ</h2>
+          <button class="btn btn-sm btn-ghost" onclick="App.openTutorialModal()">📖 คู่มือเริ่มต้น</button>
         </div>
         <div class="grid-4" id="homeModesGrid"></div>
       </section>
@@ -697,7 +933,7 @@
           <div class="game-hud">
             <div>
               <span class="badge badge-gold" id="soloModeBadge">MODE</span>
-              <span class="badge badge-navy" id="soloDiffBadge" style="margin-left:6px;">EASY</span>
+              <span class="badge badge-purple" id="soloDiffBadge" style="margin-left:6px;">EASY</span>
             </div>
             <div>
               <div style="display:flex; justify-content:space-between; font-size:0.84rem; margin-bottom:6px;">
@@ -720,29 +956,32 @@
             </div>
           </div>
 
-          <div class="card card-gold thai-ornament-card" id="soloQuestionStage"></div>
+          <div class="card card-gold card-animated-border" id="soloQuestionStage"></div>
         </div>
       </section>
 
-      <!-- LEADERBOARD (SIMPLE LOCAL SCORE RANKING) -->
+      <!-- LEADERBOARD -->
       <section class="page-view" id="view-leaderboard">
         <div class="section-header" style="margin-top:0;">
           <h2 class="section-title">🏆 ตารางอันดับคะแนน</h2>
           <div style="display:flex; align-items:center; gap:10px;">
-            <span class="badge badge-navy" id="lbTotalCountBadge">ผู้เล่น: 0</span>
-            
+            <span class="badge badge-blue" id="lbTotalCountBadge">ผู้เล่น: 0</span>
           </div>
         </div>
 
         <div class="tabs">
           <button class="tab-btn active" data-scope="global" onclick="Leaderboard.switchScope('global')">🌐 คะแนนรวมทั้งหมด</button>
-          <button class="tab-btn" data-scope="weekly" onclick="Leaderboard.switchScope('weekly')">📅 สัปดาห์นี้</button>
-          <button class="tab-btn" data-scope="daily" onclick="Leaderboard.switchScope('daily')">☀️ วันนี้</button>
+          <button class="tab-btn" data-scope="weekly" onclick="Leaderboard.switchScope('weekly')">📅 ประจำสัปดาห์</button>
+          <button class="tab-btn" data-scope="daily" onclick="Leaderboard.switchScope('daily')">☀️ ประจำวัน</button>
         </div>
 
-        <div class="card" id="lbMyRankBanner" style="padding:14px 20px; margin-bottom:18px; display:none; border-color:var(--emerald-500);"></div>
+        <div class="card" id="lbMyRankBanner" style="padding:14px 20px; margin-bottom:18px; display:none; border-color:var(--emerald-400);"></div>
         <div class="card" id="lbTopics" style="padding:16px 20px; margin-bottom:18px;"></div>
-        <input type="search" id="lbSearch" placeholder="ค้นหาชื่อผู้เล่น" aria-label="ค้นหาชื่อผู้เล่น" oninput="Leaderboard.page=0; Leaderboard.render()" style="width:100%; min-height:44px; padding:10px 14px; margin-bottom:18px; border-radius:10px; border:1px solid currentColor; background:transparent; color:inherit; font:inherit;">
+
+        <div style="margin-bottom:18px;">
+          <input type="search" class="input" id="lbSearch" placeholder="🔍 ค้นหาชื่อผู้เล่น..." aria-label="ค้นหาชื่อผู้เล่น" oninput="Leaderboard.onSearch()" />
+        </div>
+
         <div class="podium" id="lbPodium"></div>
 
         <div class="card" style="overflow-x:auto;">
@@ -775,66 +1014,74 @@
         <div class="section-header" style="margin-top:0;">
           <h2 class="section-title">📚 คลังความรู้ : สามัคคีเภทคำฉันท์</h2>
           <div style="min-width:260px;">
-            <input class="input" id="librarySearchInput" placeholder="🔍 ค้นหา..." oninput="KnowledgeLibrary.onSearch(this.value)" />
+            <input class="input" id="librarySearchInput" placeholder="🔍 ค้นหาคำสำคัญ ตัวละคร..." oninput="KnowledgeLibrary.onSearch(this.value)" />
           </div>
         </div>
         <div class="library-layout">
           <aside class="library-nav" id="libraryNav"></aside>
-          <article class="card thai-ornament-card" id="libraryContent"></article>
+          <article class="card card-gold" id="libraryContent"></article>
         </div>
       </section>
 
-      <!-- HOW TO PLAY -->
+      <!-- HOW TO PLAY, ACHIEVEMENTS & MISSIONS -->
       <section class="page-view" id="view-howto">
         <div class="section-header" style="margin-top:0;">
-          <h2 class="section-title">📖 วิธีเล่นและคะแนน</h2>
+          <h2 class="section-title">📖 วิธีเล่น เหรียญรางวัล และภารกิจ</h2>
           <button class="btn btn-primary" onclick="App.openTutorialModal()">✨ Tutorial</button>
         </div>
 
         <div class="grid-2">
-          <div class="card thai-ornament-card">
+          <div class="card">
             <h3 class="text-gold" style="margin-bottom:8px;">🔗 WORD CONNECTION</h3>
-            <p class="text-muted">ลากเส้นหรือแตะจับคู่คำที่สัมพันธ์กัน (Easy / Medium / Hard)</p>
+            <p class="text-soft">ลากเส้นหรือแตะจับคู่คำศัพท์ ตัวละคร และข้อคิดที่สัมพันธ์กัน (Easy / Medium / Hard)</p>
           </div>
-          <div class="card thai-ornament-card">
+          <div class="card">
             <h3 class="text-gold" style="margin-bottom:8px;">⏳ STORY TIMELINE</h3>
-            <p class="text-muted">เรียงลำดับเหตุการณ์ในเรื่องด้วย Drag &amp; Drop หรือปุ่ม ↑ ↓</p>
+            <p class="text-soft">เรียงลำดับเหตุการณ์ในเรื่องด้วย Drag &amp; Drop หรือปุ่ม ↑ ↓ บนมือถือ</p>
           </div>
-          <div class="card thai-ornament-card">
+          <div class="card">
             <h3 class="text-gold" style="margin-bottom:8px;">🔍 MYSTERY CHALLENGE</h3>
-            <p class="text-muted">ทายคำตอบจากคำใบ้ 3 ขั้น (100 → 70 → 40 คะแนน)</p>
+            <p class="text-soft">ทายคำตอบจากคำใบ้ทีละระดับ (ใบ้ 1: 100 • ใบ้ 2: 70 • ใบ้ 3: 40 คะแนน)</p>
           </div>
-          <div class="card thai-ornament-card">
+          <div class="card">
             <h3 class="text-gold" style="margin-bottom:8px;">⚡ QUICK QUIZ</h3>
-            <p class="text-muted">ตอบคำถามปรนัยจับเวลา ทดสอบความเร็วและความแม่นยำ</p>
+            <p class="text-soft">ตอบคำถามปรนัยจับเวลา ทดสอบความเร็วและทำ Combo ต่อเนื่อง</p>
           </div>
         </div>
 
         <div class="card card-gold" style="margin-top:20px;">
-          <h3 class="text-gold" style="margin-bottom:12px;">🧮 ระบบคะแนน</h3>
+          <h3 class="text-gold" style="margin-bottom:12px;">🧮 ระบบคะแนนและ XP</h3>
           <div class="grid-4">
-            <div style="padding:12px; background:rgba(7,11,20,0.6); border-radius:12px;">
+            <div style="padding:12px; background:rgba(5,8,20,0.65); border-radius:12px;">
               <div class="text-muted" style="font-size:0.82rem;">ตอบถูก</div>
-              <div class="font-display text-gold" style="font-size:1.3rem; font-weight:700;">+100 คะแนน</div>
+              <div class="font-display text-gold" style="font-size:1.25rem; font-weight:700;">+100 คะแนน</div>
             </div>
-            <div style="padding:12px; background:rgba(7,11,20,0.6); border-radius:12px;">
-              <div class="text-muted" style="font-size:0.82rem;">ตอบเร็ว (Speed)</div>
-              <div class="font-display text-emerald" style="font-size:1.3rem; font-weight:700;">สูงสุด +50</div>
+            <div style="padding:12px; background:rgba(5,8,20,0.65); border-radius:12px;">
+              <div class="text-muted" style="font-size:0.82rem;">โบนัสความเร็ว</div>
+              <div class="font-display text-emerald" style="font-size:1.25rem; font-weight:700;">สูงสุด +50</div>
             </div>
-            <div style="padding:12px; background:rgba(7,11,20,0.6); border-radius:12px;">
+            <div style="padding:12px; background:rgba(5,8,20,0.65); border-radius:12px;">
               <div class="text-muted" style="font-size:0.82rem;">Combo ต่อเนื่อง</div>
               <div class="font-display text-gold" style="font-size:1.05rem; font-weight:700;">3 ข้อ +15 • 5 ข้อ +30 • 10 ข้อ +50</div>
             </div>
-            <div style="padding:12px; background:rgba(7,11,20,0.6); border-radius:12px;">
+            <div style="padding:12px; background:rgba(5,8,20,0.65); border-radius:12px;">
               <div class="text-muted" style="font-size:0.82rem;">ตอบถูกครบทุกข้อ</div>
-              <div class="font-display text-emerald" style="font-size:1.3rem; font-weight:700;">+50 คะแนน</div>
+              <div class="font-display text-emerald" style="font-size:1.25rem; font-weight:700;">+50 คะแนน</div>
             </div>
           </div>
         </div>
 
         <div class="card" style="margin-top:20px;">
-          <h3 class="text-gold" style="margin-bottom:14px;">🏅 เหรียญรางวัล (Achievements)</h3>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+            <h3 class="text-gold">🏅 คลังเหรียญรางวัล (Achievements)</h3>
+            <span class="badge badge-gold" id="howtoAchCount">0 / 7 ปลดล็อก</span>
+          </div>
           <div class="grid-3" id="howtoAchievementsGrid"></div>
+        </div>
+
+        <div class="card" style="margin-top:20px;">
+          <h3 class="text-gold" style="margin-bottom:14px;">🎯 ภารกิจประจำวัน (Daily Missions)</h3>
+          <div class="grid-2" id="howtoDailyMissionsGrid"></div>
         </div>
       </section>
     </main>
@@ -844,31 +1091,43 @@
   <div class="modal-backdrop" id="profileModal">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
-        <h3 class="text-gold">👤 ข้อมูลผู้เล่น</h3>
+        <h3 class="text-gold">👤 ข้อมูลผู้เล่นและความก้าวหน้า</h3>
         <button class="btn btn-sm btn-ghost" onclick="App.closeModal('profileModal')">✕</button>
       </div>
 
-      <div id="profileStatsHeader" style="display:flex; align-items:center; gap:14px; padding:14px; background:rgba(7,11,20,0.6); border-radius:14px; margin-bottom:16px;"></div>
+      <div id="profileStatsHeader" style="padding:16px; background:rgba(5,8,20,0.65); border-radius:14px; border:1px solid rgba(147,51,234,0.28); margin-bottom:16px;"></div>
 
       <div style="margin-bottom:14px;">
         <label class="label">ชื่อผู้เล่น (2–24 ตัวอักษร)</label>
         <input class="input" id="profileNameInput" maxlength="24" placeholder="กรอกชื่อผู้เล่น..." />
       </div>
 
-      <div style="margin-bottom:18px;">
+      <div style="margin-bottom:16px;">
         <label class="label">เลือกตัวละคร (Avatar)</label>
         <div class="avatar-picker" id="avatarPicker"></div>
       </div>
 
+      <div id="profileSwitcherWrap" style="margin-bottom:16px;"></div>
       <div id="profileAchievementsWrap" style="margin-bottom:18px;"></div>
 
       <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
-        <button class="btn btn-outline btn-sm" onclick="App.switchToNewPlayer()">🔄 สลับ / เพิ่มผู้เล่นใหม่</button>
+        <button class="btn btn-outline btn-sm" onclick="App.switchToNewPlayer()">🔄 สลับ / เพิ่มผู้เล่นชื่อนี้</button>
         <div style="display:flex; gap:10px;">
           <button class="btn btn-ghost" onclick="App.closeModal('profileModal')">ปิด</button>
           <button class="btn btn-primary" onclick="App.saveProfile()">💾 บันทึก</button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- LEVEL UP MODAL -->
+  <div class="modal-backdrop" id="levelUpModal">
+    <div class="modal-box" style="text-align:center; border-color:var(--gold-400); box-shadow:0 0 50px rgba(251,191,36,0.38);">
+      <div style="font-size:3.4rem; margin-bottom:8px;">⚡👑⚡</div>
+      <h2 class="text-gold" style="font-size:1.9rem; margin-bottom:6px;">LEVEL UP!</h2>
+      <p class="text-soft" style="margin-bottom:14px;">ความรอบรู้ด้านวรรณคดีของคุณก้าวหน้าขึ้นอีกขั้น</p>
+      <div class="font-display text-arcane" id="levelUpNumber" style="font-size:2.6rem; font-weight:800; margin-bottom:18px;">Lv.2</div>
+      <button class="btn btn-primary" onclick="App.closeModal('levelUpModal')">เดินทางต่อ →</button>
     </div>
   </div>
 
@@ -889,34 +1148,41 @@
   </div>
 
   <script>
+    // Preserve exact existing localStorage keys so player history/scores are never lost
     const STORAGE_KEYS = {
       PLAYERS: 'samakkhi_players_v1',
       CURRENT_PLAYER_ID: 'samakkhi_current_player_id_v1'
     };
 
     const AVATARS = [
-      { id: 'scholar', label: 'จอมปราชญ์', svg: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#0b4f3f"/><circle cx="24" cy="19" r="8" fill="#f5dc9b"/><path d="M10 42c2-9 26-9 28 0" fill="#e5be67"/><path d="M16 14l8-7 8 7z" fill="#34d399"/></svg>' },
-      { id: 'king', label: 'กษัตริย์ลิจฉวี', svg: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#17223b"/><path d="M15 14l4-8 5 5 5-5 4 8z" fill="#facc15"/><circle cx="24" cy="22" r="8" fill="#fde68a"/><path d="M10 42c3-9 25-9 28 0" fill="#c89b3c"/></svg>' },
-      { id: 'brahmin', label: 'พราหมณ์เจ้าปัญญา', svg: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#272047"/><circle cx="24" cy="19" r="8" fill="#e8dfca"/><path d="M18 11c3-4 9-4 12 0" stroke="#f5dc9b" stroke-width="2.5" fill="none"/><path d="M10 42c2-9 26-9 28 0" fill="#faf6ee"/></svg>' },
-      { id: 'general', label: 'แม่ทัพมคธ', svg: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#4c131b"/><path d="M16 16l8-9 8 9z" fill="#e5be67"/><circle cx="24" cy="22" r="7.5" fill="#fde68a"/><path d="M10 42c3-8 25-8 28 0" fill="#b91c1c"/></svg>' },
-      { id: 'envoy', label: 'ราชทูต', svg: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#0f4c5c"/><circle cx="24" cy="20" r="8" fill="#f5dc9b"/><path d="M10 42c2-9 26-9 28 0" fill="#18a983"/><circle cx="24" cy="11" r="3" fill="#e5be67"/></svg>' },
-      { id: 'poet', label: 'กวีเอก', svg: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#2e2212"/><circle cx="24" cy="20" r="8" fill="#fde68a"/><path d="M10 42c2-9 26-9 28 0" fill="#b2872e"/><path d="M32 10l4-4-2 8z" fill="#34d399"/></svg>' },
-      { id: 'guard', label: 'ราชองครักษ์', svg: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#152b47"/><path d="M16 16h16l-2-6h-12z" fill="#94a3b8"/><circle cx="24" cy="22" r="7.5" fill="#f5dc9b"/><path d="M10 42c2-9 26-9 28 0" fill="#334155"/></svg>' },
-      { id: 'sage', label: 'บัณฑิตเวสาลี', svg: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#05382b"/><circle cx="24" cy="19" r="8" fill="#faf6ee"/><path d="M10 42c2-9 26-9 28 0" fill="#10785e"/><path d="M19 28h10" stroke="#facc15" stroke-width="2.5"/></svg>' }
+      { id: 'scholar', label: 'จอมปราชญ์', svg: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#3b0764"/><circle cx="24" cy="19" r="8" fill="#fde68a"/><path d="M10 42c2-9 26-9 28 0" fill="#fbbf24"/><path d="M16 14l8-7 8 7z" fill="#38bdf8"/></svg>' },
+      { id: 'king', label: 'กษัตริย์ลิจฉวี', svg: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#172554"/><path d="M15 14l4-8 5 5 5-5 4 8z" fill="#fbbf24"/><circle cx="24" cy="22" r="8" fill="#fde68a"/><path d="M10 42c3-9 25-9 28 0" fill="#7c3aed"/></svg>' },
+      { id: 'brahmin', label: 'พราหมณ์เจ้าปัญญา', svg: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#2e1065"/><circle cx="24" cy="19" r="8" fill="#e2e8f0"/><path d="M18 11c3-4 9-4 12 0" stroke="#fbbf24" stroke-width="2.5" fill="none"/><path d="M10 42c2-9 26-9 28 0" fill="#f8fafc"/></svg>' },
+      { id: 'general', label: 'แม่ทัพมคธ', svg: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#450a0a"/><path d="M16 16l8-9 8 9z" fill="#fbbf24"/><circle cx="24" cy="22" r="7.5" fill="#fde68a"/><path d="M10 42c3-8 25-8 28 0" fill="#dc2626"/></svg>' },
+      { id: 'envoy', label: 'ราชทูต', svg: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#0c4a6e"/><circle cx="24" cy="20" r="8" fill="#fde68a"/><path d="M10 42c2-9 26-9 28 0" fill="#38bdf8"/><circle cx="24" cy="11" r="3" fill="#fbbf24"/></svg>' },
+      { id: 'poet', label: 'กวีเอก', svg: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#422006"/><circle cx="24" cy="20" r="8" fill="#fde68a"/><path d="M10 42c2-9 26-9 28 0" fill="#d97706"/><path d="M32 10l4-4-2 8z" fill="#34d399"/></svg>' },
+      { id: 'guard', label: 'ราชองครักษ์', svg: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#1e293b"/><path d="M16 16h16l-2-6h-12z" fill="#94a3b8"/><circle cx="24" cy="22" r="7.5" fill="#fde68a"/><path d="M10 42c2-9 26-9 28 0" fill="#334155"/></svg>' },
+      { id: 'sage', label: 'บัณฑิตเวสาลี', svg: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#064e3b"/><circle cx="24" cy="19" r="8" fill="#f8fafc"/><path d="M10 42c2-9 26-9 28 0" fill="#10b981"/><path d="M19 28h10" stroke="#fbbf24" stroke-width="2.5"/></svg>' }
     ];
 
     const ACHIEVEMENTS = [
       { code: 'first_victory', name: 'First Victory', description: 'เล่นจบและชนะครั้งแรก', icon: '🏅' },
       { code: 'word_master', name: 'Word Master', description: 'เชื่อมคำถูกสะสมครบ 20 คู่', icon: '🔗' },
-      { code: 'speed_master', name: 'Speed Master', description: 'ตอบเร็วและถูกสะสมครบ 10 ข้อ', icon: '⚡' },
-      { code: 'perfect_game', name: 'Perfect Game', description: 'ตอบถูกทุกข้อในหนึ่งเกม', icon: '💎' },
+      { code: 'speed_master', name: 'Speed Runner', description: 'ตอบเร็วและถูกสะสมครบ 10 ข้อ', icon: '⚡' },
+      { code: 'perfect_game', name: 'Perfect Score', description: 'ตอบถูกครบทุกข้อในหนึ่งเกม', icon: '💎' },
       { code: 'literature_expert', name: 'Literature Expert', description: 'ผ่านด่านระดับ Hard สำเร็จ', icon: '📜' },
-      { code: 'combo_king', name: 'Combo King', description: 'ตอบถูกต่อเนื่องครบ 5 ข้อขึ้นไป', icon: '🔥' }
+      { code: 'combo_king', name: 'Combo Master', description: 'ตอบถูกต่อเนื่องครบ 5 ข้อขึ้นไป', icon: '🔥' },
+      { code: 'knowledge_master', name: 'Knowledge Master', description: 'เข้าเล่นครบทั้ง 4 โหมด', icon: '👑' }
     ];
 
-    // =========================================================================
-    // QUESTION BANK (สามัคคีเภทคำฉันท์ — ครบทั้ง 4 โหมด × 3 ระดับ)
-    // =========================================================================
+    const DAILY_MISSION_DEFS = [
+      { key: 'games_today', title: 'นักประลองขยันหมั่นเพียร', desc: 'เล่นเกมครบ 3 รอบในวันนี้', target: 3, icon: '🎮' },
+      { key: 'correct_today', title: 'ปัญญาเฉียบแหลม', desc: 'ตอบคำถามถูกต้อง 10 ข้อในวันนี้', target: 10, icon: '✅' },
+      { key: 'daily_score', title: 'สะสมแต้มเกียรติยศ', desc: 'ทำคะแนนวันนี้ถึง 500 คะแนน', target: 500, icon: '⭐' },
+      { key: 'hard_today', title: 'ผู้พิชิตด่านยาก', desc: 'เล่นเกมระดับ Hard ในวันนี้ 1 รอบ', target: 1, icon: '🔥' }
+    ];
+
+    // Preserved verified Thai literature Question Bank
     const QUESTION_BANK = {
       word_connection: {
         easy: [
@@ -1014,7 +1280,6 @@
           }
         ]
       },
-
       story_timeline: {
         easy: [
           {
@@ -1094,56 +1359,35 @@
           }
         ]
       },
-
       mystery_challenge: {
         easy: [
           {
             id: 'my-e1', category: 'ตัวละคร', title: 'ปริศนาบุคคลสำคัญ 1',
             prompt: 'บุคคลผู้นี้คือผู้ใดในเรื่องสามัคคีเภทคำฉันท์?', time_limit_sec: 45,
             explanation: 'วัสสการพราหมณ์ เป็นปุโรหิตของพระเจ้าอชาตศัตรู ผู้ยอมเจ็บตัวเพื่อเข้าไปยุยงกษัตริย์ลิจฉวี',
-            hints: [
-              'เป็นบุคคลสำคัญที่มีบทบาทในการวางแผนทำลายศัตรูจากภายใน',
-              'เคยแกล้งถูกเฆี่ยนตีและโกนศีรษะเพื่อตบตาชาวเมืองเวสาลี',
-              'เป็นปุโรหิตพราหมณ์ที่ปรึกษาของพระเจ้าอชาตศัตรู'
-            ],
-            choices: ['วัสสการพราหมณ์', 'พระเจ้าอชาตศัตรู', 'นายชิต บุรทัต', 'กษัตริย์ลิจฉวี'],
-            answer: 'วัสสการพราหมณ์'
+            hints: ['เป็นบุคคลสำคัญที่มีบทบาทในการวางแผนทำลายศัตรูจากภายใน', 'เคยแกล้งถูกเฆี่ยนตีและโกนศีรษะเพื่อตบตาชาวเมืองเวสาลี', 'เป็นปุโรหิตพราหมณ์ที่ปรึกษาของพระเจ้าอชาตศัตรู'],
+            choices: ['วัสสการพราหมณ์', 'พระเจ้าอชาตศัตรู', 'นายชิต บุรทัต', 'กษัตริย์ลิจฉวี'], answer: 'วัสสการพราหมณ์'
           },
           {
             id: 'my-e2', category: 'ตัวละคร', title: 'ปริศนาจอมราชันย์',
             prompt: 'กษัตริย์พระองค์นี้คือผู้ใด?', time_limit_sec: 45,
             explanation: 'พระเจ้าอชาตศัตรูทรงเป็นกษัตริย์แห่งแคว้นมคธ ผู้ปรารถนาเข้ายึดครองแคว้นวัชชี',
-            hints: [
-              'ทรงเป็นพระมหากษัตริย์ผู้มีพระราชประสงค์จะแผ่พระราชอำนาจ',
-              'ทรงร่วมวางแผนลับกับปุโรหิตโดยแสร้งลงทัณฑ์ปุโรหิต',
-              'ทรงครองราชย์ ณ แคว้นมคธ และยกทัพยึดแคว้นวัชชีได้ในตอนท้าย'
-            ],
-            choices: ['พระเจ้าอชาตศัตรู', 'วัสสการพราหมณ์', 'พระเจ้าพิมพิสาร', 'กษัตริย์ลิจฉวี'],
-            answer: 'พระเจ้าอชาตศัตรู'
+            hints: ['ทรงเป็นพระมหากษัตริย์ผู้มีพระราชประสงค์จะแผ่พระราชอำนาจ', 'ทรงร่วมวางแผนลับกับปุโรหิตโดยแสร้งลงทัณฑ์ปุโรหิต', 'ทรงครองราชย์ ณ แคว้นมคธ และยกทัพยึดแคว้นวัชชีได้ในตอนท้าย'],
+            choices: ['พระเจ้าอชาตศัตรู', 'วัสสการพราหมณ์', 'พระเจ้าพิมพิสาร', 'กษัตริย์ลิจฉวี'], answer: 'พระเจ้าอชาตศัตรู'
           },
           {
             id: 'my-e3', category: 'สถานที่', title: 'ปริศนาดินแดนแห่งสภา',
             prompt: 'สถานที่แห่งนี้คือที่ใด?', time_limit_sec: 45,
             explanation: 'แคว้นวัชชี (ราชธานีคือเมืองเวสาลี) เป็นแคว้นของเหล่ากษัตริย์ลิจฉวี',
-            hints: [
-              'เป็นดินแดนที่เข้มแข็งมั่นคงมากจนศัตรูไม่อาจรบชนะได้ในตอนแรก',
-              'ปกครองโดยหมู่กษัตริย์ที่ยึดมั่นในอปริหานิยธรรมและการประชุมสภา',
-              'มีราชธานีชื่อว่าเมืองเวสาลี เป็นที่ตั้งของเหล่ากษัตริย์ลิจฉวี'
-            ],
-            choices: ['แคว้นวัชชี', 'แคว้นมคธ', 'เมืองราชคฤห์', 'กรุงกบิลพัสดุ์'],
-            answer: 'แคว้นวัชชี'
+            hints: ['เป็นดินแดนที่เข้มแข็งมั่นคงมากจนศัตรูไม่อาจรบชนะได้ในตอนแรก', 'ปกครองโดยหมู่กษัตริย์ที่ยึดมั่นในอปริหานิยธรรมและการประชุมสภา', 'มีราชธานีชื่อว่าเมืองเวสาลี เป็นที่ตั้งของเหล่ากษัตริย์ลิจฉวี'],
+            choices: ['แคว้นวัชชี', 'แคว้นมคธ', 'เมืองราชคฤห์', 'กรุงกบิลพัสดุ์'], answer: 'แคว้นวัชชี'
           },
           {
             id: 'my-e4', category: 'ผู้แต่ง', title: 'ปริศนากวีเอกแห่งคำฉันท์',
             prompt: 'กวีผู้นี้คือใคร?', time_limit_sec: 45,
             explanation: 'นายชิต บุรทัต (ชิต ชวางกูร) ประพันธ์สามัคคีเภทคำฉันท์เมื่อ พ.ศ. 2457',
-            hints: [
-              'เป็นกวีไทยผู้เชี่ยวชาญในการแต่งคำฉันท์ในสมัยรัชกาลที่ 6',
-              'แต่งวรรณคดีเรื่องนี้ขึ้นเมื่อปี พ.ศ. 2457 ขณะมีอายุประมาณ 22 ปี',
-              'มีนามเดิมว่า ชิต ชวางกูร และใช้นามสกุลพระราชทานว่า บุรทัต'
-            ],
-            choices: ['นายชิต บุรทัต', 'น.ม.ส.', 'พระยาศรีสุนทรโวหาร', 'สุนทรภู่'],
-            answer: 'นายชิต บุรทัต'
+            hints: ['เป็นกวีไทยผู้เชี่ยวชาญในการแต่งคำฉันท์ในสมัยรัชกาลที่ 6', 'แต่งวรรณคดีเรื่องนี้ขึ้นเมื่อปี พ.ศ. 2457 ขณะมีอายุประมาณ 22 ปี', 'มีนามเดิมว่า ชิต ชวางกูร และใช้นามสกุลพระราชทานว่า บุรทัต'],
+            choices: ['นายชิต บุรทัต', 'น.ม.ส.', 'พระยาศรีสุนทรโวหาร', 'สุนทรภู่'], answer: 'นายชิต บุรทัต'
           }
         ],
         medium: [
@@ -1151,49 +1395,29 @@
             id: 'my-m1', category: 'หลักธรรม', title: 'ปริศนาธรรมคุ้มครองนคร',
             prompt: 'หลักธรรมนี้มีชื่อเรียกว่าอะไร?', time_limit_sec: 50,
             explanation: 'อปริหานิยธรรม 7 ประการ เป็นธรรมอันไม่เป็นที่ตั้งแห่งความเสื่อม',
-            hints: [
-              'เป็นหลักปฏิบัติที่ทำให้ผู้ปกครองและบ้านเมืองเจริญมั่นคง ไม่เสื่อมถอย',
-              'ประกอบด้วย 7 ประการ เช่น หมั่นประชุมเนืองนิตย์ เคารพผู้ใหญ่ ไม่ข่มเหงสตรี',
-              'ชื่อหลักธรรมในมหาปรินิพพานสูตรที่เป็นเกราะป้องกันแคว้นวัชชี'
-            ],
-            choices: ['อปริหานิยธรรม 7', 'ทศพิธราชธรรม 10', 'สังคหวัตถุ 4', 'พรหมวิหาร 4'],
-            answer: 'อปริหานิยธรรม 7'
+            hints: ['เป็นหลักปฏิบัติที่ทำให้ผู้ปกครองและบ้านเมืองเจริญมั่นคง ไม่เสื่อมถอย', 'ประกอบด้วย 7 ประการ เช่น หมั่นประชุมเนืองนิตย์ เคารพผู้ใหญ่ ไม่ข่มเหงสตรี', 'ชื่อหลักธรรมในมหาปรินิพพานสูตรที่เป็นเกราะป้องกันแคว้นวัชชี'],
+            choices: ['อปริหานิยธรรม 7', 'ทศพิธราชธรรม 10', 'สังคหวัตถุ 4', 'พรหมวิหาร 4'], answer: 'อปริหานิยธรรม 7'
           },
           {
             id: 'my-m2', category: 'เหตุการณ์', title: 'ปริศนาสัญญาณไร้เสียงตอบรับ',
             prompt: 'เหตุการณ์นี้หมายถึงเหตุการณ์ใด?', time_limit_sec: 50,
             explanation: 'เมื่อกษัตริย์ลิจฉวีแตกสามัคคี แม้ตีกลองนัดประชุมก็ไม่มีผู้ใดมาเข้าร่วม',
-            hints: [
-              'เป็นเหตุการณ์ที่เป็นดัชนีชี้วัดความสามัคคีของเหล่ากษัตริย์ลิจฉวี',
-              'ใช้เครื่องดนตรีประเภทเครื่องตีเป็นสัญญาณแจ้งข่าวแก่สมาชิกสภา',
-              'ในตอนท้ายเรื่อง แม้ทำสิ่งนี้แล้วก็ไม่มีกษัตริย์พระองค์ใดเสด็จมาประชุมเลย'
-            ],
-            choices: ['การตีกลองนัดประชุมสภากษัตริย์ลิจฉวี', 'การเปิดประตูเมืองต้อนรับทูตมคธ', 'พิธีราชาภิเษกพระเจ้าอชาตศัตรู', 'การป่าวประกาศเนรเทศพราหมณ์'],
-            answer: 'การตีกลองนัดประชุมสภากษัตริย์ลิจฉวี'
+            hints: ['เป็นเหตุการณ์ที่เป็นดัชนีชี้วัดความสามัคคีของเหล่ากษัตริย์ลิจฉวี', 'ใช้เครื่องดนตรีประเภทเครื่องตีเป็นสัญญาณแจ้งข่าวแก่สมาชิกสภา', 'ในตอนท้ายเรื่อง แม้ทำสิ่งนี้แล้วก็ไม่มีกษัตริย์พระองค์ใดเสด็จมาประชุมเลย'],
+            choices: ['การตีกลองนัดประชุมสภากษัตริย์ลิจฉวี', 'การเปิดประตูเมืองต้อนรับทูตมคธ', 'พิธีราชาภิเษกพระเจ้าอชาตศัตรู', 'การป่าวประกาศเนรเทศพราหมณ์'], answer: 'การตีกลองนัดประชุมสภากษัตริย์ลิจฉวี'
           },
           {
             id: 'my-m3', category: 'ความเป็นมา', title: 'ปริศนาคัมภีร์ต้นฉบับ',
             prompt: 'คัมภีร์ที่เป็นต้นเค้าของเรื่องนี้คือข้อใด?', time_limit_sec: 50,
             explanation: 'นำเค้าโครงมาจากมหาปรินิพพานสูตรในพระสุตตันตปิฎก ทีฆนิกาย',
-            hints: [
-              'เป็นพระสูตรสำคัญในพระสุตตันตปิฎก ทีฆนิกาย',
-              'กล่าวถึงพุทธดำรัสที่ตรัสแก่พระอานนท์เรื่องเหตุที่กษัตริย์วัชชีจะไม่เสื่อม',
-              'เป็นพระสูตรที่เป็นที่มาของเค้าโครงเรื่องสามัคคีเภทคำฉันท์'
-            ],
-            choices: ['มหาปรินิพพานสูตร', 'ทศชาติชาดก', 'ธรรมบท', 'มิลินทปัญหา'],
-            answer: 'มหาปรินิพพานสูตร'
+            hints: ['เป็นพระสูตรสำคัญในพระสุตตันตปิฎก ทีฆนิกาย', 'กล่าวถึงพุทธดำรัสที่ตรัสแก่พระอานนท์เรื่องเหตุที่กษัตริย์วัชชีจะไม่เสื่อม', 'เป็นพระสูตรที่เป็นที่มาของเค้าโครงเรื่องสามัคคีเภทคำฉันท์'],
+            choices: ['มหาปรินิพพานสูตร', 'ทศชาติชาดก', 'ธรรมบท', 'มิลินทปัญหา'], answer: 'มหาปรินิพพานสูตร'
           },
           {
             id: 'my-m4', category: 'สถานที่', title: 'ปริศนาราชธานีโบราณ',
             prompt: 'เมืองหลวงแห่งนี้มีชื่อว่าอะไร?', time_limit_sec: 50,
             explanation: 'เมืองเวสาลี (ไพศาลี) เป็นราชธานีของแคว้นวัชชี',
-            hints: [
-              'เป็นเมืองหลวงอันรุ่งเรืองและมีระเบียบแบบแผนการปกครองแบบคณาธิปไตย',
-              'เป็นที่ที่วัสสการพราหมณ์มาขอพึ่งพระบรมโพธิสมภารและรับหน้าที่สอนโอรส',
-              'ราชธานีของแคว้นวัชชี บางครั้งเรียกเพี้ยนว่าไพศาลี'
-            ],
-            choices: ['เมืองเวสาลี', 'เมืองราชคฤห์', 'เมืองสาวัตถี', 'เมืองพาราณสี'],
-            answer: 'เมืองเวสาลี'
+            hints: ['เป็นเมืองหลวงอันรุ่งเรืองและมีระเบียบแบบแผนการปกครองแบบคณาธิปไตย', 'เป็นที่ที่วัสสการพราหมณ์มาขอพึ่งพระบรมโพธิสมภารและรับหน้าที่สอนโอรส', 'ราชธานีของแคว้นวัชชี บางครั้งเรียกเพี้ยนว่าไพศาลี'],
+            choices: ['เมืองเวสาลี', 'เมืองราชคฤห์', 'เมืองสาวัตถี', 'เมืองพาราณสี'], answer: 'เมืองเวสาลี'
           }
         ],
         hard: [
@@ -1201,53 +1425,32 @@
             id: 'my-h1', category: 'คำประพันธ์', title: 'ปริศนาฉันท์แห่งราชสีห์',
             prompt: 'ฉันท์ชนิดนี้มีชื่อเรียกว่าอะไร?', time_limit_sec: 55,
             explanation: 'สัททุลวิกกีฬิตฉันท์ 19 แปลว่าลีลาเสือโคร่ง ใช้ในบทอารมณ์โกรธ',
-            hints: [
-              'เป็นคำฉันท์ที่มีจังหวะค่อนข้างยาวและหนักแน่น ทรงพลัง',
-              'นิยมใช้ในฉากแสดงความโกรธเกรี้ยว เช่น ตอนพระเจ้าอชาตศัตรูกริ้วพราหมณ์',
-              'ชื่อมีความหมายว่าอาการเยื้องกรายของเสือโคร่ง มี 19 คำต่อบาท'
-            ],
-            choices: ['สัททุลวิกกีฬิตฉันท์ 19', 'อินทรวิเชียรฉันท์ 11', 'ภุชงคประยาตฉันท์ 12', 'มาลินีฉันท์ 15'],
-            answer: 'สัททุลวิกกีฬิตฉันท์ 19'
+            hints: ['เป็นคำฉันท์ที่มีจังหวะค่อนข้างยาวและหนักแน่น ทรงพลัง', 'นิยมใช้ในฉากแสดงความโกรธเกรี้ยว เช่น ตอนพระเจ้าอชาตศัตรูกริ้วพราหมณ์', 'ชื่อมีความหมายว่าอาการเยื้องกรายของเสือโคร่ง มี 19 คำต่อบาท'],
+            choices: ['สัททุลวิกกีฬิตฉันท์ 19', 'อินทรวิเชียรฉันท์ 11', 'ภุชงคประยาตฉันท์ 12', 'มาลินีฉันท์ 15'], answer: 'สัททุลวิกกีฬิตฉันท์ 19'
           },
           {
             id: 'my-h2', category: 'กลวิธีในเรื่อง', title: 'ปริศนาตำแหน่งสร้างศรัทธา',
             prompt: 'หน้าที่สองประการที่วัสสการพราหมณ์ได้รับในเมืองเวสาลีคือข้อใด?', time_limit_sec: 55,
             explanation: 'ทรงแต่งตั้งเป็นตุลาการ (ผู้พิพากษา) และอาจารย์สอนศิลปวิทยาแก่กุมารลิจฉวี',
-            hints: [
-              'เป็นตำแหน่งที่ทำให้เข้าถึงทั้งชนชั้นปกครองและเยาวชนรุ่นใหม่',
-              'งานหนึ่งเกี่ยวกับการชี้ขาดคดีความ อีกงานเกี่ยวกับการอบรมสั่งสอนราชโอรส',
-              'ช่วยให้พราหมณ์มีโอกาสเรียกศิษย์มาถามในที่ลับได้อย่างแนบเนียน'
-            ],
-            choices: ['อาจารย์สอนศิลปวิทยาและตุลาการ', 'แม่ทัพใหญ่และราชทูต', 'มหาดเล็กและโหรหลวง', 'เจ้ากรมคลังและผู้ตรวจการ'],
-            answer: 'อาจารย์สอนศิลปวิทยาและตุลาการ'
+            hints: ['เป็นตำแหน่งที่ทำให้เข้าถึงทั้งชนชั้นปกครองและเยาวชนรุ่นใหม่', 'งานหนึ่งเกี่ยวกับการชี้ขาดคดีความ อีกงานเกี่ยวกับการอบรมสั่งสอนราชโอรส', 'ช่วยให้พราหมณ์มีโอกาสเรียกศิษย์มาถามในที่ลับได้อย่างแนบเนียน'],
+            choices: ['อาจารย์สอนศิลปวิทยาและตุลาการ', 'แม่ทัพใหญ่และราชทูต', 'มหาดเล็กและโหรหลวง', 'เจ้ากรมคลังและผู้ตรวจการ'], answer: 'อาจารย์สอนศิลปวิทยาและตุลาการ'
           },
           {
             id: 'my-h3', category: 'ความเป็นมา', title: 'ปริศนาอรรถกถาขยายความ',
             prompt: 'คัมภีร์อรรถกถาที่เล่าอุบายของวัสสการพราหมณ์โดยละเอียดคือข้อใด?', time_limit_sec: 55,
             explanation: 'สุมังคลวิลาสินี เป็นอรรถกถาอธิบายความในทีฆนิกาย',
-            hints: [
-              'เป็นคัมภีร์ชั้นอรรถกถาที่ขยายความพระไตรปิฎกในส่วนทีฆนิกาย',
-              'เล่าการแทรกซึมและยุยงกษัตริย์ลิจฉวีที่ใช้เวลาถึง 3 ปีของพราหมณ์',
-              'มีชื่อคัมภีร์แปลว่าความงามแห่งมงคล'
-            ],
-            choices: ['สุมังคลวิลาสินี', 'วิสุทธิมรรค', 'ปัญจตันตระ', 'ไตรภูมิพระร่วง'],
-            answer: 'สุมังคลวิลาสินี'
+            hints: ['เป็นคัมภีร์ชั้นอรรถกถาที่ขยายความพระไตรปิฎกในส่วนทีฆนิกาย', 'เล่าการแทรกซึมและยุยงกษัตริย์ลิจฉวีที่ใช้เวลาถึง 3 ปีของพราหมณ์', 'มีชื่อคัมภีร์แปลว่าความงามแห่งมงคล'],
+            choices: ['สุมังคลวิลาสินี', 'วิสุทธิมรรค', 'ปัญจตันตระ', 'ไตรภูมิพระร่วง'], answer: 'สุมังคลวิลาสินี'
           },
           {
             id: 'my-h4', category: 'คุณค่าด้านสังคม', title: 'ปริศนาบริบทแห่งยุคสมัย',
             prompt: 'จุดมุ่งหมายสำคัญที่นายชิต บุรทัต ประพันธ์สามัคคีเภทคำฉันท์คือข้อใด?', time_limit_sec: 55,
             explanation: 'แต่งเมื่อ พ.ศ. 2457 เพื่อให้คนไทยตระหนักถึงความสำคัญของความสามัคคีในชาติ',
-            hints: [
-              'เป็นเจตนารมณ์ทางการเมืองและสังคมในสมัยรัชกาลที่ 6',
-              'เกิดขึ้นท่ามกลางบรรยากาศความตึงเครียดของสงครามโลกครั้งที่ 1 และเหตุการณ์ ร.ศ. 130',
-              'มุ่งเตือนสติให้คนในชาติเห็นภัยของการแตกแยกและหันมาร่วมใจเป็นหนึ่งเดียว'
-            ],
-            choices: ['ปลุกใจให้คนไทยเห็นคุณค่าของความสามัคคีเพื่อรักษาเอกราช', 'บันทึกพระราชพิธีบรมราชาภิเษก', 'ส่งเสริมการค้าขายทางทะเล', 'สอนวิธีจัดทัพพิชัยสงคราม'],
-            answer: 'ปลุกใจให้คนไทยเห็นคุณค่าของความสามัคคีเพื่อรักษาเอกราช'
+            hints: ['เป็นเจตนารมณ์ทางการเมืองและสังคมในสมัยรัชกาลที่ 6', 'เกิดขึ้นท่ามกลางบรรยากาศความตึงเครียดของสงครามโลกครั้งที่ 1 และเหตุการณ์ ร.ศ. 130', 'มุ่งเตือนสติให้คนในชาติเห็นภัยของการแตกแยกและหันมาร่วมใจเป็นหนึ่งเดียว'],
+            choices: ['ปลุกใจให้คนไทยเห็นคุณค่าของความสามัคคีเพื่อรักษาเอกราช', 'บันทึกพระราชพิธีบรมราชาภิเษก', 'ส่งเสริมการค้าขายทางทะเล', 'สอนวิธีจัดทัพพิชัยสงคราม'], answer: 'ปลุกใจให้คนไทยเห็นคุณค่าของความสามัคคีเพื่อรักษาเอกราช'
           }
         ]
       },
-
       quick_quiz: {
         easy: [
           { id: 'qq-e1', category: 'ผู้แต่ง', title: 'ผู้ประพันธ์', prompt: 'ใครคือผู้ประพันธ์วรรณคดีเรื่อง "สามัคคีเภทคำฉันท์"?', choices: ['นายชิต บุรทัต', 'พระมหามนตรี (ทรัพย์)', 'เจ้าพระยาพระคลัง (หน)', 'น.ม.ส.'], answer: 'นายชิต บุรทัต', explanation: 'นายชิต บุรทัต ประพันธ์สามัคคีเภทคำฉันท์ในปี พ.ศ. 2457', time_limit_sec: 25 },
@@ -1277,16 +1480,16 @@
     };
 
     const KNOWLEDGE_CATEGORIES = [
-      { id: 'author', title: '1. ประวัติผู้แต่ง', subtitle: 'นายชิต บุรทัต (พ.ศ. 2435 – 2485)', body: '<p><strong>นายชิต บุรทัต</strong> นามเดิม ชิต ชวางกูร เกิดวันที่ 6 กันยายน พ.ศ. 2435 เคยบรรพชาเป็นสามเณรและศึกษาภาษาบาลีอย่างแตกฉาน ต่อมาได้รับพระราชทานนามสกุล “บุรทัต” จากรัชกาลที่ 6 ประพันธ์สามัคคีเภทคำฉันท์เมื่อ พ.ศ. 2457 ขณะอายุ 22 ปี</p>' },
+      { id: 'author', title: '1. ประวัติผู้แต่ง', subtitle: 'นายชิต บุรทัต (พ.ศ. 2435 – 2485)', body: '<p><strong>นายชิต บุรทัต</strong> นามเดิม ชิต ชวางกูร เกิดวันที่ 6 กันยายน พ.ศ. 2435 เคยบรรพชาเป็นสามเณรและศึกษาภาษาบาลีอย่างแตกฉาน ต่อมาได้รับพระราชทานนามสกุล “บุรทัต” จากพระบาทสมเด็จพระมงกุฎเกล้าเจ้าอยู่หัว ประพันธ์สามัคคีเภทคำฉันท์เมื่อ พ.ศ. 2457 ขณะอายุ 22 ปี</p>' },
       { id: 'origin', title: '2. ประวัติความเป็นมา', subtitle: 'ที่มาและบริบท พ.ศ. 2457', body: '<p>นำเค้าโครงเรื่องมาจาก<strong>มหาปรินิพพานสูตร</strong> (พระสุตตันตปิฎก ทีฆนิกาย) และอรรถกถา<strong>สุมังคลวิลาสินี</strong> แต่งขึ้นในรัชกาลที่ 6 ท่ามกลางบรรยากาศสงครามโลกครั้งที่ 1 เพื่อปลุกใจให้คนไทยเห็นคุณค่าของความสามัคคี</p>' },
       { id: 'prosody', title: '3. ลักษณะคำประพันธ์', subtitle: 'ฉันท์และกาพย์หลากชนิด', body: '<p>แต่งเป็นคำฉันท์ใช้ฉันท์และกาพย์หลายชนิดสลับกันตามอารมณ์เรื่อง เช่น อินทรวิเชียรฉันท์ 11, วสันตดิลกฉันท์ 14, สัททุลวิกกีฬิตฉันท์ 19, อีทิสังฉันท์ 20, กาพย์ฉบัง 16 และกาพย์สุรางคนางค์ 28 (ไม่มีโคลงหรือร่าย)</p>', verse: '“เอออุเหม่นะมึงชิช่างกระไร / ทุทาสสถุลฉะนี้ไฉน / ก็มาเป็น”', verseNote: 'สัททุลวิกกีฬิตฉันท์ 19 และอีทิสังฉันท์ 20 สื่ออารมณ์กริ้วเกรี้ยว' },
       { id: 'synopsis', title: '4. เนื้อเรื่องโดยย่อ', subtitle: 'มคธลวงวัชชี', body: '<p>พระเจ้าอชาตศัตรูแห่งแคว้นมคธหวังยึดแคว้นวัชชี แต่กษัตริย์ลิจฉวีทรงสามัคคีกันมาก วัสสการพราหมณ์จึงเสนออุบายแสร้งถูกเฆี่ยนตีและเนรเทศเข้าไปยังเมืองเวสาลี จนได้รับแต่งตั้งเป็นอาจารย์โอรสและตุลาการ แล้วลอบถามศิษย์ในที่ลับทีละคนจนเกิดความระแวงแตกแยก ไม่เข้าประชุมสภา แคว้นมคธจึงเข้ายึดเมืองได้โดยง่าย</p>' },
-      { id: 'characters', title: '5. ตัวละครสำคัญ', subtitle: 'บุคคลหลักในเรื่อง', body: '<ul style="margin-left:20px; line-height:1.9;"><li><strong>วัสสการพราหมณ์:</strong> ปุโรหิตแคว้นมคธ ผู้ฉลาดและเจ้าเล่ห์</li><li><strong>พระเจ้าอชาตศัตรู:</strong> กษัตริย์แคว้นมคธ (กรุงราชคฤห์)</li><li><strong>เหล่ากษัตริย์ลิจฉวี:</strong> ผู้ปกครองแคว้นวัชชี (เมืองเวสาลี)</li><li><strong>กุมารลิจฉวี:</strong> พระโอรสที่ถูกยุยงให้ระแวงกัน</li></ul>' },
+      { id: 'characters', title: '5. ตัวละครและความสัมพันธ์', subtitle: 'บุคคลหลักในเรื่อง', body: '<div style="display:grid; gap:10px;"><div style="padding:10px; background:rgba(5,8,20,0.6); border-radius:10px;"><strong>พระเจ้าอชาตศัตรู ↔ วัสสการพราหมณ์:</strong> กษัตริย์แคว้นมคธกับปุโรหิตคู่ใจ ร่วมวางแผนลวงฝ่ายวัชชี</div><div style="padding:10px; background:rgba(5,8,20,0.6); border-radius:10px;"><strong>กษัตริย์ลิจฉวี ↔ กุมารลิจฉวี:</strong> ผู้ปกครองแคว้นวัชชี (เวสาลี) และพระโอรสที่ตกเป็นเป้าหมายการยุยง</div><div style="padding:10px; background:rgba(5,8,20,0.6); border-radius:10px;"><strong>วัสสการพราหมณ์ → ศิษย์ลิจฉวี:</strong> ใช้อำนาจความเป็นอาจารย์และตุลาการเพาะความระแวงในที่ลับ</div></div>' },
       { id: 'events', title: '6. เหตุการณ์สำคัญ', subtitle: 'ลำดับเหตุการณ์หลัก', body: '<ol style="margin-left:20px; line-height:1.9;"><li>วางแผนลับในราชสำนักมคธ</li><li>แกล้งลงทัณฑ์เฆี่ยนตีและเนรเทศพราหมณ์</li><li>กษัตริย์ลิจฉวีตั้งพราหมณ์เป็นอาจารย์และตุลาการ</li><li>ถามศิษย์ในที่ลับสร้างความระแวง</li><li>ตีกลองนัดประชุมแต่ไร้ผู้มาสภา</li><li>แคว้นมคธยึดแคว้นวัชชีได้สำเร็จ</li></ol>' },
-      { id: 'techniques', title: '7. กลวิธีดำเนินเรื่อง', subtitle: 'ชั้นเชิงของกวี', body: '<p>เปิดเรื่องด้วยบทประณามพจน์ตามขนบ เลือกใช้ฉันท์และกาพย์ตรงตามอารมณ์ของฉาก และลำดับเหตุ-ผลทางจิตวิทยาได้อย่างสมจริง</p>' },
+      { id: 'vocab', title: '7. คำศัพท์สำคัญในเรื่อง', subtitle: 'ความหมายศัพท์น่ารู้', body: '<ul style="margin-left:20px; line-height:1.9;"><li><strong>สามัคคีเภท:</strong> การแตกความสามัคคี (“เภท” = แตก, ทำลาย)</li><li><strong>อปริหานิยธรรม 7:</strong> ธรรมอันไม่เป็นที่ตั้งแห่งความเสื่อม</li><li><strong>ปุโรหิต:</strong> พราหมณ์ที่ปรึกษาพระมหากษัตริย์</li><li><strong>ราชทัณฑ์:</strong> การลงโทษตามอาญาแผ่นดิน</li><li><strong>ตุลาการ:</strong> ผู้พิพากษาตัดสินคดีความ</li></ul>' },
       { id: 'literary', title: '8. คุณค่าด้านวรรณศิลป์', subtitle: 'ยอดแห่งคำฉันท์', body: '<p>ได้รับการยกย่องว่าเป็นยอดแห่งคำฉันท์สมัยรัตนโกสินทร์ เลือกสรรคำครุ-ลหุได้ไพเราะ สัมผัสกลมกลืน และสร้างจินตภาพชัดเจน</p>' },
       { id: 'social', title: '9. คุณค่าด้านสังคม', subtitle: 'การปกครองและเอกภาพ', body: '<p>สะท้อนการปกครองที่ต้องอาศัยฉันทามติและการประชุมหารือร่วมกัน (อปริหานิยธรรม 7) เพื่อความมั่นคงของรัฐ</p>' },
-      { id: 'moral', title: '10. ข้อคิดจากเรื่อง', subtitle: 'สัจธรรมประจำใจ', body: '<ul style="margin-left:20px; line-height:1.9;"><li>ความสามัคคีคือเกราะป้องกันภัยที่แข็งแกร่งที่สุด</li><li>ความแตกแยกภายในนำไปสู่ความพินาศ</li><li>อย่าหลงเชื่อคำยุยงและความระแวงโดยไม่ไต่สวนหาความจริง</li></ul>' }
+      { id: 'moral', title: '10. ข้อคิดและสรุปสำคัญ', subtitle: 'สัจธรรมประจำใจ', body: '<ul style="margin-left:20px; line-height:1.9;"><li>ความสามัคคีคือเกราะป้องกันภัยที่แข็งแกร่งที่สุด</li><li>ความแตกแยกภายในนำไปสู่ความพินาศ</li><li>อย่าหลงเชื่อคำยุยงและความระแวงโดยไม่ไต่สวนหาความจริง</li></ul>' }
     ];
 
     function getAvatarSvg(id) { return (AVATARS.find(a => a.id === id) || AVATARS[0]).svg; }
@@ -1302,23 +1505,23 @@
       return a;
     }
     function getBangkokDateKey() {
-      const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
-      return parts;
+      return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
     }
     function getBangkokWeekKey() {
       const now = new Date();
       const bkk = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Bangkok' }));
-      const day = (bkk.getDay() + 6) % 7; // Monday = 0
+      const day = (bkk.getDay() + 6) % 7;
       bkk.setDate(bkk.getDate() - day);
       return `${bkk.getFullYear()}-${String(bkk.getMonth() + 1).padStart(2, '0')}-${String(bkk.getDate()).padStart(2, '0')}`;
     }
 
     // =========================================================================
-    // SOUND ENGINE & VISUAL FX
+    // SOUND ENGINE (Web Audio API — Mute-safe, Gesture-initialized)
     // =========================================================================
     const SoundEngine = {
       ctx: null,
       muted: false,
+      lastHoverAt: 0,
       init() {
         if (!this.ctx && (window.AudioContext || window.webkitAudioContext)) {
           const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -1335,11 +1538,17 @@
       },
       play(type) {
         if (this.muted) return;
+        if (type === 'hover') {
+          if (!this.ctx || this.ctx.state !== 'running') return;
+          const t = Date.now();
+          if (t - this.lastHoverAt < 90) return;
+          this.lastHoverAt = t;
+        }
         try {
-          this.init();
+          if (type !== 'hover') this.init();
           if (!this.ctx) return;
           const now = this.ctx.currentTime;
-          const tone = (freq, dur, wave = 'sine', vol = 0.12, delay = 0) => {
+          const tone = (freq, dur, wave = 'sine', vol = 0.11, delay = 0) => {
             const osc = this.ctx.createOscillator();
             const gain = this.ctx.createGain();
             osc.type = wave;
@@ -1352,30 +1561,86 @@
             osc.start(now + delay);
             osc.stop(now + delay + dur + 0.02);
           };
-          if (type === 'click') tone(660, 0.06, 'triangle', 0.07);
-          else if (type === 'correct') { tone(523.25, 0.14, 'triangle', 0.12, 0); tone(659.25, 0.16, 'triangle', 0.12, 0.07); tone(783.99, 0.22, 'sine', 0.14, 0.14); }
-          else if (type === 'wrong') { tone(220, 0.16, 'sawtooth', 0.08, 0); tone(175, 0.24, 'sawtooth', 0.08, 0.1); }
-          else if (type === 'tick') tone(880, 0.05, 'square', 0.04);
-          else if (type === 'start') [392, 523.25, 659.25, 783.99].forEach((f, i) => tone(f, 0.18, 'triangle', 0.12, i * 0.1));
-          else if (type === 'victory') [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.28, 'triangle', 0.14, i * 0.1));
-          else if (type === 'rankup') [587.33, 739.99, 880, 1174.66].forEach((f, i) => tone(f, 0.2, 'sine', 0.11, i * 0.07));
+          if (type === 'click') tone(680, 0.055, 'triangle', 0.07);
+          else if (type === 'hover') tone(960, 0.03, 'sine', 0.022);
+          else if (type === 'correct') { tone(523.25, 0.13, 'triangle', 0.12, 0); tone(659.25, 0.15, 'triangle', 0.12, 0.07); tone(783.99, 0.22, 'sine', 0.13, 0.14); }
+          else if (type === 'wrong') { tone(220, 0.15, 'sawtooth', 0.08, 0); tone(165, 0.24, 'sawtooth', 0.08, 0.1); }
+          else if (type === 'combo') { tone(659.25, 0.1, 'triangle', 0.11, 0); tone(880, 0.16, 'sine', 0.13, 0.06); }
+          else if (type === 'tick') tone(880, 0.05, 'square', 0.045);
+          else if (type === 'start') [392, 523.25, 659.25, 783.99].forEach((f, i) => tone(f, 0.17, 'triangle', 0.12, i * 0.09));
+          else if (type === 'victory') [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.26, 'triangle', 0.14, i * 0.1));
+          else if (type === 'achievement') [587.33, 739.99, 880, 1174.66].forEach((f, i) => tone(f, 0.2, 'sine', 0.12, i * 0.07));
+          else if (type === 'levelup') [440, 554.37, 659.25, 880, 1108.73].forEach((f, i) => tone(f, 0.26, 'triangle', 0.14, i * 0.08));
         } catch (_) {}
       }
     };
 
+    // =========================================================================
+    // VISUAL FX & AMBIENT PARTICLES (Visibility-Aware & Reduced-Motion Safe)
+    // =========================================================================
     const VisualFX = {
       particles: [],
       rafId: null,
-      burstConfetti(count = 90) {
+      bgStars: [],
+      bgRaf: null,
+      reducedMotion: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || false,
+
+      initBackgroundParticles() {
+        const canvas = document.getElementById('bgParticlesCanvas');
+        if (!canvas || this.reducedMotion) return;
+        const ctx = canvas.getContext('2d');
+        const resize = () => {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        };
+        resize();
+        window.addEventListener('resize', resize);
+
+        const count = Math.min(38, Math.max(18, Math.floor(window.innerWidth / 42)));
+        const palette = ['rgba(251, 191, 36, 0.45)', 'rgba(192, 132, 252, 0.42)', 'rgba(56, 189, 248, 0.4)'];
+        this.bgStars = Array.from({ length: count }, (_, i) => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: 1 + Math.random() * 2.2,
+          vy: -(0.12 + Math.random() * 0.28),
+          vx: (Math.random() - 0.5) * 0.16,
+          color: palette[i % palette.length],
+          phase: Math.random() * Math.PI * 2
+        }));
+
+        const loop = () => {
+          if (document.hidden) { this.bgRaf = null; return; }
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          for (const s of this.bgStars) {
+            s.x += s.vx; s.y += s.vy; s.phase += 0.02;
+            if (s.y < -10) { s.y = canvas.height + 10; s.x = Math.random() * canvas.width; }
+            if (s.x < -10) s.x = canvas.width + 10;
+            if (s.x > canvas.width + 10) s.x = -10;
+            ctx.globalAlpha = 0.45 + 0.45 * Math.sin(s.phase);
+            ctx.fillStyle = s.color;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          this.bgRaf = requestAnimationFrame(loop);
+        };
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden && !this.bgRaf && !this.reducedMotion) this.bgRaf = requestAnimationFrame(loop);
+        });
+        this.bgRaf = requestAnimationFrame(loop);
+      },
+
+      burstConfetti(count = 85) {
+        if (this.reducedMotion) return;
         const canvas = document.getElementById('confettiCanvas');
         if (!canvas) return;
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
-        const colors = ['#facc15', '#e5be67', '#34d399', '#faf6ee', '#f59e0b'];
+        const colors = ['#fbbf24', '#c084fc', '#38bdf8', '#34d399', '#f8fafc'];
         for (let i = 0; i < count; i++) {
           this.particles.push({
             x: canvas.width * (0.25 + Math.random() * 0.5),
-            y: canvas.height * 0.38,
+            y: canvas.height * 0.36,
             vx: (Math.random() - 0.5) * 14,
             vy: -Math.random() * 12 - 3,
             size: 5 + Math.random() * 6,
@@ -1393,7 +1658,7 @@
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         this.particles = this.particles.filter(p => p.life > 0.02);
         for (const p of this.particles) {
-          p.x += p.vx; p.y += p.vy; p.vy += 0.34; p.rot += p.vr; p.life -= 0.011;
+          p.x += p.vx; p.y += p.vy; p.vy += 0.34; p.rot += p.vr; p.life -= 0.012;
           ctx.save();
           ctx.globalAlpha = Math.max(0, p.life);
           ctx.translate(p.x, p.y);
@@ -1411,10 +1676,11 @@
         el.className = 'score-float';
         el.textContent = `+${pts} คะแนน`;
         document.body.appendChild(el);
-        setTimeout(() => el.remove(), 1600);
+        setTimeout(() => el.remove(), 1550);
       },
-      animateNumber(el, from, to, duration = 500) {
+      animateNumber(el, from, to, duration = 480) {
         if (!el) return;
+        if (this.reducedMotion) { el.textContent = to.toLocaleString('th-TH'); return; }
         const start = performance.now();
         const step = (now) => {
           const p = Math.min(1, (now - start) / duration);
@@ -1425,8 +1691,26 @@
       }
     };
 
+    // Global Ripple + Hover Sound Delegation (Single listener, no memory leaks)
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.btn, .choice-btn');
+      if (!btn || btn.disabled) return;
+      const rect = btn.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const circle = document.createElement('span');
+      circle.className = 'ripple-circle';
+      circle.style.width = circle.style.height = `${size}px`;
+      circle.style.left = `${e.clientX - rect.left - size / 2}px`;
+      circle.style.top = `${e.clientY - rect.top - size / 2}px`;
+      btn.appendChild(circle);
+      setTimeout(() => circle.remove(), 580);
+    });
+    document.addEventListener('pointerenter', (e) => {
+      if (e.target.closest?.('.btn, .mode-card, .choice-btn')) SoundEngine.play('hover');
+    }, true);
+
     // =========================================================================
-    // LOCAL PLAYER STORE & SIMPLE SCORE RANKING
+    // TOPIC MASTERY & LOCAL PLAYER STORE (100% Backward Compatible)
     // =========================================================================
     function topicGroup(c = '') {
       if (/ชื่อเรื่อง/.test(c)) return 'ภูมิหลังและที่มา';
@@ -1443,8 +1727,8 @@
       const head = '<h3 class="text-gold" style="margin-bottom:10px;">ผลการเรียนรู้ของคุณ</h3>';
       if (!rows.length) return head + '<p class="text-muted">เล่นอย่างน้อยหนึ่งข้อเพื่อดูผลแยกตามหมวด</p>';
       const weak = rows.find(r => r.n >= 3 && r.pct < 70);
-      return head + rows.map(r => `<div style="margin-bottom:10px; text-align:left;"><div style="display:flex; justify-content:space-between; gap:8px;"><span>${r.name}</span><span>${r.pct}% (${r.ok}/${r.n})</span></div><progress max="100" value="${r.pct}" aria-label="${r.name}" style="width:100%; accent-color:#e5be67;"></progress></div>`).join('')
-        + (weak ? `<p>ควรทบทวนเรื่อง <strong>${weak.name}</strong> ในคลังความรู้</p>` : '');
+      return head + rows.map(r => `<div style="margin-bottom:10px; text-align:left;"><div style="display:flex; justify-content:space-between; gap:8px;"><span>${r.name}</span><span>${r.pct}% (${r.ok}/${r.n})</span></div><progress max="100" value="${r.pct}" aria-label="${r.name}" style="width:100%; accent-color:#fbbf24;"></progress></div>`).join('')
+        + (weak ? `<p style="margin-top:8px;">ควรทบทวนเรื่อง <strong>${weak.name}</strong> ในคลังความรู้</p>` : '');
     }
 
     const PlayerStore = {
@@ -1452,9 +1736,8 @@
       currentId: null,
 
       load() {
-        try {
-          this.players = JSON.parse(localStorage.getItem(STORAGE_KEYS.PLAYERS) || '[]');
-        } catch (_) { this.players = []; }
+        try { this.players = JSON.parse(localStorage.getItem(STORAGE_KEYS.PLAYERS) || '[]'); }
+        catch (_) { this.players = []; }
         this.currentId = localStorage.getItem(STORAGE_KEYS.CURRENT_PLAYER_ID);
 
         if (!this.currentId || !this.players.find(p => p.id === this.currentId)) {
@@ -1467,6 +1750,12 @@
           }
           this.save();
         }
+        // Migrate existing players safely without losing any existing fields
+        this.players.forEach(p => {
+          p.achievement_dates ||= {};
+          p.modes_played ||= [];
+          p.daily_missions ||= { date: getBangkokDateKey(), games_today: 0, correct_today: 0, hard_today: 0 };
+        });
       },
 
       createPlayerObj(name, avatarId = 'scholar') {
@@ -1490,6 +1779,10 @@
           hard_mode_cleared: false,
           level: 1,
           achievements: [],
+          achievement_dates: {},
+          modes_played: [],
+          daily_missions: { date: getBangkokDateKey(), games_today: 0, correct_today: 0, hard_today: 0 },
+          topics: {},
           last_score_at: Date.now()
         };
       },
@@ -1536,13 +1829,36 @@
         return this.getCurrent();
       },
 
-      recordProgress({ pointsDelta = 0, correctDelta = 0, answersDelta = 0, wordCorrectDelta = 0, fastCorrectDelta = 0, gameCompleted = false, isWin = false, isPerfect = false, hardCleared = false, maxCombo = 0 }) {
+      selectPlayerById(id) {
+        if (this.players.find(p => p.id === id)) {
+          this.currentId = id;
+          this.save();
+        }
+      },
+
+      getDailyMissionsState(p) {
+        const today = getBangkokDateKey();
+        if (!p.daily_missions || p.daily_missions.date !== today) {
+          p.daily_missions = { date: today, games_today: 0, correct_today: 0, hard_today: 0 };
+        }
+        const dailyScore = p.daily_key === today ? p.daily_score : 0;
+        return DAILY_MISSION_DEFS.map(def => {
+          const val = def.key === 'daily_score' ? dailyScore : (p.daily_missions[def.key] || 0);
+          return { ...def, progress: Math.min(def.target, val), completed: val >= def.target };
+        });
+      },
+
+      recordProgress({ mode, difficulty, pointsDelta = 0, correctDelta = 0, answersDelta = 0, wordCorrectDelta = 0, fastCorrectDelta = 0, gameCompleted = false, isWin = false, isPerfect = false, hardCleared = false, maxCombo = 0 }) {
         const p = this.getCurrent();
         const today = getBangkokDateKey();
         const week = getBangkokWeekKey();
+        const oldLevel = p.level || 1;
 
         if (p.daily_key !== today) { p.daily_score = 0; p.daily_key = today; }
         if (p.week_key !== week) { p.weekly_score = 0; p.week_key = week; }
+        if (!p.daily_missions || p.daily_missions.date !== today) {
+          p.daily_missions = { date: today, games_today: 0, correct_today: 0, hard_today: 0 };
+        }
 
         if (pointsDelta > 0) {
           p.total_score += pointsDelta;
@@ -1554,15 +1870,26 @@
         p.total_answers += answersDelta;
         p.word_correct_count += wordCorrectDelta;
         p.fast_correct_count += fastCorrectDelta;
-        if (gameCompleted) p.games_played += 1;
+        p.daily_missions.correct_today += correctDelta;
+
+        if (mode && !(p.modes_played ||= []).includes(mode)) {
+          p.modes_played.push(mode);
+        }
+        if (gameCompleted) {
+          p.games_played += 1;
+          p.daily_missions.games_today += 1;
+          if (difficulty === 'hard') p.daily_missions.hard_today += 1;
+        }
         if (isWin) p.games_won += 1;
         if (hardCleared) p.hard_mode_cleared = true;
         p.level = Math.max(1, Math.floor(p.total_score / 500) + 1);
 
+        p.achievement_dates ||= {};
         const newlyUnlocked = [];
         const check = (code, cond) => {
           if (cond && !p.achievements.includes(code)) {
             p.achievements.push(code);
+            p.achievement_dates[code] = today;
             const ach = ACHIEVEMENTS.find(a => a.code === code);
             if (ach) newlyUnlocked.push(ach);
           }
@@ -1573,9 +1900,10 @@
         check('perfect_game', isPerfect);
         check('literature_expert', p.hard_mode_cleared);
         check('combo_king', maxCombo >= 5);
+        check('knowledge_master', (p.modes_played || []).length >= 4);
 
         this.save();
-        return newlyUnlocked;
+        return { newlyUnlocked, leveledUpTo: p.level > oldLevel ? p.level : null };
       }
     };
 
@@ -1585,78 +1913,149 @@
     const App = {
       selectedAvatarId: 'scholar',
       tutorialStep: 0,
+      scrollObserver: null,
       tutorialSlides: [
-        { title: '1. ตั้งชื่อผู้เล่น', body: 'กดที่โปรไฟล์มุมขวาบนเพื่อตั้งชื่อและเลือก Avatar สามารถสลับผู้เล่นได้หลายชื่อเพื่อแข่งทำคะแนนบนเครื่องเดียวกัน' },
-        { title: '2. เล่นได้ทันทีทั้ง 4 โหมด', body: 'เลือกเล่น <strong>Word Connection</strong>, <strong>Story Timeline</strong>, <strong>Mystery Challenge</strong> และ <strong>Quick Quiz</strong> พร้อมปรับระดับ Easy / Medium / Hard' },
-        { title: '3. สะสมคะแนนและดูอันดับ', body: 'ทุกคะแนนจะถูกจัดอันดับอัตโนมัติในหน้า <strong>อันดับคะแนน</strong> ทั้งแบบทั้งหมด รายสัปดาห์ และรายวัน พร้อมปลดล็อกเหรียญรางวัล' }
+        { title: '1. ตั้งชื่อผู้เล่น & ตัวละคร', body: 'คลิกที่โปรไฟล์มุมขวาบนเพื่อตั้งชื่อ เลือก Avatar และสลับผู้เล่นได้หลายชื่อบนเครื่องเดียวกัน พร้อมสะสม XP เพื่ออัปเลเวล' },
+        { title: '2. ประลอง 4 โหมดการเล่น', body: 'เลือกเล่น <strong>Word Connection</strong>, <strong>Story Timeline</strong>, <strong>Mystery Challenge</strong> และ <strong>Quick Quiz</strong> พร้อมปรับระดับ Easy / Medium / Hard' },
+        { title: '3. พิชิตภารกิจ & ไต่อันดับ', body: 'ทำภารกิจประจำวัน ปลดล็อกเหรียญรางวัล และเช็กอันดับคะแนนได้ทั้งแบบทั้งหมด รายสัปดาห์ และรายวัน' }
       ],
 
       init() {
         PlayerStore.load();
+        VisualFX.initBackgroundParticles();
+        this.initScrollObserver();
+        this.initTiltCards();
         this.renderAvatarsPicker();
         KnowledgeLibrary.init();
-        this.renderHowToAchievements();
+        this.renderHowToSection();
         this.updateProfileUI();
         GameEngine.renderModeCards();
         Leaderboard.render();
-        this.navigate('home');
+        this.navigate('home', false);
+        this.runLoadingSequence();
+      },
+
+      runLoadingSequence() {
+        const bar = document.getElementById('loadingBarFill');
+        const screen = document.getElementById('loadingScreen');
+        const txt = document.getElementById('loadingStatusText');
+        if (!bar || !screen) return;
+        bar.style.width = '45%';
+        setTimeout(() => { bar.style.width = '88%'; if (txt) txt.textContent = 'เตรียมคลังคำถามวรรณคดีไทย...'; }, 180);
+        setTimeout(() => { bar.style.width = '100%'; }, 340);
+        setTimeout(() => { screen.classList.add('hidden'); }, 540);
+      },
+
+      initScrollObserver() {
+        if (!('IntersectionObserver' in window)) {
+          document.querySelectorAll('.reveal-on-scroll').forEach(el => el.classList.add('revealed'));
+          return;
+        }
+        this.scrollObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('revealed');
+              this.scrollObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('.reveal-on-scroll').forEach(el => this.scrollObserver.observe(el));
+      },
+
+      initTiltCards() {
+        if (VisualFX.reducedMotion || window.matchMedia('(pointer: coarse)').matches) return;
+        document.addEventListener('pointermove', (e) => {
+          const card = e.target.closest('.tilt-card');
+          if (!card) return;
+          const rect = card.getBoundingClientRect();
+          const rx = ((e.clientY - rect.top) / rect.height - 0.5) * -5;
+          const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 5;
+          card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+        });
+        document.addEventListener('pointerout', (e) => {
+          const card = e.target.closest('.tilt-card');
+          if (card && !card.contains(e.relatedTarget)) card.style.transform = '';
+        });
       },
 
       updateProfileUI() {
         const p = PlayerStore.getCurrent();
         document.getElementById('navAvatar').innerHTML = getAvatarSvg(p.avatar_id);
         document.getElementById('navPlayerName').textContent = p.display_name;
-        document.getElementById('navPlayerLevel').textContent = `Lv.${p.level} • ${p.total_score.toLocaleString('th-TH')} pts`;
+        document.getElementById('navPlayerLevel').textContent = `Lv.${p.level} • ${p.total_score.toLocaleString('th-TH')} XP`;
         this.renderHomeWidgets();
+        this.renderHowToSection();
       },
 
       renderHomeWidgets() {
         const p = PlayerStore.getCurrent();
         const acc = p.total_answers > 0 ? Math.round((p.correct_answers / p.total_answers) * 100) : 0;
+        const winRate = p.games_played > 0 ? Math.round((p.games_won / p.games_played) * 100) : 0;
+        const xpInLevel = p.total_score % 500;
+        const xpPct = Math.round((xpInLevel / 500) * 100);
+
         document.getElementById('homePlayerSummary').innerHTML = `
           <div style="display:flex; align-items:center; gap:14px; margin-bottom:14px;">
             <div class="avatar-circle lg">${getAvatarSvg(p.avatar_id)}</div>
-            <div>
+            <div style="flex:1; min-width:0;">
               <div style="font-size:1.15rem; font-weight:700;">${escapeHtml(p.display_name)}</div>
-              <div style="font-size:0.82rem; color:var(--gold-300);">ID: ${escapeHtml(p.player_code)} • ระดับ ${p.level}</div>
+              <div style="font-size:0.82rem; color:var(--gold-300);">Lv.${p.level} • ${xpInLevel}/500 XP</div>
+              <div class="xp-track" style="margin-top:6px;"><div class="xp-fill" style="width:${xpPct}%;"></div></div>
             </div>
           </div>
           <div class="grid-4" style="gap:10px;">
-            <div style="padding:10px; background:rgba(7,11,20,0.6); border-radius:10px; text-align:center;">
-              <div class="text-muted" style="font-size:0.75rem;">คะแนนสะสม</div>
-              <div class="font-display text-gold" style="font-weight:700; font-size:1.1rem;">${p.total_score.toLocaleString('th-TH')}</div>
+            <div style="padding:10px; background:rgba(5,8,20,0.65); border-radius:10px; text-align:center;">
+              <div class="text-muted" style="font-size:0.74rem;">คะแนนสะสม</div>
+              <div class="font-display text-gold" style="font-weight:700; font-size:1.08rem;">${p.total_score.toLocaleString('th-TH')}</div>
             </div>
-            <div style="padding:10px; background:rgba(7,11,20,0.6); border-radius:10px; text-align:center;">
-              <div class="text-muted" style="font-size:0.75rem;">เกมที่เล่น</div>
-              <div class="font-display" style="font-weight:700; font-size:1.1rem;">${p.games_played}</div>
+            <div style="padding:10px; background:rgba(5,8,20,0.65); border-radius:10px; text-align:center;">
+              <div class="text-muted" style="font-size:0.74rem;">เกมที่เล่น</div>
+              <div class="font-display" style="font-weight:700; font-size:1.08rem;">${p.games_played}</div>
             </div>
-            <div style="padding:10px; background:rgba(7,11,20,0.6); border-radius:10px; text-align:center;">
-              <div class="text-muted" style="font-size:0.75rem;">ชนะ</div>
-              <div class="font-display text-emerald" style="font-weight:700; font-size:1.1rem;">${p.games_won}</div>
+            <div style="padding:10px; background:rgba(5,8,20,0.65); border-radius:10px; text-align:center;">
+              <div class="text-muted" style="font-size:0.74rem;">Win Rate</div>
+              <div class="font-display text-emerald" style="font-weight:700; font-size:1.08rem;">${winRate}%</div>
             </div>
-            <div style="padding:10px; background:rgba(7,11,20,0.6); border-radius:10px; text-align:center;">
-              <div class="text-muted" style="font-size:0.75rem;">แม่นยำ</div>
-              <div class="font-display" style="font-weight:700; font-size:1.1rem;">${acc}%</div>
+            <div style="padding:10px; background:rgba(5,8,20,0.65); border-radius:10px; text-align:center;">
+              <div class="text-muted" style="font-size:0.74rem;">แม่นยำ</div>
+              <div class="font-display text-blue" style="font-weight:700; font-size:1.08rem; color:var(--blue-400);">${acc}%</div>
             </div>
           </div>
         `;
+
+        const missions = PlayerStore.getDailyMissionsState(p);
+        const doneCount = missions.filter(m => m.completed).length;
+        document.getElementById('homeMissionsBadge').textContent = `${doneCount}/${missions.length} สำเร็จ`;
+        document.getElementById('homeDailyMissions').innerHTML = missions.map(m => {
+          const pct = Math.round((m.progress / m.target) * 100);
+          return `
+            <div style="margin-bottom:10px;">
+              <div style="display:flex; justify-content:space-between; font-size:0.84rem; margin-bottom:4px;">
+                <span>${m.icon} ${escapeHtml(m.title)}</span>
+                <span style="color:${m.completed ? 'var(--emerald-400)' : 'var(--gold-300)'}; font-weight:600;">${m.completed ? '✓ สำเร็จ' : `${m.progress}/${m.target}`}</span>
+              </div>
+              <div class="xp-track" style="height:7px;"><div class="xp-fill" style="width:${pct}%; background:${m.completed ? 'var(--emerald-400)' : ''};"></div></div>
+            </div>
+          `;
+        }).join('');
+
         this.renderHomeModesGrid();
-        Leaderboard.renderHomeTop5();
+        Leaderboard.renderHomeTopPodium();
       },
 
       renderHomeModesGrid() {
         const modes = [
           { key: 'word_connection', icon: '🔗', title: 'WORD CONNECTION', sub: 'เกมเชื่อมคำ', desc: 'เชื่อมคำศัพท์และข้อคิดที่สัมพันธ์กัน' },
-          { key: 'story_timeline', icon: '⏳', title: 'STORY TIMELINE', sub: 'เรียงลำดับเหตุการณ์', desc: 'เรียงเหตุการณ์ในเรื่องด้วย Drag & Drop' },
+          { key: 'story_timeline', icon: '⏳', title: 'STORY TIMELINE', sub: 'เรียงลำดับเหตุการณ์', desc: 'เรียงเหตุการณ์ด้วย Drag & Drop' },
           { key: 'mystery_challenge', icon: '🔍', title: 'MYSTERY CHALLENGE', sub: 'ปริศนาคำใบ้', desc: 'ทายคำตอบจากคำใบ้ 3 ระดับ' },
           { key: 'quick_quiz', icon: '⚡', title: 'QUICK QUIZ', sub: 'ควิซจับเวลา', desc: 'ตอบคำถามปรนัยแข่งขันกับเวลา' }
         ];
-        document.getElementById('homeModesGrid').innerHTML = modes.map(m => `
-          <div class="card mode-card thai-ornament-card" onclick="App.navigate('play'); GameEngine.start('${m.key}')">
+        document.getElementById('homeModesGrid').innerHTML = modes.map((m, idx) => `
+          <div class="card mode-card tilt-card stagger-item" style="--stagger:${idx};" onclick="App.navigate('play'); GameEngine.start('${m.key}')">
             <div>
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
                 <div class="mode-icon">${m.icon}</div>
-                <span class="badge badge-emerald">เล่นทันที</span>
+                <span class="badge badge-purple">เล่นทันที</span>
               </div>
               <div style="font-size:0.75rem; color:var(--gold-400); font-weight:700; letter-spacing:0.06em;">${m.title}</div>
               <h3 style="margin:4px 0 6px;">${m.sub}</h3>
@@ -1667,12 +2066,13 @@
         `).join('');
       },
 
-      navigate(route) {
-        SoundEngine.play('click');
+      navigate(route, playSound = true) {
+        if (playSound) SoundEngine.play('click');
         document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
         document.getElementById(`view-${route}`)?.classList.add('active');
         document.querySelectorAll('#desktopNav .nav-btn').forEach(b => b.classList.toggle('active', b.dataset.route === route));
         if (route === 'leaderboard') Leaderboard.render();
+        if (route === 'howto') this.renderHowToSection();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       },
 
@@ -1703,14 +2103,35 @@
         this.selectAvatar(p.avatar_id);
         document.getElementById('profileNameInput').value = p.display_name;
         const acc = p.total_answers > 0 ? Math.round((p.correct_answers / p.total_answers) * 100) : 0;
+        const xpInLevel = p.total_score % 500;
+        const xpPct = Math.round((xpInLevel / 500) * 100);
+
         document.getElementById('profileStatsHeader').innerHTML = `
-          <div class="avatar-circle lg">${getAvatarSvg(p.avatar_id)}</div>
-          <div>
-            <div style="font-weight:700; font-size:1.05rem;">${escapeHtml(p.display_name)}</div>
-            <div style="font-size:0.82rem; color:var(--gold-300);">ID: ${escapeHtml(p.player_code)} • Lv.${p.level}</div>
-            <div style="font-size:0.8rem; color:var(--beige-400); margin-top:3px;">คะแนน ${p.total_score.toLocaleString('th-TH')} • เล่น ${p.games_played} • ชนะ ${p.games_won} • แม่นยำ ${acc}%</div>
+          <div style="display:flex; align-items:center; gap:14px; margin-bottom:10px;">
+            <div class="avatar-circle lg">${getAvatarSvg(p.avatar_id)}</div>
+            <div style="flex:1;">
+              <div style="font-weight:700; font-size:1.05rem;">${escapeHtml(p.display_name)}</div>
+              <div style="font-size:0.82rem; color:var(--gold-300);">ID: ${escapeHtml(p.player_code)} • Lv.${p.level} (${xpInLevel}/500 XP)</div>
+              <div style="font-size:0.8rem; color:var(--text-muted); margin-top:2px;">คะแนน ${p.total_score.toLocaleString('th-TH')} • เล่น ${p.games_played} • ชนะ ${p.games_won} • แม่นยำ ${acc}%</div>
+            </div>
           </div>
+          <div class="xp-track"><div class="xp-fill" style="width:${xpPct}%;"></div></div>
         `;
+
+        const switcher = document.getElementById('profileSwitcherWrap');
+        if (PlayerStore.players.length > 1) {
+          switcher.innerHTML = `
+            <label class="label">สลับโปรไฟล์ที่เคยเล่นในเครื่องนี้</label>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              ${PlayerStore.players.map(pl => `
+                <button class="btn btn-sm ${pl.id === p.id ? 'btn-arcane' : 'btn-ghost'}" onclick="App.quickSwitchPlayer('${pl.id}')">${escapeHtml(pl.display_name)}</button>
+              `).join('')}
+            </div>
+          `;
+        } else {
+          switcher.innerHTML = '';
+        }
+
         document.getElementById('profileAchievementsWrap').innerHTML = `
           <label class="label">เหรียญรางวัล (${p.achievements.length}/${ACHIEVEMENTS.length})</label>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
@@ -1721,6 +2142,14 @@
           </div>
         `;
         document.getElementById('profileModal').classList.add('open');
+      },
+
+      quickSwitchPlayer(id) {
+        SoundEngine.play('click');
+        PlayerStore.selectPlayerById(id);
+        this.updateProfileUI();
+        Leaderboard.render();
+        this.openProfileModal();
       },
 
       saveProfile() {
@@ -1753,6 +2182,13 @@
         }
       },
 
+      showLevelUpModal(newLevel) {
+        SoundEngine.play('levelup');
+        VisualFX.burstConfetti(100);
+        document.getElementById('levelUpNumber').textContent = `Level ${newLevel}`;
+        document.getElementById('levelUpModal').classList.add('open');
+      },
+
       closeModal(id) { document.getElementById(id)?.classList.remove('open'); },
 
       openTutorialModal() {
@@ -1769,9 +2205,9 @@
       renderTutorialStep() {
         const slide = this.tutorialSlides[this.tutorialStep];
         document.getElementById('tutorialStepBody').innerHTML = `
-          <div style="padding:16px; background:rgba(7,11,20,0.65); border-radius:14px; border:1px solid rgba(229,190,103,0.28);">
+          <div style="padding:16px; background:rgba(5,8,20,0.68); border-radius:14px; border:1px solid rgba(147,51,234,0.34);">
             <h4 class="text-gold" style="margin-bottom:8px;">${slide.title}</h4>
-            <p style="color:var(--beige-200);">${slide.body}</p>
+            <p style="color:var(--text-soft);">${slide.body}</p>
           </div>
         `;
         document.getElementById('tutStepCounter').textContent = `${this.tutorialStep + 1} / ${this.tutorialSlides.length}`;
@@ -1779,39 +2215,70 @@
         document.getElementById('tutNextBtn').textContent = this.tutorialStep === this.tutorialSlides.length - 1 ? 'เริ่มเล่นเลย ✓' : 'ถัดไป →';
       },
 
-      renderHowToAchievements() {
-        document.getElementById('howtoAchievementsGrid').innerHTML = ACHIEVEMENTS.map(a => `
-          <div style="padding:14px; background:rgba(7,11,20,0.6); border-radius:12px; border:1px solid rgba(229,190,103,0.22); display:flex; gap:12px; align-items:center;">
-            <div style="font-size:1.6rem;">${a.icon}</div>
-            <div>
-              <div style="font-weight:700; color:var(--gold-300);">${escapeHtml(a.name)}</div>
-              <div class="text-muted" style="font-size:0.82rem;">${escapeHtml(a.description)}</div>
-            </div>
-          </div>
-        `).join('');
+      renderHowToSection() {
+        const p = PlayerStore.getCurrent();
+        const achEl = document.getElementById('howtoAchievementsGrid');
+        const countEl = document.getElementById('howtoAchCount');
+        if (countEl) countEl.textContent = `${p.achievements.length} / ${ACHIEVEMENTS.length} ปลดล็อก`;
+        if (achEl) {
+          achEl.innerHTML = ACHIEVEMENTS.map(a => {
+            const owned = p.achievements.includes(a.code);
+            const dateStr = p.achievement_dates?.[a.code];
+            return `
+              <div style="padding:14px; background:rgba(5,8,20,0.65); border-radius:14px; border:1px solid ${owned ? 'rgba(251,191,36,0.55)' : 'rgba(147,51,234,0.22)'}; display:flex; gap:12px; align-items:center; opacity:${owned ? 1 : 0.62};">
+                <div style="font-size:1.7rem;">${a.icon}</div>
+                <div style="flex:1;">
+                  <div style="font-weight:700; color:${owned ? 'var(--gold-300)' : 'var(--text-soft)'};">${escapeHtml(a.name)}</div>
+                  <div class="text-muted" style="font-size:0.8rem;">${escapeHtml(a.description)}</div>
+                  <div style="font-size:0.74rem; margin-top:4px; color:${owned ? 'var(--emerald-400)' : 'var(--text-muted)'};">
+                    ${owned ? `✓ ได้รับเมื่อ ${dateStr || 'ปลดล็อกแล้ว'}` : '🔒 ยังไม่ปลดล็อก'}
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        const misEl = document.getElementById('howtoDailyMissionsGrid');
+        if (misEl) {
+          const missions = PlayerStore.getDailyMissionsState(p);
+          misEl.innerHTML = missions.map(m => {
+            const pct = Math.round((m.progress / m.target) * 100);
+            return `
+              <div style="padding:14px; background:rgba(5,8,20,0.65); border-radius:14px; border:1px solid ${m.completed ? 'rgba(52,211,153,0.45)' : 'rgba(56,189,248,0.24)'};">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                  <strong>${m.icon} ${escapeHtml(m.title)}</strong>
+                  <span class="badge ${m.completed ? 'badge-emerald' : 'badge-blue'}">${m.completed ? 'สำเร็จแล้ว' : `${m.progress}/${m.target}`}</span>
+                </div>
+                <div class="text-muted" style="font-size:0.82rem; margin-bottom:8px;">${escapeHtml(m.desc)}</div>
+                <div class="xp-track" style="height:8px;"><div class="xp-fill" style="width:${pct}%; background:${m.completed ? 'var(--emerald-400)' : ''};"></div></div>
+              </div>
+            `;
+          }).join('');
+        }
       },
 
       showToast(title, message, variant = 'gold') {
         const stack = document.getElementById('toastStack');
         const div = document.createElement('div');
         div.className = `toast ${variant === 'achievement' ? 'achievement' : ''}`;
-        const borderMap = { gold: 'rgba(229,190,103,0.55)', emerald: 'rgba(52,211,153,0.55)', danger: 'rgba(248,113,113,0.65)', achievement: '#facc15' };
+        const borderMap = { gold: 'rgba(251,191,36,0.55)', emerald: 'rgba(52,211,153,0.55)', danger: 'rgba(248,113,113,0.68)', achievement: '#fbbf24' };
         div.style.borderColor = borderMap[variant] || borderMap.gold;
-        div.innerHTML = `<div style="font-weight:700; font-size:0.92rem; color:${variant === 'danger' ? '#fca5a5' : 'var(--gold-300)'};">${escapeHtml(title)}</div><div style="font-size:0.84rem; color:var(--beige-200); margin-top:2px;">${escapeHtml(message)}</div>`;
+        div.innerHTML = `<div style="font-weight:700; font-size:0.92rem; color:${variant === 'danger' ? '#fca5a5' : 'var(--gold-300)'};">${escapeHtml(title)}</div><div style="font-size:0.84rem; color:var(--text-soft); margin-top:2px;">${escapeHtml(message)}</div>`;
         stack.appendChild(div);
         setTimeout(() => div.remove(), 4200);
       },
 
       handleUnlockedAchievements(list) {
         if (!Array.isArray(list) || list.length === 0) return;
-        SoundEngine.play('rankup');
+        SoundEngine.play('achievement');
         VisualFX.burstConfetti(70);
         list.forEach(a => this.showToast(`🎉 ปลดล็อกเหรียญ: ${a.icon} ${a.name}`, a.description, 'achievement'));
       }
     };
 
     // =========================================================================
-    // GAME ENGINE (4 Instant-Play Modes)
+    // GAME ENGINE (4 Enhanced Interactive Modes — Exact Scoring Preserved)
     // =========================================================================
     const GameEngine = {
       difficulty: 'easy',
@@ -1819,7 +2286,6 @@
       timerInterval: null,
       questionStartMs: 0,
       isBusy: false,
-      // Word Connection
       wcLeft: [],
       wcRight: [],
       matchedPairs: [],
@@ -1827,10 +2293,8 @@
       selectedLeftId: null,
       draggingLeftId: null,
       dragPointer: null,
-      // Story Timeline
       timelineItems: [],
       dragIndex: null,
-      // Mystery
       hintLevel: 1,
 
       setDifficulty(diff) {
@@ -1846,8 +2310,8 @@
           { key: 'mystery_challenge', icon: '🔍', title: 'MYSTERY CHALLENGE', sub: 'ปริศนาคำใบ้', desc: 'ทายคำตอบจากคำใบ้ 3 ขั้น (100 → 70 → 40)' },
           { key: 'quick_quiz', icon: '⚡', title: 'QUICK QUIZ', sub: 'ควิซจับเวลา', desc: 'ตอบคำถามปรนัยแข่งขันกับเวลา' }
         ];
-        document.getElementById('soloModeCards').innerHTML = modes.map(m => `
-          <div class="card mode-card thai-ornament-card" onclick="GameEngine.start('${m.key}')">
+        document.getElementById('soloModeCards').innerHTML = modes.map((m, idx) => `
+          <div class="card mode-card tilt-card stagger-item" style="--stagger:${idx};" onclick="GameEngine.start('${m.key}')">
             <div>
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
                 <div class="mode-icon">${m.icon}</div>
@@ -1934,7 +2398,7 @@
           if (textEl) textEl.textContent = remain > 0 ? `${Math.ceil(remain)} วินาที` : '0 วินาที (หมดเวลาโบนัส)';
           if (barEl) {
             barEl.style.width = `${Math.max(0, Math.min(100, (remain / limitSec) * 100))}%`;
-            barEl.classList.toggle('urgent', remain <= 6);
+            barEl.classList.toggle('urgent', remain <= 6 && remain > 0);
           }
           const secCeil = Math.ceil(remain);
           if (secCeil <= 5 && secCeil > 0 && secCeil !== lastSec) SoundEngine.play('tick');
@@ -1944,7 +2408,7 @@
         this.timerInterval = setInterval(update, 200);
       },
 
-      // ---------------- MODE 1: WORD CONNECTION ----------------
+      // MODE 1: WORD CONNECTION
       renderWordConnection(q) {
         this.matchedPairs = [];
         this.wrongBoardAttempts = 0;
@@ -1953,10 +2417,13 @@
         this.wcRight = shuffleArray(q.pairs.map(p => ({ id: p.id, text: p.right })));
 
         document.getElementById('soloQuestionStage').innerHTML = `
-          <div style="margin-bottom:14px;">
-            <span class="badge badge-navy">${escapeHtml(q.category)}</span>
-            <h3 class="text-gold" style="margin-top:6px;">${escapeHtml(q.title)}</h3>
-            <p class="text-muted">${escapeHtml(q.prompt)} (ลากเส้นหรือแตะจับคู่)</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+            <div>
+              <span class="badge badge-blue">${escapeHtml(q.category)}</span>
+              <h3 class="text-gold" style="margin-top:6px;">${escapeHtml(q.title)}</h3>
+              <p class="text-muted">${escapeHtml(q.prompt)} (ลากเส้นหรือแตะจับคู่)</p>
+            </div>
+            <span class="badge badge-gold" id="wcMatchProgress">จับคู่แล้ว 0 / ${q.pairs.length}</span>
           </div>
           <div class="wc-board-wrap" id="wcBoardWrap">
             <svg class="wc-svg" id="wcSvg"></svg>
@@ -1990,6 +2457,7 @@
         board.querySelectorAll('.wc-node[data-side="left"]').forEach(el => {
           el.addEventListener('pointerdown', (e) => {
             if (el.classList.contains('matched') || this.isBusy) return;
+            SoundEngine.play('click');
             this.selectedLeftId = el.dataset.id;
             this.draggingLeftId = el.dataset.id;
             board.querySelectorAll('.wc-node[data-side="left"]').forEach(n => n.classList.toggle('selected', n.dataset.id === this.selectedLeftId && !n.classList.contains('matched')));
@@ -2004,15 +2472,17 @@
           this.dragPointer = { x: e.clientX - rect.left, y: e.clientY - rect.top };
           this.drawWordLines();
         });
-        board.addEventListener('pointerup', (e) => {
+        const cancelDrag = (e) => {
           if (!this.draggingLeftId) return;
-          const targetEl = document.elementFromPoint(e.clientX, e.clientY)?.closest('.wc-node[data-side="right"]');
+          const targetEl = e.type === 'pointerup' ? document.elementFromPoint(e.clientX, e.clientY)?.closest('.wc-node[data-side="right"]') : null;
           const leftId = this.draggingLeftId;
           this.draggingLeftId = null;
           this.dragPointer = null;
           this.drawWordLines();
           if (targetEl && !targetEl.classList.contains('matched')) this.checkWordPair(leftId, targetEl.dataset.id);
-        });
+        };
+        board.addEventListener('pointerup', cancelDrag);
+        board.addEventListener('pointercancel', cancelDrag);
         board.querySelectorAll('.wc-node[data-side="right"]').forEach(el => {
           el.addEventListener('click', () => {
             if (el.classList.contains('matched') || this.isBusy) return;
@@ -2022,7 +2492,7 @@
         });
       },
 
-      drawWordLines() {
+      drawWordLines(newlyMatchedId = null) {
         const board = document.getElementById('wcBoardWrap');
         const svg = document.getElementById('wcSvg');
         if (!board || !svg) return;
@@ -2036,7 +2506,8 @@
             const x1 = lr.left + lr.width / 2 - bRect.left, y1 = lr.top + lr.height / 2 - bRect.top;
             const x2 = rr.left + rr.width / 2 - bRect.left, y2 = rr.top + rr.height / 2 - bRect.top;
             const mx = (x1 + x2) / 2;
-            paths += `<path d="M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}" stroke="#34d399" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+            const cls = id === newlyMatchedId ? 'wc-line-draw' : '';
+            paths += `<path class="${cls}" d="M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}" stroke="#34d399" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
           }
         }
         if (this.draggingLeftId && this.dragPointer) {
@@ -2045,7 +2516,7 @@
             const lr = lEl.getBoundingClientRect();
             const x1 = lr.left + lr.width / 2 - bRect.left, y1 = lr.top + lr.height / 2 - bRect.top;
             const x2 = this.dragPointer.x, y2 = this.dragPointer.y, mx = (x1 + x2) / 2;
-            paths += `<path d="M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}" stroke="#e5be67" stroke-width="3" stroke-dasharray="6 4" fill="none"/>`;
+            paths += `<path d="M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}" stroke="#fbbf24" stroke-width="3" stroke-dasharray="6 4" fill="none"/>`;
           }
         }
         svg.innerHTML = paths;
@@ -2067,7 +2538,7 @@
             n.classList.add('wrong-shake');
             setTimeout(() => n.classList.remove('wrong-shake'), 420);
           });
-          fb.innerHTML = `<div class="hint-box" style="border-color:var(--danger); background:var(--danger-soft);">❌ "${escapeHtml(leftObj.text)}" กับ "${escapeHtml(rightObj.text)}" ยังไม่สัมพันธ์กัน</div>`;
+          fb.innerHTML = `<div class="hint-box" style="border-color:var(--crimson-500); background:rgba(239,68,68,0.18);">❌ "${escapeHtml(leftObj.text)}" กับ "${escapeHtml(rightObj.text)}" ยังไม่สัมพันธ์กัน</div>`;
           return;
         }
 
@@ -2077,8 +2548,10 @@
         document.querySelector(`.wc-node[data-side="left"][data-id="${leftId}"]`)?.classList.add('matched');
         document.querySelector(`.wc-node[data-side="right"][data-id="${rightId}"]`)?.classList.add('matched');
         document.querySelectorAll('.wc-node[data-side="left"]').forEach(n => n.classList.remove('selected'));
-        this.drawWordLines();
-        fb.innerHTML = `<div class="hint-box" style="border-color:var(--emerald-400); background:var(--success-soft);">✅ ถูกต้อง! ${escapeHtml(leftObj.note || q.explanation)}</div>`;
+        this.drawWordLines(leftId);
+        const progEl = document.getElementById('wcMatchProgress');
+        if (progEl) progEl.textContent = `จับคู่แล้ว ${this.matchedPairs.length} / ${q.pairs.length}`;
+        fb.innerHTML = `<div class="hint-box" style="border-color:var(--emerald-400); background:rgba(16,185,129,0.18);">✅ ถูกต้อง! ${escapeHtml(leftObj.note || q.explanation)}</div>`;
 
         if (this.matchedPairs.length >= q.pairs.length) {
           this.isBusy = true;
@@ -2089,20 +2562,27 @@
           const perfectBoard = this.wrongBoardAttempts === 0;
           this.session.combo = perfectBoard ? this.session.combo + 1 : 1;
           this.session.maxCombo = Math.max(this.session.maxCombo, this.session.combo);
+          if (this.session.combo >= 2) SoundEngine.play('combo');
           const comboBonus = this.calcComboBonus(this.session.combo);
           const earned = base + speed + comboBonus;
           this.finalizeStep(earned, speed, comboBonus, perfectBoard, q.pairs.length);
         }
       },
 
-      // ---------------- MODE 2: STORY TIMELINE ----------------
+      // MODE 2: STORY TIMELINE
       renderStoryTimeline(q) {
         this.timelineItems = shuffleArray(q.events);
         document.getElementById('soloQuestionStage').innerHTML = `
-          <div style="margin-bottom:14px;">
-            <span class="badge badge-navy">${escapeHtml(q.category)}</span>
-            <h3 class="text-gold" style="margin-top:6px;">${escapeHtml(q.title)}</h3>
-            <p class="text-muted">${escapeHtml(q.prompt)} (ลากหรือกด ↑ ↓)</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px;">
+            <div>
+              <span class="badge badge-blue">${escapeHtml(q.category)}</span>
+              <h3 class="text-gold" style="margin-top:6px;">${escapeHtml(q.title)}</h3>
+              <p class="text-muted">${escapeHtml(q.prompt)} (ลากหรือกด ↑ ↓)</p>
+            </div>
+            <svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+              <circle cx="28" cy="28" r="26" fill="rgba(124,58,237,0.22)" stroke="#fbbf24" stroke-width="1.5"/>
+              <path d="M18 16h20M18 40h20M21 16c0 9 7 10 7 12s-7 3-7 12M35 16c0 9-7 10-7 12s7 3 7 12" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+            </svg>
           </div>
           <div class="timeline-list" id="timelineList"></div>
           <div id="timelineFeedback" style="margin-top:14px;"></div>
@@ -2113,11 +2593,11 @@
         this.paintTimelineList();
       },
 
-      paintTimelineList(lockedOrder = null) {
+      paintTimelineList(lockedOrder = null, swappedIdx = -1) {
         const listEl = document.getElementById('timelineList');
         if (!listEl) return;
         listEl.innerHTML = this.timelineItems.map((item, idx) => {
-          let cls = '';
+          let cls = idx === swappedIdx ? 'swapped' : '';
           if (lockedOrder) cls = lockedOrder[idx]?.id === item.id ? 'correct-pos' : 'wrong-pos';
           return `
             <div class="timeline-item ${cls}" draggable="${!lockedOrder}" data-idx="${idx}">
@@ -2125,8 +2605,8 @@
               <div style="flex:1; font-size:0.95rem;">${escapeHtml(item.text)}</div>
               ${lockedOrder ? '' : `
                 <div class="timeline-controls">
-                  <button class="btn btn-sm btn-ghost" onclick="GameEngine.moveTimeline(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}>↑</button>
-                  <button class="btn btn-sm btn-ghost" onclick="GameEngine.moveTimeline(${idx}, 1)" ${idx === this.timelineItems.length - 1 ? 'disabled' : ''}>↓</button>
+                  <button class="btn btn-sm btn-ghost" onclick="GameEngine.moveTimeline(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} aria-label="เลื่อนขึ้น">↑</button>
+                  <button class="btn btn-sm btn-ghost" onclick="GameEngine.moveTimeline(${idx}, 1)" ${idx === this.timelineItems.length - 1 ? 'disabled' : ''} aria-label="เลื่อนลง">↓</button>
                 </div>
               `}
             </div>
@@ -2147,7 +2627,7 @@
                 const [moved] = this.timelineItems.splice(this.dragIndex, 1);
                 this.timelineItems.splice(targetIdx, 0, moved);
                 SoundEngine.play('click');
-                this.paintTimelineList();
+                this.paintTimelineList(null, targetIdx);
               }
             });
           });
@@ -2160,7 +2640,7 @@
         const [moved] = this.timelineItems.splice(idx, 1);
         this.timelineItems.splice(next, 0, moved);
         SoundEngine.play('click');
-        this.paintTimelineList();
+        this.paintTimelineList(null, next);
       },
 
       submitTimeline() {
@@ -2183,18 +2663,19 @@
           speed = Math.max(0, Math.min(50, Math.round(50 * Math.max(0, (q.time_limit_sec - elapsed) / q.time_limit_sec))));
           this.session.combo += 1;
           this.session.maxCombo = Math.max(this.session.maxCombo, this.session.combo);
+          if (this.session.combo >= 2) SoundEngine.play('combo');
           comboBonus = this.calcComboBonus(this.session.combo);
           earned = q.base_points + speed + comboBonus;
-          fb.innerHTML = `<div class="hint-box" style="border-color:var(--emerald-400); background:var(--success-soft);">✅ ถูกต้องสมบูรณ์! (+${earned} คะแนน)<br><span class="text-muted">${escapeHtml(q.explanation)}</span></div>`;
+          fb.innerHTML = `<div class="hint-box" style="border-color:var(--emerald-400); background:rgba(16,185,129,0.18);">✅ ถูกต้องสมบูรณ์! (+${earned} คะแนน)<br><span class="text-soft">${escapeHtml(q.explanation)}</span></div>`;
         } else {
           SoundEngine.play('wrong');
           this.session.combo = 0;
-          fb.innerHTML = `<div class="hint-box" style="border-color:var(--danger); background:var(--danger-soft);">❌ ลำดับที่ถูกต้องคือ:<ol style="margin:6px 0 6px 20px;">${correctSeq.map(c => `<li>${escapeHtml(c.text)}</li>`).join('')}</ol><span class="text-muted">${escapeHtml(q.explanation)}</span></div>`;
+          fb.innerHTML = `<div class="hint-box" style="border-color:var(--crimson-500); background:rgba(239,68,68,0.18);">❌ ลำดับที่ถูกต้องคือ:<ol style="margin:6px 0 6px 20px;">${correctSeq.map(c => `<li>${escapeHtml(c.text)}</li>`).join('')}</ol><span class="text-soft">${escapeHtml(q.explanation)}</span></div>`;
         }
-        this.finalizeStep(earned, speed, comboBonus, isCorrect, 0, isCorrect ? 1600 : 3200);
+        this.finalizeStep(earned, speed, comboBonus, isCorrect, 0, isCorrect ? 1650 : 3200);
       },
 
-      // ---------------- MODE 3: MYSTERY CHALLENGE ----------------
+      // MODE 3: MYSTERY CHALLENGE
       renderMysteryChallenge(q) {
         this.hintLevel = 1;
         const shuffledChoices = shuffleArray(q.choices);
@@ -2202,12 +2683,12 @@
         document.getElementById('soloQuestionStage').innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
             <div>
-              <span class="badge badge-navy">${escapeHtml(q.category)}</span>
+              <span class="badge badge-blue">${escapeHtml(q.category)}</span>
               <h3 class="text-gold" style="margin-top:6px;">${escapeHtml(q.title)}</h3>
             </div>
             <span class="badge badge-gold" id="mysteryPointsBadge" style="font-size:0.9rem;">รางวัลข้อนี้: 100 คะแนน</span>
           </div>
-          <p style="font-size:1.05rem; margin-bottom:12px;">${escapeHtml(q.prompt)}</p>
+          <p style="font-size:1.06rem; margin-bottom:12px;">${escapeHtml(q.prompt)}</p>
           <div id="mysteryHintsContainer">
             <div class="hint-box"><strong>คำใบ้ที่ 1:</strong> ${escapeHtml(q.hints[0])}</div>
           </div>
@@ -2240,13 +2721,13 @@
         else btn.textContent = '💡 เปิดคำใบ้ที่ 3 (คะแนนลดเหลือ 40)';
       },
 
-      // ---------------- MODE 4: QUICK QUIZ ----------------
+      // MODE 4: QUICK QUIZ
       renderQuickQuiz(q) {
         const shuffledChoices = shuffleArray(q.choices);
         const keys = ['ก', 'ข', 'ค', 'ง'];
         document.getElementById('soloQuestionStage').innerHTML = `
           <div style="margin-bottom:12px;">
-            <span class="badge badge-navy">${escapeHtml(q.category)}</span>
+            <span class="badge badge-blue">${escapeHtml(q.category)}</span>
             <h3 class="text-gold" style="margin-top:6px;">${escapeHtml(q.title)}</h3>
           </div>
           <p style="font-size:1.08rem; margin-bottom:14px;">${escapeHtml(q.prompt)}</p>
@@ -2286,13 +2767,14 @@
           speed = Math.max(0, Math.min(50, Math.round(50 * Math.max(0, (q.time_limit_sec - elapsed) / q.time_limit_sec))));
           this.session.combo += 1;
           this.session.maxCombo = Math.max(this.session.maxCombo, this.session.combo);
+          if (this.session.combo >= 2) SoundEngine.play('combo');
           comboBonus = this.calcComboBonus(this.session.combo);
           earned = base + speed + comboBonus;
-          fb.innerHTML = `<div class="hint-box" style="border-color:var(--emerald-400); background:var(--success-soft);">✅ ถูกต้อง! (+${earned} คะแนน) — ${escapeHtml(q.explanation)}</div>`;
+          fb.innerHTML = `<div class="hint-box" style="border-color:var(--emerald-400); background:rgba(16,185,129,0.18);">✅ ถูกต้อง! (+${earned} คะแนน) — ${escapeHtml(q.explanation)}</div>`;
         } else {
           SoundEngine.play('wrong');
           this.session.combo = 0;
-          fb.innerHTML = `<div class="hint-box" style="border-color:var(--danger); background:var(--danger-soft);">❌ ยังไม่ถูก! เฉลย: <strong>${escapeHtml(q.answer)}</strong><br>${escapeHtml(q.explanation)}</div>`;
+          fb.innerHTML = `<div class="hint-box" style="border-color:var(--crimson-500); background:rgba(239,68,68,0.18);">❌ ยังไม่ถูก! เฉลย: <strong>${escapeHtml(q.answer)}</strong><br>${escapeHtml(q.explanation)}</div>`;
         }
         this.finalizeStep(earned, speed, comboBonus, isCorrect, 0, 1800);
       },
@@ -2316,7 +2798,9 @@
 
         VisualFX.animateNumber(document.getElementById('soloScoreVal'), oldScore, s.score);
         if (earned > 0) VisualFX.floatScore(earned);
-        document.getElementById('soloComboVal').textContent = `${s.combo}x`;
+        const comboEl = document.getElementById('soloComboVal');
+        comboEl.textContent = `${s.combo}x`;
+        if (s.combo >= 2) { comboEl.classList.remove('combo-pop'); void comboEl.offsetWidth; comboEl.classList.add('combo-pop'); }
 
         const learner = PlayerStore.getCurrent();
         const group = topicGroup(s.questions[s.index].category);
@@ -2324,7 +2808,9 @@
         if (isCorrect) stat[0] += 1;
         stat[1] += 1;
 
-        const newlyUnlocked = PlayerStore.recordProgress({
+        const { newlyUnlocked, leveledUpTo } = PlayerStore.recordProgress({
+          mode: s.mode,
+          difficulty: s.difficulty,
           pointsDelta: earned,
           correctDelta: isCorrect ? 1 : 0,
           answersDelta: 1,
@@ -2339,15 +2825,12 @@
 
         App.updateProfileUI();
         App.handleUnlockedAchievements(newlyUnlocked);
+        if (leveledUpTo) setTimeout(() => App.showLevelUpModal(leveledUpTo), 650);
 
         setTimeout(() => {
           if (this.session !== s) return;
-          if (isLast) {
-            this.showSummary();
-          } else {
-            s.index += 1;
-            this.renderCurrentQuestion();
-          }
+          if (isLast) this.showSummary();
+          else { s.index += 1; this.renderCurrentQuestion(); }
         }, delayMs);
       },
 
@@ -2363,7 +2846,7 @@
           <div style="text-align:center; padding:18px 10px;">
             <div style="font-size:3rem;">🏆</div>
             <h2 class="text-gold" style="margin:6px 0;">เสร็จสิ้นภารกิจ!</h2>
-            <p class="text-muted">บันทึกคะแนนลงตารางอันดับเรียบร้อยแล้ว</p>
+            <p class="text-muted">บันทึกคะแนนและ XP เรียบร้อยแล้ว</p>
 
             <div class="grid-4" style="margin:22px 0; text-align:center;">
               <div class="card" style="padding:14px;">
@@ -2387,16 +2870,14 @@
             <div class="card" style="padding:16px; margin-bottom:18px;">${topicReportHtml(PlayerStore.getCurrent())}</div>
             <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
               <button class="btn btn-primary" onclick="GameEngine.start('${s.mode}')">🔄 เล่นอีกครั้ง</button>
-              <button class="btn btn-emerald" onclick="GameEngine.exitToHub(); App.navigate('leaderboard')">🏆 ดูอันดับคะแนน</button>
+              <button class="btn btn-arcane" onclick="GameEngine.exitToHub(); App.navigate('leaderboard')">🏆 ดูอันดับคะแนน</button>
               <button class="btn btn-outline" onclick="GameEngine.exitToHub()">← เลือกโหมดอื่น</button>
             </div>
           </div>
         `;
       },
 
-      confirmExit() {
-        if (confirm('ต้องการออกจากรอบนี้หรือไม่?')) this.exitToHub();
-      },
+      confirmExit() { if (confirm('ต้องการออกจากรอบนี้หรือไม่?')) this.exitToHub(); },
       exitToHub() {
         clearInterval(this.timerInterval);
         this.session = null;
@@ -2410,19 +2891,25 @@
     });
 
     // =========================================================================
-    // SIMPLE SCORE RANKING SYSTEM
+    // LEADERBOARD (Top 1-3 Podium, Search Debounce, Pagination, Preserved Data)
     // =========================================================================
     const Leaderboard = {
       scope: 'global',
       page: 0,
       pageSize: 15,
+      searchDebounce: null,
 
       switchScope(scope) {
         SoundEngine.play('click');
         this.scope = scope;
         this.page = 0;
         document.querySelectorAll('#view-leaderboard .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.scope === scope));
-        this.render();
+        this.render(true);
+      },
+
+      onSearch() {
+        clearTimeout(this.searchDebounce);
+        this.searchDebounce = setTimeout(() => { this.page = 0; this.render(); }, 180);
       },
 
       changePage(delta) {
@@ -2449,35 +2936,31 @@
         return list.map((r, i) => ({ ...r, rank: i + 1 }));
       },
 
-      renderHomeTop5() {
-        const el = document.getElementById('homeTopLeaderboard');
-        if (!el) return;
-        const top5 = this.getSortedRows('global').slice(0, 5);
-        if (top5.length === 0) {
-          el.innerHTML = '<div class="empty-state" style="padding:16px;">ยังไม่มีคะแนน</div>';
-          return;
-        }
-        el.innerHTML = top5.map((r, idx) => `
-          <div style="display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:10px; margin-bottom:6px; background:rgba(7,11,20,0.55); border:1px solid rgba(229,190,103,0.16);">
-            <span style="width:26px; text-align:center; font-weight:700;">${idx === 0 ? '👑' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`}</span>
-            <div class="avatar-circle" style="width:30px;height:30px;">${getAvatarSvg(r.avatar_id)}</div>
-            <div style="flex:1; min-width:0;">
-              <div style="font-weight:600; font-size:0.9rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(r.display_name)}</div>
-              <div class="text-muted" style="font-size:0.74rem;">Lv.${r.level} • ชนะ ${r.games_won}</div>
-            </div>
-            <div class="font-display text-gold" style="font-weight:700;">${r.display_score.toLocaleString('th-TH')}</div>
-          </div>
-        `).join('');
+      renderPodiumHtml(rows) {
+        const [r1, r2, r3] = rows;
+        if (!r1) return '<div class="card empty-state" style="grid-column:1/-1;">ยังไม่มีข้อมูลอันดับผู้เล่น</div>';
+        return `
+          ${r2 ? `<div class="podium-card podium-2 stagger-item" style="--stagger:1;"><div style="font-size:1.6rem;">🥈</div><div class="avatar-circle md" style="margin:8px auto;">${getAvatarSvg(r2.avatar_id)}</div><div style="font-weight:700;">${escapeHtml(r2.display_name)}</div><div class="text-muted" style="font-size:0.75rem;">Lv.${r2.level}</div><div class="text-gold font-display" style="font-weight:700; margin-top:4px;">${r2.display_score.toLocaleString('th-TH')}</div></div>` : '<div></div>'}
+          <div class="podium-card podium-1 stagger-item" style="--stagger:0;"><div style="font-size:2.2rem;">🥇</div><div class="avatar-circle lg" style="margin:8px auto;">${getAvatarSvg(r1.avatar_id)}</div><div style="font-weight:700; font-size:1.12rem;">${escapeHtml(r1.display_name)}</div><div class="text-muted" style="font-size:0.78rem;">Lv.${r1.level}</div><div class="text-gold font-display" style="font-weight:800; font-size:1.35rem; margin-top:4px;">${r1.display_score.toLocaleString('th-TH')}</div></div>
+          ${r3 ? `<div class="podium-card podium-3 stagger-item" style="--stagger:2;"><div style="font-size:1.6rem;">🥉</div><div class="avatar-circle md" style="margin:8px auto;">${getAvatarSvg(r3.avatar_id)}</div><div style="font-weight:700;">${escapeHtml(r3.display_name)}</div><div class="text-muted" style="font-size:0.75rem;">Lv.${r3.level}</div><div class="text-gold font-display" style="font-weight:700; margin-top:4px;">${r3.display_score.toLocaleString('th-TH')}</div></div>` : '<div></div>'}
+        `;
       },
 
-      render() {
+      renderHomeTopPodium() {
+        const el = document.getElementById('homeTopPodium');
+        if (!el) return;
+        const top3 = this.getSortedRows('global').slice(0, 3);
+        el.innerHTML = this.renderPodiumHtml(top3);
+      },
+
+      render(withSkeleton = false) {
         const all = this.getSortedRows(this.scope);
         const query = (document.getElementById('lbSearch')?.value || '').trim().toLowerCase();
         const found = query ? all.filter(r => r.display_name.toLowerCase().includes(query)) : all;
-        document.getElementById('lbTopics').innerHTML = topicReportHtml(PlayerStore.getCurrent());
         const cur = PlayerStore.getCurrent();
         const myRank = all.find(r => r.id === cur.id);
 
+        document.getElementById('lbTopics').innerHTML = topicReportHtml(cur);
         document.getElementById('lbTotalCountBadge').textContent = `ผู้เล่น: ${all.length}`;
 
         const myBanner = document.getElementById('lbMyRankBanner');
@@ -2499,29 +2982,36 @@
           myBanner.style.display = 'none';
         }
 
-        const slice = found.slice(this.page * this.pageSize, (this.page + 1) * this.pageSize);
         const podiumEl = document.getElementById('lbPodium');
         if (!query && this.page === 0 && all.length > 0) {
-          const [r1, r2, r3] = all;
           podiumEl.style.display = 'grid';
-          podiumEl.innerHTML = `
-            ${r2 ? `<div class="podium-card podium-2"><div style="font-size:1.6rem;">🥈</div><div class="avatar-circle md" style="margin:8px auto;">${getAvatarSvg(r2.avatar_id)}</div><div style="font-weight:700;">${escapeHtml(r2.display_name)}</div><div class="text-gold font-display" style="font-weight:700;">${r2.display_score.toLocaleString('th-TH')}</div></div>` : '<div></div>'}
-            ${r1 ? `<div class="podium-card podium-1"><div style="font-size:2.1rem;">👑</div><div class="avatar-circle lg" style="margin:8px auto;">${getAvatarSvg(r1.avatar_id)}</div><div style="font-weight:700; font-size:1.08rem;">${escapeHtml(r1.display_name)}</div><div class="text-gold font-display" style="font-weight:800; font-size:1.25rem;">${r1.display_score.toLocaleString('th-TH')}</div></div>` : '<div></div>'}
-            ${r3 ? `<div class="podium-card podium-3"><div style="font-size:1.6rem;">🥉</div><div class="avatar-circle md" style="margin:8px auto;">${getAvatarSvg(r3.avatar_id)}</div><div style="font-weight:700;">${escapeHtml(r3.display_name)}</div><div class="text-gold font-display" style="font-weight:700;">${r3.display_score.toLocaleString('th-TH')}</div></div>` : '<div></div>'}
-          `;
+          podiumEl.innerHTML = this.renderPodiumHtml(all.slice(0, 3));
         } else {
           podiumEl.style.display = 'none';
         }
 
         const tbody = document.getElementById('lbTableBody');
-        if (slice.length === 0) {
+        if (withSkeleton) {
+          tbody.innerHTML = '<tr><td colspan="6"><div class="skeleton"></div></td></tr>';
+          setTimeout(() => this.paintTableRows(found, cur, query), 120);
+        } else {
+          this.paintTableRows(found, cur, query);
+        }
+      },
+
+      paintTableRows(found, cur, query) {
+        const tbody = document.getElementById('lbTableBody');
+        const slice = found.slice(this.page * this.pageSize, (this.page + 1) * this.pageSize);
+        if (query && !found.length) {
+          tbody.innerHTML = '<tr><td colspan="6" class="empty-state">ไม่พบชื่อนี้ ลองพิมพ์คำอื่น</td></tr>';
+        } else if (slice.length === 0) {
           tbody.innerHTML = '<tr><td colspan="6" class="empty-state">ยังไม่มีคะแนนในช่วงเวลานี้</td></tr>';
         } else {
-          tbody.innerHTML = slice.map(r => {
+          tbody.innerHTML = slice.map((r, idx) => {
             const isMe = r.id === cur.id;
-            const rankBadge = r.rank === 1 ? '👑 #1' : r.rank === 2 ? '🥈 #2' : r.rank === 3 ? '🥉 #3' : `#${r.rank}`;
+            const rankBadge = r.rank === 1 ? '🥇 #1' : r.rank === 2 ? '🥈 #2' : r.rank === 3 ? '🥉 #3' : `#${r.rank}`;
             return `
-              <tr class="rank-row ${isMe ? 'is-me' : ''}">
+              <tr class="rank-row stagger-item ${isMe ? 'is-me' : ''}" style="--stagger:${idx};">
                 <td><strong>${rankBadge}</strong></td>
                 <td>
                   <div style="display:flex; align-items:center; gap:10px;">
@@ -2545,19 +3035,6 @@
         document.getElementById('lbPageInfo').textContent = `หน้า ${this.page + 1} / ${totalPages}`;
         document.getElementById('lbPrevBtn').disabled = this.page === 0;
         document.getElementById('lbNextBtn').disabled = (this.page + 1) >= totalPages;
-        if (query && !found.length) tbody.innerHTML = '<tr><td colspan="6" class="empty-state">ไม่พบชื่อนี้ ลองพิมพ์คำอื่น</td></tr>';
-      },
-
-      clearAll() {
-        if (!confirm('ต้องการล้างข้อมูลคะแนนและอันดับทั้งหมดในเครื่องนี้หรือไม่?')) return;
-        const cur = PlayerStore.getCurrent();
-        const resetPlayer = PlayerStore.createPlayerObj(cur.display_name, cur.avatar_id);
-        PlayerStore.players = [resetPlayer];
-        PlayerStore.currentId = resetPlayer.id;
-        PlayerStore.save();
-        App.updateProfileUI();
-        this.render();
-        App.showToast('ล้างอันดับแล้ว', 'รีเซ็ตตารางคะแนนเรียบร้อย', 'emerald');
       }
     };
 
@@ -2598,7 +3075,7 @@
           container.innerHTML = `<h3 class="text-gold" style="margin-bottom:14px;">ผลการค้นหา (${matches.length})</h3>` + matches.map(c => `
             <div style="padding:14px 0; border-bottom:1px solid rgba(255,255,255,0.08);">
               <h4 class="text-emerald">${escapeHtml(c.title)}</h4>
-              <div style="margin-top:6px; color:var(--beige-200);">${c.body}</div>
+              <div style="margin-top:6px; color:var(--text-soft);">${c.body}</div>
             </div>
           `).join('');
           return;
@@ -2608,9 +3085,9 @@
           <span class="badge badge-gold">คลังความรู้วรรณคดีไทย</span>
           <h2 class="text-gold" style="margin:8px 0 4px;">${escapeHtml(cat.title)}</h2>
           <p class="text-muted" style="margin-bottom:14px;">${escapeHtml(cat.subtitle)}</p>
-          <div style="color:var(--ivory); line-height:1.85;">${cat.body}</div>
-          ${cat.verse ? `<div class="verse-quote"><div>${escapeHtml(cat.verse)}</div><div style="font-size:0.84rem; color:var(--beige-400); font-style:normal; margin-top:6px;">${escapeHtml(cat.verseNote || '')}</div></div>` : ''}
-          <div style="margin-top:20px; padding-top:14px; border-top:1px solid rgba(229,190,103,0.18);">
+          <div style="color:var(--text-white); line-height:1.85;">${cat.body}</div>
+          ${cat.verse ? `<div class="verse-quote"><div>${escapeHtml(cat.verse)}</div><div style="font-size:0.84rem; color:var(--text-muted); font-style:normal; margin-top:6px;">${escapeHtml(cat.verseNote || '')}</div></div>` : ''}
+          <div style="margin-top:20px; padding-top:14px; border-top:1px solid rgba(147,51,234,0.28);">
             <button class="btn btn-primary btn-sm" onclick="App.navigate('play')">🎮 ทดสอบความรู้ในเกม</button>
           </div>
         `;
